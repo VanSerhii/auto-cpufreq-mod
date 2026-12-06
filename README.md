@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://githubusercontent.com" width="96" alt="auto-cpufreq mod logo" />
+<img src="logo.png" width="96" alt="auto-cpufreq mod logo" />
 
 # ⚡ auto-cpufreq mod by VanSerhii
 
