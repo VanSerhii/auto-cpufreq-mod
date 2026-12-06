@@ -43,9 +43,15 @@ case "$MODE" in
         systemctl stop auto-cpufreq.service 2>/dev/null || true
         _set_boost 0
         for cpu in /sys/devices/system/cpu/cpu[0-9]*; do
-            MIN_F=$(cat "$cpu/cpufreq/cpuinfo_min_freq" 2>/dev/null || echo "800000")
-            echo "$MIN_F" > "$cpu/cpufreq/scaling_min_freq" 2>/dev/null || true
-            echo "$MIN_F" > "$cpu/cpufreq/scaling_max_freq" 2>/dev/null || true
+            HW_MIN=$(cat "$cpu/cpufreq/cpuinfo_min_freq" 2>/dev/null || echo "800000")
+            MAX_F=$(cat "$cpu/cpufreq/cpuinfo_max_freq" 2>/dev/null || echo "2400000")
+            BASE_F=$(cat "$cpu/cpufreq/base_frequency" 2>/dev/null || echo "$(((HW_MIN + MAX_F) / 2))")
+            [ -z "$BASE_F" ] && BASE_F="$MAX_F"
+            ECO_F=$(( ((BASE_F * 75 / 100 + 50000) / 100000) * 100000 ))
+            [ "$ECO_F" -lt 800000 ] && ECO_F=800000
+            [ "$ECO_F" -lt "$HW_MIN" ] && ECO_F="$HW_MIN"
+            echo "$HW_MIN" > "$cpu/cpufreq/scaling_min_freq" 2>/dev/null || true
+            echo "$ECO_F" > "$cpu/cpufreq/scaling_max_freq" 2>/dev/null || true
         done
         ;;
     turbo|2300|max)

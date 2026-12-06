@@ -93,6 +93,7 @@ def attach_freq_controls(win):
                     subprocess.Popen(["sudo", "/usr/local/bin/set-amd-freq", mode_code])
 
             max_tag = "Разгон" if is_llano else "Турбо"
+            f_min = max(800, int(round((f_mid * 0.75) / 100.0)) * 100)
             options = [
                 ("default", "По дефолту"),
                 ("eco", f"{f_min} МГц (Эко)"),

@@ -79,26 +79,61 @@ const TR = {
     "日本語":      {top5:"🔥 CPU 使用率トップ 5", pwr:"電源:", ac:"🔌 AC電源", bat:"🔋 バッテリー", opac:"💧 不透明度:", auto:"⚡ 自動 (Auto)", eco:"🔋 エコ (省電力)", perf:"🚀 パフォーマンス", m_def:"⚡ デフォルト (自動)", m_eco:"🍃 800 MHz (エコ)", m_std:"⚖️ 1400 MHz (標準)", m_trb:"🚀 2300 MHz (オーバークロック)", open:"⚙️ auto-cpufreq を開く", qt:"CPU モード", qh:"CPU プロファイル", freq:"CPU 周波数:", use:"CPU 使用率:", temp:"温度:", volt:"電圧:", watt:"消費電力:", load:"平均負荷:", up:"稼働時間:"}
 };
 
+
+function _detectDeviceFreqPresets() {
+    try {
+        let minK = 800000, maxK = 2400000, baseK = 0;
+        let [okMin, bMin] = GLib.file_get_contents('/sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_min_freq');
+        if (okMin) minK = parseInt(new TextDecoder().decode(bMin).trim()) || minK;
+        let [okMax, bMax] = GLib.file_get_contents('/sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_max_freq');
+        if (okMax) maxK = parseInt(new TextDecoder().decode(bMax).trim()) || maxK;
+        let [okBase, bBase] = GLib.file_get_contents('/sys/devices/system/cpu/cpu0/cpufreq/base_frequency');
+        if (okBase) baseK = parseInt(new TextDecoder().decode(bBase).trim()) || 0;
+
+        let hwMin = Math.round(minK / 100000) * 100;
+        let maxM = Math.max(1200, Math.round(maxK / 100000) * 100);
+        let stdM = baseK > 0
+            ? Math.round(baseK / 100000) * 100
+            : Math.round((hwMin + (maxM - hwMin) * 0.30) / 100) * 100;
+        stdM = Math.max(900, Math.min(maxM - 200, stdM));
+        let ecoM = Math.max(800, Math.round((stdM * 0.75) / 100) * 100);
+        if (ecoM >= stdM) ecoM = Math.max(800, stdM - 200);
+        return { eco: ecoM, std: stdM, boost: maxM };
+    } catch (e) {
+        return { eco: 900, std: 1200, boost: 3400 };
+    }
+}
+
+function _applyFreqLabels(rawDict) {
+    let baseDict = Object.assign({}, rawDict || TR["English"]);
+    let fp = _detectDeviceFreqPresets();
+    if (baseDict.m_eco) baseDict.m_eco = baseDict.m_eco.replace("800", String(fp.eco));
+    if (baseDict.m_std) baseDict.m_std = baseDict.m_std.replace("1400", String(fp.std));
+    if (baseDict.m_trb) baseDict.m_trb = baseDict.m_trb.replace("2300", String(fp.boost));
+    return baseDict;
+}
+
 function _getLangDict() {
     try {
         let [ok, b] = GLib.file_get_contents(LANG_FILE);
         if (ok) {
             let l = new TextDecoder().decode(b).trim();
-            if (TR[l]) return TR[l];
+            if (TR[l]) return _applyFreqLabels(TR[l]);
         }
     } catch (e) {}
     let sys = (GLib.get_language_names()[0] || 'en').toLowerCase();
-    if (sys.startsWith('ru')) return TR['Русский'];
-    if (sys.startsWith('uk')) return TR['Українська'];
-    if (sys.startsWith('pl')) return TR['Polski'];
-    if (sys.startsWith('de')) return TR['Deutsch'];
-    if (sys.startsWith('fr')) return TR['Français'];
-    if (sys.startsWith('es')) return TR['Español'];
-    if (sys.startsWith('pt')) return TR['Português'];
-    if (sys.startsWith('it')) return TR['Italiano'];
-    if (sys.startsWith('zh')) return TR['中文'];
-    if (sys.startsWith('ja')) return TR['日本語'];
-    return TR['English'];
+    let lang = 'English';
+    if (sys.startsWith('ru')) lang = 'Русский';
+    else if (sys.startsWith('uk')) lang = 'Українська';
+    else if (sys.startsWith('pl')) lang = 'Polski';
+    else if (sys.startsWith('de')) lang = 'Deutsch';
+    else if (sys.startsWith('fr')) lang = 'Français';
+    else if (sys.startsWith('es')) lang = 'Español';
+    else if (sys.startsWith('pt')) lang = 'Português';
+    else if (sys.startsWith('it')) lang = 'Italiano';
+    else if (sys.startsWith('zh')) lang = '中文';
+    else if (sys.startsWith('ja')) lang = '日本語';
+    return _applyFreqLabels(TR[lang]);
 }
 
 function _readJson(path, fallback) {
