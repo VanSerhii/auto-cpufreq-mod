@@ -28,6 +28,7 @@
 * **🖥️ Логичная компоновка «Информация о системе»:** чёткое разделение на **Аппаратную часть** (Устройство, Процессор, Ядра, Архитектура, GPU, ОЗУ) и **Программную среду** (Дистрибутив, Ядро Linux, Окружение Wayland/X11, Драйвер ЦП, Аптайм).
 * **🎨 10 встроенных скинов и 11 языков:** мгновенное переключение тем оформления (*Аврора Pro, Карбон, Рубин, Сапфир, Неон, Киберпанк, Матрица, Fallout Pip-Boy, Модерн, Стандарт*) и локализация на 11 языков без перезапуска.
 * **🔍 Автомасштабирование HiDPI и виджет GNOME Shell:** автоматическая адаптация под экраны Full HD, 2K и 4K, а также живой индикатор частоты, температуры и мини-графиков в верхней панели GNOME.
+* **🧪 Экспериментальные возможности (Experimental Lab):** расширенные инструменты тонкой настройки для опытных пользователей — ручное ограничение диапазона частот ЦП (Intel/AMD), принудительное управление Turbo Boost, расширенные параметры планировщика и живой редактор конфигурации.
 
 ---
 
@@ -43,6 +44,7 @@
 * **🖥️ Logical Hardware / Software System Info:** Clean split view of **Hardware** (Device, CPU, Cores, Arch, GPU, RAM) and **Software** (Distro, Kernel, Desktop/Wayland, CPU Driver, Uptime).
 * **🎨 10 UI Skins & 11 Languages:** Live theme switching (*Aurora Pro, Carbon, Ruby, Sapphire, Neon, Cyberpunk, Matrix, Fallout Pip-Boy, Modern, Standard*) and instant switching between 11 languages.
 * **🔍 HiDPI Auto-Scaling & GNOME Top Bar Widget:** Automatic DPI scaling for 1080p, 2K, and 4K displays plus a live GNOME Shell top bar monitor.
+* **🧪 Experimental Features (Experimental Lab):** Advanced tuning tools for power users — manual CPU min/max frequency clamping (Intel & AMD), direct Turbo Boost override, deep power-saving tweaks, and built-in config editor.
 
 ---
 
