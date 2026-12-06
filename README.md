@@ -6,11 +6,7 @@
 
 **Advanced GTK3 GUI, Real-Time 3-Lane Cairo Telemetry, Smart Guard & GNOME Shell Widget for Linux Laptops & Desktops**
 
-[![Release](https://shields.io)](https://github.com)
-[![Platform](https://shields.io)](https://github.com)
-[![Skins](https://shields.io)](#)
-[![Languages](https://shields.io)](#)
-[![License](https://shields.io)](LICENSE)
+`🚀 Release v3.2.0-11` · `🐧 Ubuntu | Debian | Fedora | Arch` · `🎨 10 UI Skins` · `🌍 11 Languages` · `⚖️ GPLv3`
 
 *Built on top of the legendary [AdnanHodzic/auto-cpufreq](https://github.com) core engine.*
 
