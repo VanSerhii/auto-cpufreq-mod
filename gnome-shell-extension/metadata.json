@@ -1,0 +1,7 @@
+{
+  "uuid": "auto-cpufreq-mod@VanSerhii",
+  "name": "auto-cpufreq mod by VanSerhii Quick Settings",
+  "description": "Quick Settings CPU frequency switcher for auto-cpufreq mod by VanSerhii",
+  "shell-version": ["45", "46", "47", "48", "49", "50"],
+  "version": 1
+}

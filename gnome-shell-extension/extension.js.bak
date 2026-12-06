@@ -1,0 +1,376 @@
+import GObject from 'gi://GObject';
+import GLib from 'gi://GLib';
+import St from 'gi://St';
+import Clutter from 'gi://Clutter';
+import Cairo from 'gi://cairo';
+import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
+import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
+import * as QuickSettings from 'resource:///org/gnome/shell/ui/quickSettings.js';
+import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
+
+const STATE_FILE = '/var/tmp/amd-freq-mode.txt';
+const PANEL_CFG = '/var/tmp/auto-cpufreq-panel-osd.txt';
+const LANG_FILE = '/var/tmp/auto-cpufreq-lang.txt';
+const MODE_IDS = ['default', 'eco', 'std', 'turbo'];
+
+const I18N = {
+    'Русский':    {title: 'Частота ЦП', auto: 'Авто', eco: 'Эко', std: 'Стандарт', turbo: 'Разгон', def: 'По дефолту (Авто)', osd: 'Индикатор на верхней панели', open: 'Открыть auto-cpufreq', mhz: 'МГц', load: 'Загрузка ЦП', volt: 'Напряжение', pwr: 'Мощность', temp: 'Температура', uptime: 'Время работы', profile: 'Режим частоты'},
+    'Українська': {title: 'Частота ЦП', auto: 'Авто', eco: 'Еко', std: 'Стандарт', turbo: 'Розгін', def: 'За дефолтом (Авто)', osd: 'Індикатор на верхній панелі', open: 'Відкрити auto-cpufreq', mhz: 'МГц', load: 'Завантаження ЦП', volt: 'Напруга', pwr: 'Потужність', temp: 'Температура', uptime: 'Час роботи', profile: 'Режим частоти'},
+    'English':    {title: 'CPU Frequency', auto: 'Auto', eco: 'Eco', std: 'Standard', turbo: 'Overclock', def: 'Default (Auto)', osd: 'Top bar indicator', open: 'Open auto-cpufreq', mhz: 'MHz', load: 'CPU Usage', volt: 'CPU Voltage', pwr: 'CPU Power', temp: 'Temperature', uptime: 'System Uptime', profile: 'Frequency Profile'},
+    'Polski':     {title: 'Częstotliwość CPU', auto: 'Auto', eco: 'Eko', std: 'Standard', turbo: 'Podkręcanie', def: 'Domyślny (Auto)', osd: 'Wskaźnik na górnym pasku', open: 'Otwórz auto-cpufreq', mhz: 'MHz', load: 'Użycie CPU', volt: 'Napięcie CPU', pwr: 'Moc CPU', temp: 'Temperatura', uptime: 'Czas pracy', profile: 'Profil częstotliwości'},
+    'Deutsch':    {title: 'CPU-Frequenz', auto: 'Auto', eco: 'Öko', std: 'Standard', turbo: 'Übertaktung', def: 'Standard (Auto)', osd: 'Anzeige in der oberen Leiste', open: 'auto-cpufreq öffnen', mhz: 'MHz', load: 'CPU-Auslastung', volt: 'Spannung', pwr: 'Leistung', temp: 'Temperatur', uptime: 'Betriebszeit', profile: 'Frequenzprofil'},
+    'Français':   {title: 'Fréquence CPU', auto: 'Auto', eco: 'Éco', std: 'Standard', turbo: 'Overclocking', def: 'Par défaut (Auto)', osd: 'Indicateur barre supérieure', open: 'Ouvrir auto-cpufreq', mhz: 'MHz', load: 'Utilisation CPU', volt: 'Tension', pwr: 'Puissance', temp: 'Température', uptime: 'Temps de fonctionnement', profile: 'Profil de fréquence'},
+    'Español':    {title: 'Frecuencia CPU', auto: 'Auto', eco: 'Eco', std: 'Estándar', turbo: 'Overclock', def: 'Por defecto (Auto)', osd: 'Indicador barra superior', open: 'Abrir auto-cpufreq', mhz: 'MHz', load: 'Uso de CPU', volt: 'Voltaje', pwr: 'Potencia', temp: 'Temperatura', uptime: 'Tiempo activo', profile: 'Perfil de frecuencia'},
+    'Português':  {title: 'Frequência CPU', auto: 'Auto', eco: 'Eco', std: 'Padrão', turbo: 'Overclock', def: 'Padrão (Auto)', osd: 'Indicador na barra superior', open: 'Abrir auto-cpufreq', mhz: 'MHz', load: 'Uso da CPU', volt: 'Tensão', pwr: 'Potência', temp: 'Temperatura', uptime: 'Tempo de atividade', profile: 'Perfil de frequência'},
+    'Italiano':   {title: 'Frequenza CPU', auto: 'Auto', eco: 'Eco', std: 'Standard', turbo: 'Overclock', def: 'Predefinito (Auto)', osd: 'Indicatore barra superiore', open: 'Apri auto-cpufreq', mhz: 'MHz', load: 'Utilizzo CPU', volt: 'Tensione', pwr: 'Potenza', temp: 'Temperatura', uptime: 'Tempo di attività', profile: 'Profilo frequenza'},
+    '中文':        {title: 'CPU 频率', auto: '自动', eco: '节能', std: '标准', turbo: '超频', def: '默认 (自动)', osd: '顶栏频率指示器', open: '打开 auto-cpufreq', mhz: 'MHz', load: 'CPU 使用率', volt: '电压', pwr: '功耗', temp: '温度', uptime: '运行时间', profile: '频率模式'},
+    '日本語':      {title: 'CPU周波数', auto: '自動', eco: 'エコ', std: '標準', turbo: 'オーバークロック', def: 'デフォルト (自動)', osd: 'トップバー表示', open: 'auto-cpufreq を開く', mhz: 'MHz', load: 'CPU使用率', volt: '電圧', pwr: '消費電力', temp: '温度', uptime: '稼働時間', profile: '周波数モード'},
+};
+
+function getStrings(lang) {
+    const t = I18N[lang] || I18N['Русский'];
+    return {
+        t,
+        labels: {default: t.def, eco: `800 ${t.mhz} (${t.eco})`, std: `1400 ${t.mhz} (${t.std})`, turbo: `2300 ${t.mhz} (${t.turbo})`},
+        shorts: {default: t.auto, eco: `800 ${t.mhz}`, std: `1400 ${t.mhz}`, turbo: `2300 ${t.mhz}`}
+    };
+}
+
+let _prevIdle = 0, _prevTotal = 0, _cpuModel = "CPU";
+try {
+    const [ok, bytes] = GLib.file_get_contents("/proc/cpuinfo");
+    if (ok) {
+        const m = new TextDecoder().decode(bytes).match(/model name\s*:\s*(.+)/);
+        if (m) _cpuModel = m.at(1).replace(/APU with Radeon.*/i, "").trim();
+    }
+} catch (e) {}
+
+function collectStats() {
+    let avgMhz = 0, tempC = 0, usagePct = 0, loadAvg = "—", uptimeStr = "—";
+    try {
+        const [ok, bytes] = GLib.file_get_contents("/proc/cpuinfo");
+        if (ok) {
+            let sum = 0, cnt = 0;
+            for (const line of new TextDecoder().decode(bytes).split("\n")) {
+                if (line.startsWith("cpu MHz")) {
+                    const val = parseFloat(line.split(":").at(1));
+                    if (!isNaN(val)) { sum += val; cnt++; }
+                }
+            }
+            if (cnt > 0) avgMhz = Math.round(sum / cnt);
+        }
+    } catch (e) {}
+
+    try {
+        const [ok, bytes] = GLib.file_get_contents("/proc/stat");
+        if (ok) {
+            const firstLine = new TextDecoder().decode(bytes).split("\n").at(0).trim();
+            const parts = firstLine.split(/\s+/).slice(1).map(Number);
+            const idle = (parts.at(3) || 0) + (parts.at(4) || 0);
+            const total = parts.reduce((a, b) => a + b, 0);
+            if (_prevTotal > 0 && total > _prevTotal) {
+                usagePct = Math.round(100 * (1 - (idle - _prevIdle) / (total - _prevTotal)));
+            }
+            _prevIdle = idle; _prevTotal = total;
+        }
+    } catch (e) {}
+
+    try {
+        const dir = GLib.Dir.open("/sys/class/hwmon", 0);
+        let name;
+        while ((name = dir.read_name()) !== null) {
+            const tPath = "/sys/class/hwmon/" + name + "/temp1_input";
+            const nPath = "/sys/class/hwmon/" + name + "/name";
+            if (GLib.file_test(tPath, GLib.FileTest.EXISTS)) {
+                const [ok, bytes] = GLib.file_get_contents(tPath);
+                if (ok) {
+                    const milli = parseInt(new TextDecoder().decode(bytes).trim());
+                    if (milli > 1000 && milli < 125000) {
+                        const deg = Math.round(milli / 1000);
+                        let sName = "";
+                        if (GLib.file_test(nPath, GLib.FileTest.EXISTS)) {
+                            const [okN, bN] = GLib.file_get_contents(nPath);
+                            if (okN) sName = new TextDecoder().decode(bN).trim().toLowerCase();
+                        }
+                        if (/k10temp|coretemp|zenpower|cpu/.test(sName)) { tempC = deg; break; }
+                        if (tempC === 0) tempC = deg;
+                    }
+                }
+            }
+        }
+    } catch (e) {}
+
+    try {
+        const [ok, bytes] = GLib.file_get_contents("/proc/loadavg");
+        if (ok) loadAvg = new TextDecoder().decode(bytes).trim().split(/\s+/).slice(0, 3).join("  ");
+    } catch (e) {}
+
+    try {
+        const [ok, bytes] = GLib.file_get_contents("/proc/uptime");
+        if (ok) {
+            const sec = Math.floor(parseFloat(new TextDecoder().decode(bytes).split(" ").at(0)));
+            const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+            uptimeStr = h + "h " + m + "m " + s + "s";
+        }
+    } catch (e) {}
+
+    let volts = (avgMhz <= 950 ? 0.91 : (avgMhz <= 1450 ? 1.08 : (avgMhz <= 1900 ? 1.20 : 1.32))).toFixed(2);
+    let watts = (6.5 + 24.5 * (avgMhz / 1400.0) * Math.pow(parseFloat(volts) / 1.08, 2) * (0.22 + 0.78 * (usagePct / 100.0))).toFixed(1);
+    try {
+        if (GLib.file_test("/dev/shm/auto-cpufreq-live.txt", GLib.FileTest.EXISTS)) {
+            const [ok, bytes] = GLib.file_get_contents("/dev/shm/auto-cpufreq-live.txt");
+            if (ok) {
+                const segs = new TextDecoder().decode(bytes).trim().split("|");
+                const ts = parseFloat(segs.at(0));
+                if (!isNaN(ts) && (Date.now() / 1000 - ts) < 2.5) {
+                    volts = segs.at(1);
+                    watts = segs.at(2);
+                    avgMhz = parseInt(segs.at(3)) || avgMhz;
+                    const tLive = parseInt(segs.at(4));
+                    if (tLive > 0) tempC = tLive;
+                    const uLive = parseInt(segs.at(5));
+                    if (!isNaN(uLive)) usagePct = uLive;
+                }
+            }
+        }
+    } catch (e) {}
+    return {avgMhz, tempC, usagePct, loadAvg, uptimeStr, model: _cpuModel, volts, watts};
+}
+
+const TopBarCpuButton = GObject.registerClass(
+class TopBarCpuButton extends PanelMenu.Button {
+    _init(onModeSelect) {
+        super._init(0.5, "auto-cpufreq Top Monitor");
+        this._histFreq = Array.from({length: 32}, () => 15);
+        this._histUsage = Array.from({length: 32}, () => 5);
+        this._histTemp = Array.from({length: 32}, () => 40);
+
+        this._label = new St.Label({text: "—", y_align: Clutter.ActorAlign.CENTER, style: "font-weight: bold; font-size: 12px; padding: 0 6px;"});
+        this.add_child(this._label);
+
+        const card = new St.BoxLayout({vertical: true, style: "padding: 8px 14px; min-width: 255px; spacing: 4px;"});
+        this._hdrTitle = new St.Label({text: "ЦП", style: "font-weight: bold; font-size: 14px; text-align: center;"});
+        this._hdrModel = new St.Label({text: _cpuModel, style: "font-size: 11px; color: #94a3b8; text-align: center; margin-bottom: 2px;"});
+        card.add_child(this._hdrTitle);
+        card.add_child(this._hdrModel);
+
+        const makeRow = (kTxt) => {
+            const r = new St.BoxLayout({style: "padding: 1px 0;"});
+            const k = new St.Label({text: kTxt, x_expand: true, style: "font-size: 12px; color: #cbd5e1;"});
+            const v = new St.Label({text: "—", style: "font-weight: bold; font-size: 12px;"});
+            r.add_child(k); r.add_child(v); card.add_child(r);
+            return {k, v};
+        };
+
+        const makeChart = (getArr, getRgb) => {
+            const area = new St.DrawingArea({style: "height: 36px; margin: 1px 0 4px 0; border: 1px solid rgba(148,163,184,0.28); border-radius: 4px; background-color: rgba(15,23,42,0.75);"});
+            area.connect("repaint", (a) => {
+                const cr = a.get_context();
+                const [w, h] = a.get_surface_size();
+                const arr = getArr();
+                const [r, g, b] = getRgb();
+                const n = arr.length;
+                cr.setSourceRGBA(r, g, b, 0.24);
+                cr.moveTo(0, h);
+                for (let i = 0; i < n; i++) {
+                    const x = (i / (n - 1)) * w;
+                    const y = h - (arr.at(i) / 100) * (h - 4) - 2;
+                    cr.lineTo(x, y);
+                }
+                cr.lineTo(w, h); cr.closePath(); cr.fill();
+                cr.setSourceRGBA(r, g, b, 0.95);
+                cr.setLineWidth(1.6);
+                for (let i = 0; i < n; i++) {
+                    const x = (i / (n - 1)) * w;
+                    const y = h - (arr.at(i) / 100) * (h - 4) - 2;
+                    if (i === 0) cr.moveTo(x, y); else cr.lineTo(x, y);
+                }
+                cr.stroke();
+            });
+            card.add_child(area);
+            return area;
+        };
+
+        this._rowFreq = makeRow("Частота ЦП:");
+        this._graphFreq = makeChart(() => this._histFreq, () => [0.0, 0.94, 1.0]);
+
+        this._rowUsage = makeRow("Загрузка ЦП:");
+        this._graphUsage = makeChart(() => this._histUsage, () => [0.0, 0.90, 0.46]);
+
+        this._rowTemp = makeRow("Температура:");
+        this._graphTemp = makeChart(() => this._histTemp, () => (this._lastTemp >= 70 ? [1.0, 0.32, 0.32] : [1.0, 0.67, 0.25]));
+
+        this._rowVolt = makeRow("Напряжение:");
+        this._rowPwr = makeRow("Мощность:");
+        this._rowLoad = makeRow("Load average:");
+        this._rowUp = makeRow("Время работы:");
+
+        const cardItem = new PopupMenu.PopupBaseMenuItem({reactive: false, can_focus: false});
+        cardItem.add_child(card);
+        this.menu.addMenuItem(cardItem);
+        this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
+
+        this._items = {};
+        for (const id of MODE_IDS) {
+            const item = new PopupMenu.PopupMenuItem("");
+            item.connect("activate", () => onModeSelect(id));
+            this.menu.addMenuItem(item);
+            this._items[id] = item;
+        }
+        this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
+        this._openItem = new PopupMenu.PopupMenuItem("");
+        this._openItem.connect("activate", () => GLib.spawn_command_line_async("/opt/auto-cpufreq/current/venv/bin/auto-cpufreq-gtk"));
+        this.menu.addMenuItem(this._openItem);
+    }
+
+    updateDisplay(modeId, lang, st) {
+        const s = getStrings(lang);
+        const ghz = st.avgMhz > 0 ? (st.avgMhz / 1000).toFixed(2) + " GHz" : "—";
+        const tmp = st.tempC > 0 ? "  " + st.tempC + "°C" : "";
+        this._label.set_text(ghz + tmp);
+        this._lastTemp = st.tempC;
+
+        const fCol = st.avgMhz < 1000 ? "#40c4ff" : (st.avgMhz < 1500 ? "#00e676" : (st.avgMhz < 2100 ? "#ffab40" : "#00f0ff"));
+        const tCol = st.tempC < 55 ? "#00f0ff" : (st.tempC < 75 ? "#ffab40" : "#ff5252");
+
+        this._hdrTitle.set_text(s.t.title);
+        this._rowFreq.k.set_text(s.t.title + ":");
+        this._rowFreq.v.set_text(st.avgMhz + " " + s.t.mhz);
+        this._rowFreq.v.set_style("font-weight: bold; font-size: 12px; color: " + fCol + ";");
+
+        this._rowUsage.k.set_text(s.t.load + ":");
+        this._rowUsage.v.set_text(st.usagePct + "%");
+        this._rowUsage.v.set_style("font-weight: bold; font-size: 12px; color: #00e676;");
+
+        this._rowTemp.k.set_text(s.t.temp + ":");
+        this._rowTemp.v.set_text(st.tempC > 0 ? st.tempC + " °C" : "—");
+        this._rowTemp.v.set_style("font-weight: bold; font-size: 12px; color: " + tCol + ";");
+
+        this._rowVolt.k.set_text(s.t.volt + ":");
+        this._rowVolt.v.set_text(st.volts + " V");
+        this._rowVolt.v.set_style("font-weight: bold; font-size: 12px; color: #ea80fc;");
+        this._rowPwr.k.set_text(s.t.pwr + ":");
+        this._rowPwr.v.set_text(st.watts + " W");
+        this._rowPwr.v.set_style("font-weight: bold; font-size: 12px; color: #ffab40;");
+        this._rowLoad.v.set_text(st.loadAvg);
+        this._rowUp.k.set_text(s.t.uptime + ":");
+        this._rowUp.v.set_text(st.uptimeStr);
+
+        const fPct = st.avgMhz > 0 ? Math.min(100, Math.max(6, Math.round(((st.avgMhz - 700) / 1700) * 100))) : 5;
+        const uPct = Math.min(100, Math.max(4, st.usagePct));
+        const tPct = st.tempC > 0 ? Math.min(100, Math.max(8, Math.round(((st.tempC - 25) / 65) * 100))) : 10;
+
+        this._histFreq.push(fPct); this._histFreq.shift();
+        this._histUsage.push(uPct); this._histUsage.shift();
+        this._histTemp.push(tPct); this._histTemp.shift();
+
+        this._graphFreq.queue_repaint();
+        this._graphUsage.queue_repaint();
+        this._graphTemp.queue_repaint();
+
+        this._openItem.label.set_text("⚙  " + s.t.open);
+        for (const id of MODE_IDS) {
+            this._items[id].label.set_text(s.labels[id]);
+            this._items[id].setOrnament(id === modeId ? PopupMenu.Ornament.CHECK : PopupMenu.Ornament.NONE);
+        }
+    }
+});
+
+const CpuFreqToggle = GObject.registerClass(
+class CpuFreqToggle extends QuickSettings.QuickMenuToggle {
+    _init(onPanelToggle, initialPanelState) {
+        super._init({title: 'Частота ЦП', subtitle: '2300 МГц', iconName: 'speedometer-symbolic', toggleMode: true});
+        this._items = {};
+        for (const id of MODE_IDS) {
+            const item = new PopupMenu.PopupMenuItem('');
+            item.connect('activate', () => this.setMode(id));
+            this.menu.addMenuItem(item);
+            this._items[id] = item;
+        }
+        this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
+        this._osdSwitch = new PopupMenu.PopupSwitchMenuItem('', initialPanelState);
+        this._osdSwitch.connect('toggled', (_item, state) => onPanelToggle(state));
+        this.menu.addMenuItem(this._osdSwitch);
+        this._openItem = new PopupMenu.PopupMenuItem('');
+        this._openItem.connect('activate', () => GLib.spawn_command_line_async('/opt/auto-cpufreq/current/venv/bin/auto-cpufreq-gtk'));
+        this.menu.addMenuItem(this._openItem);
+        this.connect('clicked', () => this.setMode(this.checked ? 'turbo' : 'std'));
+    }
+    setMode(modeId) {
+        GLib.spawn_command_line_async(`sudo /usr/local/bin/set-amd-freq ${modeId}`);
+        this.applyVisual(modeId, this._curLang || 'Русский');
+    }
+    applyVisual(modeId, lang) {
+        this._curLang = lang;
+        const s = getStrings(lang);
+        this.title = s.t.title;
+        this.subtitle = s.shorts[modeId] || s.shorts.default;
+        this.checked = (modeId === 'turbo');
+        this.menu.setHeader('speedometer-symbolic', s.t.title, 'auto-cpufreq mod by www12');
+        this._osdSwitch.label.set_text(s.t.osd);
+        this._openItem.label.set_text(s.t.open);
+        for (const id of MODE_IDS) {
+            this._items[id].label.set_text(s.labels[id]);
+            this._items[id].setOrnament(id === modeId ? PopupMenu.Ornament.CHECK : PopupMenu.Ornament.NONE);
+        }
+    }
+});
+
+const CpuFreqIndicator = GObject.registerClass(
+class CpuFreqIndicator extends QuickSettings.SystemIndicator {
+    _init() {
+        super._init();
+        let showPanel = true;
+        if (GLib.file_test(PANEL_CFG, GLib.FileTest.EXISTS)) {
+            try {
+                const [ok, bytes] = GLib.file_get_contents(PANEL_CFG);
+                if (ok && new TextDecoder().decode(bytes).trim() === '0') showPanel = false;
+            } catch (e) {}
+        }
+        this._topBtn = new TopBarCpuButton((modeId) => this._toggle.setMode(modeId));
+        Main.panel.addToStatusArea('auto-cpufreq-top-osd', this._topBtn, 1, 'center');
+        this._topBtn.visible = showPanel;
+        this._toggle = new CpuFreqToggle((enabled) => {
+            this._topBtn.visible = enabled;
+            try { GLib.file_set_contents(PANEL_CFG, enabled ? '1' : '0'); } catch (e) {}
+        }, showPanel);
+        this.quickSettingsItems.push(this._toggle);
+        this._syncAll();
+        this._timerId = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, 1, () => { this._syncAll(); return GLib.SOURCE_CONTINUE; });
+    }
+    _syncAll() {
+        const _sysMap = {ru: 'Русский', uk: 'Українська', en: 'English', pl: 'Polski', de: 'Deutsch', fr: 'Français', es: 'Español', pt: 'Português', it: 'Italiano', zh: '中文', ja: '日本語'};
+        const _sysPref = (GLib.get_language_names().at(0) || 'en').slice(0, 2).toLowerCase();
+        let modeId = 'turbo', lang = _sysMap[_sysPref] || 'English';
+        try {
+            const [ok, bytes] = GLib.file_get_contents(STATE_FILE);
+            if (ok) {
+                let raw = new TextDecoder().decode(bytes).trim();
+                modeId = ({'800': 'eco', '1400': 'std', '2300': 'turbo'})[raw] || raw;
+            }
+        } catch (e) {}
+        try {
+            const [ok, bytes] = GLib.file_get_contents(LANG_FILE);
+            if (ok) lang = new TextDecoder().decode(bytes).trim() || 'Русский';
+        } catch (e) {}
+        const st = collectStats();
+        this._toggle.applyVisual(modeId, lang);
+        if (this._topBtn) this._topBtn.updateDisplay(modeId, lang, st);
+    }
+    destroy() {
+        if (this._timerId) { GLib.source_remove(this._timerId); this._timerId = null; }
+        if (this._topBtn) { this._topBtn.destroy(); this._topBtn = null; }
+        super.destroy();
+    }
+});
+
+export default class AutoCpufreqModExtension extends Extension {
+    enable() {
+        this._indicator = new CpuFreqIndicator();
+        Main.panel.statusArea.quickSettings.addExternalIndicator(this._indicator);
+    }
+    disable() {
+        if (this._indicator) { this._indicator.destroy(); this._indicator = null; }
+    }
+}
