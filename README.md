@@ -74,7 +74,7 @@
 
 **GNOME Shell Top Bar & Quick Settings Live Widget**
 
-<img src="5.png" width="240" alt="GNOME Shell Top Bar Widget" />
+<a href="5.png"><img src="5.png" height="185" alt="GNOME Shell Top Bar Widget" /></a>
 
 </div>
 
