@@ -70,6 +70,14 @@
 | **Power & Voltage Monitor** | **Multi-Language & System Info** |
 | ![Power Monitor](3.png) | ![System Info](4.png) |
 
+<div align="center">
+
+**GNOME Shell Top Bar & Quick Settings Live Widget**
+
+<img src="5.png" width="420" alt="GNOME Shell Top Bar Widget" />
+
+</div>
+
 ---
 
 ## 📦 Installation / Установка
