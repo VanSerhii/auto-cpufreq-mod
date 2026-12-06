@@ -66,15 +66,15 @@
 
 | Main Dashboard & 3-Lane Telemetry | 10 Built-in UI Skins & HiDPI |
 | :---: | :---: |
-| ![Main Dashboard](1.png) | ![UI Skins](2.png) |
+| ![Main Dashboard](screenshot-dashboard.png) | ![UI Skins](screenshot-skins.png) |
 | **Power & Voltage Monitor** | **Multi-Language & System Info** |
-| ![Power Monitor](3.png) | ![System Info](4.png) |
+| ![Power Monitor](screenshot-power-monitor.png) | ![System Info](screenshot-system-info.png) |
 
 <div align="center">
 
 **GNOME Shell Top Bar & Quick Settings Live Widget**
 
-<a href="5.png"><img src="5.png" height="185" alt="GNOME Shell Top Bar Widget" /></a>
+<a href="screenshot-gnome-widget.png"><img src="screenshot-gnome-widget.png" height="185" alt="GNOME Shell Top Bar Widget" /></a>
 
 </div>
 
