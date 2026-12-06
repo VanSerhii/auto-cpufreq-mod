@@ -1,0 +1,28 @@
+name: "💡 Feature Request / Предложить улучшение / Запропонувати ідею / Zaproponuj funkcję (11 Languages)"
+description: "Suggest a new feature, UI skin, or translation (EN • RU • UK • PL • DE • FR • ES • PT • IT • ZH • JA)"
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share your idea in **any of the 11 supported languages**:
+        * 🇬🇧 **EN:** Suggest a new feature, skin, or sensor support.
+        * 🇷🇺 **RU:** Предложите новую функцию, скин или поддержку датчиков.
+        * 🇺🇦 **UK:** Запропонуйте нову функцію, скін або підтримку датчиків.
+        * 🇵🇱 **PL:** Zaproponuj nową funkcję, motyw lub obsługę czujników.
+        * 🇩🇪 **DE:** Schlagen Sie eine neue Funktion, ein Design oder Sensor-Support vor.
+        * 🇫🇷 **FR:** Proposez une nouvelle fonctionnalité, un thème ou un support matériel.
+        * 🇪🇸 **ES:** Sugiera una nueva función, tema o soporte de sensores.
+        * 🇵🇹 **PT:** Sugira um novo recurso, tema ou suporte de sensores.
+        * 🇮🇹 **IT:** Suggerisci una nuova funzionalità, un tema o il supporto sensori.
+        * 🇨🇳 **ZH:** 欢迎提出新功能、新皮肤或硬件传感器支持建议。
+        * 🇯🇵 **JA:** 新機能、スキン、センサー対応などのアイデアをお寄せください。
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: "Your Idea / Ваше предложение / Ваша пропозиція / Twoja propozycja"
+      placeholder: "Describe how this feature would help / Опишите, как эта функция поможет"
+    validations:
+      required: true

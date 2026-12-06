@@ -1,0 +1,65 @@
+name: "🐞 Bug Report / Сообщить об ошибке / Повідомити про помилку / Zgłoś błąd (11 Languages)"
+description: "Report a bug or hardware sensor issue (EN • RU • UK • PL • DE • FR • ES • PT • IT • ZH • JA)"
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You can write your report in **any of the 11 supported languages**:
+        * 🇬🇧 **EN:** Please describe the issue and your hardware below.
+        * 🇷🇺 **RU:** Опишите ошибку и конфигурацию вашего устройства ниже.
+        * 🇺🇦 **UK:** Опишіть помилку та конфігурацію вашого пристрою нижче.
+        * 🇵🇱 **PL:** Opisz błąd oraz konfigurację swojego urządzenia poniżej.
+        * 🇩🇪 **DE:** Bitte beschreiben Sie das Problem und Ihre Hardware unten.
+        * 🇫🇷 **FR:** Veuillez décrire le problème et votre matériel ci-dessous.
+        * 🇪🇸 **ES:** Por favor, describa el problema y su hardware a continuación.
+        * 🇵🇹 **PT:** Por favor, descreva o problema e o seu hardware abaixo.
+        * 🇮🇹 **IT:** Descrivi il problema e il tuo hardware qui sotto.
+        * 🇨🇳 **ZH:** 请在下方描述遇到的问题及您的硬件配置。
+        * 🇯🇵 **JA:** 以下に不具合の内容とハードウェア構成をご記入ください。
+
+  - type: dropdown
+    id: distro
+    attributes:
+      label: "Linux Distribution / Дистрибутив / Dystrybucja / Distribution"
+      options:
+        - "Ubuntu / Linux Mint / Pop!_OS (.deb)"
+        - "Debian (.deb)"
+        - "Fedora / RHEL / AlmaLinux (.rpm)"
+        - "Arch Linux / Manjaro / EndeavourOS"
+        - "openSUSE"
+        - "Other / Другой"
+    validations:
+      required: true
+
+  - type: input
+    id: hardware
+    attributes:
+      label: "Laptop/PC Model & CPU / Модель ноутбука/ПК и ЦП / Model laptopa/PC i CPU"
+      placeholder: "e.g. HP Laptop 15-dw2xxx, Intel Core i3-1005G1 / Lenovo ThinkPad T14, AMD Ryzen 7"
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: "Mod Version / Версия / Версія / Wersja"
+      value: "v3.2.0-11"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: "Problem Description / Описание ошибки / Опис помилки / Opis błędu"
+      placeholder: "What happened and what did you expect? / Что произошло и чего вы ожидали?"
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: "Terminal Output or Screenshots / Вывод терминала или скриншоты (optional)"
+      placeholder: "/opt/auto-cpufreq/current/venv/bin/auto-cpufreq-gtk"
+      render: bash
