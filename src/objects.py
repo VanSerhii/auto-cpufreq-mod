@@ -1,0 +1,695 @@
+import gi
+gi.require_version("Gdk", "3.0")
+gi.require_version("GdkPixbuf", "2.0")
+gi.require_version("Gtk", "3.0")
+from gi.repository import Gdk, GdkPixbuf, GLib, Gtk
+
+from os.path import isfile
+from platform import python_version
+from subprocess import getoutput, PIPE, run
+from threading import Thread
+
+from auto_cpufreq.config.config import config
+from auto_cpufreq.gui.diagnostics import diagnostics
+from auto_cpufreq.gui.desktop import open_containing_folder
+# Keep existing import path for downstream consumers while the implementation
+# lives next to the other view-specific GTK code.
+from auto_cpufreq.gui.monitor_view import MonitorModeView
+from auto_cpufreq.core import get_formatted_version, get_override, get_turbo_override
+from auto_cpufreq.globals import GITHUB, IS_INSTALLED_WITH_AUR, IS_INSTALLED_WITH_SNAP
+from auto_cpufreq.power_helper import bluetoothctl_exists
+
+
+
+def get_version():
+    # snap package
+    if IS_INSTALLED_WITH_SNAP: return getoutput(r"echo \(Snap\) $SNAP_VERSION")
+    # aur package
+    elif IS_INSTALLED_WITH_AUR: return getoutput("pacman -Qi auto-cpufreq | grep Version")
+    else:
+        # source code (auto-cpufreq-installer)
+        try: return get_formatted_version()
+        except Exception as e:
+            print(repr(e))
+            pass
+
+def get_bluetooth_boot_status():
+    if not bluetoothctl_exists:
+        return None
+    btconf = "/etc/bluetooth/main.conf"
+    try:
+        with open(btconf, "r") as f:
+            in_policy_section = False
+            for line in f:
+                stripped = line.strip()
+                if stripped.startswith("["):
+                    in_policy_section = stripped.lower() == "[policy]"
+                    continue
+                if not in_policy_section:
+                    continue
+                if stripped.startswith("#") or not stripped:
+                    continue
+                if stripped.startswith("AutoEnable="):
+                    value = stripped.split("=", 1)[1].strip().lower()
+                    return "on" if value == "true" else "off"
+            return "on"
+    except Exception:
+        return None
+
+def _run_privileged_async(arguments, callback):
+    def worker():
+        try:
+            result = run(
+                ["pkexec", "auto-cpufreq", *arguments],
+                stdout=PIPE,
+                stderr=PIPE,
+                text=True,
+            )
+            error = None
+        except OSError as e:
+            result = None
+            error = e
+
+        GLib.idle_add(callback, result, error)
+
+    try:
+        Thread(target=worker, daemon=True).start()
+    except RuntimeError as error:
+        # Deliver the failure through the same GTK callback, allowing every
+        # control to restore its enabled state without duplicated handling.
+        GLib.idle_add(callback, None, error)
+
+
+def _privileged_command_error(result, error):
+    if error is not None:
+        return str(error)
+    if result is None:
+        return "Command failed to start"
+    if result.returncode == 0:
+        return None
+    if result.returncode == 126:
+        return "Authorization was cancelled"
+    if result.returncode == 127:
+        return "Authorization failed"
+
+    stderr = (result.stderr or "").strip()
+    return stderr or (
+        f"Command failed with exit status "
+        f"{result.returncode}"
+    )
+
+
+def _request_status_refresh(widget):
+    parent = widget.get_toplevel()
+    refresh = getattr(parent, "request_refresh", None)
+
+    if callable(refresh):
+        refresh()
+
+
+def _run_power_state_command(
+    widget,
+    state_key,
+    arguments,
+    callback,
+):
+    parent = widget.get_toplevel()
+    begin = getattr(parent, "begin_power_state_apply", None)
+    finish = getattr(parent, "finish_power_state_apply", None)
+
+    tracked = (
+        callable(begin)
+        and callable(finish)
+        and begin(state_key)
+    )
+
+    def complete(result, error):
+        # The command may finish after the window has been destroyed.
+        # Never update detached widgets or schedule a new refresh then.
+        if getattr(parent, "destroyed", False):
+            return False
+        if tracked:
+            finish(
+                state_key,
+                _privileged_command_error(result, error) is None,
+            )
+
+        return callback(result, error)
+
+    _run_privileged_async(arguments, complete)
+
+
+class RadioButtonView(Gtk.Box):
+    def __init__(self):
+        super().__init__(orientation=Gtk.Orientation.HORIZONTAL)
+
+        self.set_hexpand(True)
+
+        self.label = Gtk.Label("Governor Override", name="bold")
+
+        self.default = Gtk.RadioButton.new_with_label_from_widget(None, "Default")
+        self.default.connect("toggled", self.on_button_toggled, "reset")
+        self.default.set_halign(Gtk.Align.END)
+        self.powersave = Gtk.RadioButton.new_with_label_from_widget(self.default, "Powersave")
+        self.powersave.connect("toggled", self.on_button_toggled, "powersave")
+        self.powersave.set_halign(Gtk.Align.END)
+        self.performance = Gtk.RadioButton.new_with_label_from_widget(self.default, "Performance")
+        self.performance.connect("toggled", self.on_button_toggled, "performance")
+        self.performance.set_halign(Gtk.Align.END)
+
+        # this keeps track of whether or not the button was toggled by the app or the user to prompt for authorization
+        self.set_by_app = True
+        self.set_selected()
+
+        self.pack_start(self.label, False, False, 0)
+        self.pack_start(self.default, True, True, 0)
+        self.pack_start(self.powersave, True, True, 0)
+        self.pack_start(self.performance, True, True, 0)
+
+    def on_button_toggled(self, button, override):
+        if not button.get_active():
+            return
+        if self.set_by_app:
+            self.set_by_app = False
+            return
+
+        self.set_sensitive(False)
+        _run_power_state_command(
+            self,
+            "governor",
+            [f"--force={override}"],
+            self._finish_command,
+        )
+
+    def _finish_command(self, result, error):
+        self.set_sensitive(True)
+
+        if _privileged_command_error(result, error) is None:
+            _request_status_refresh(self)
+        else:
+            self.set_by_app = True
+            self.set_selected()
+
+        return False
+
+    def set_selected(self):
+        override = get_override()
+        match override:
+            case "powersave": self.powersave.set_active(True)
+            case "performance": self.performance.set_active(True)
+            case "default":
+                # because this is the default button, it does not trigger the callback when set by the app
+                self.default.set_active(True)
+                if self.set_by_app: self.set_by_app = False
+
+class CPUTurboOverride(Gtk.Box):
+    def __init__(self):
+        super().__init__(orientation=Gtk.Orientation.HORIZONTAL)
+
+        self.set_hexpand(True)
+
+        self.label = Gtk.Label("CPU Turbo Override", name="bold")
+
+        self.auto = Gtk.RadioButton.new_with_label_from_widget(None, "Auto")
+        self.auto.connect("toggled", self.on_button_toggled,  "auto")
+        self.auto.set_halign(Gtk.Align.END)
+        self.never = Gtk.RadioButton.new_with_label_from_widget(self.auto, "Never")
+        self.never.connect("toggled", self.on_button_toggled,  "never")
+        self.never.set_halign(Gtk.Align.END)
+        self.always = Gtk.RadioButton.new_with_label_from_widget(self.auto, "Always")
+        self.always.connect("toggled", self.on_button_toggled, "always")
+        self.always.set_halign(Gtk.Align.END)
+
+        self.set_by_app = True
+        self.set_selected()
+
+        self.pack_start(self.label, False, False, 0)
+        self.pack_start(self.auto, True, True, 0)
+        self.pack_start(self.never, True, True, 0)
+        self.pack_start(self.always, True, True, 0)
+
+    def on_button_toggled(self, button, override):
+        if not button.get_active():
+            return
+        if self.set_by_app:
+            self.set_by_app = False
+            return
+
+        self.set_sensitive(False)
+        _run_power_state_command(
+            self,
+            "turbo",
+            [f"--turbo={override}"],
+            self._finish_command,
+        )
+
+    def _finish_command(self, result, error):
+        self.set_sensitive(True)
+
+        if _privileged_command_error(result, error) is None:
+            _request_status_refresh(self)
+        else:
+            self.set_by_app = True
+            self.set_selected()
+
+        return False
+
+    def set_selected(self):
+        override = get_turbo_override()
+        match override:
+            case "never": self.never.set_active(True)
+            case "always": self.always.set_active(True)
+            case "auto":
+                # because this is the default button, it does not trigger the callback when set by the app
+                self.auto.set_active(True)
+                if self.set_by_app: self.set_by_app = False
+
+class BluetoothBootControl(Gtk.Box):
+    def __init__(self, show_advanced_button=True):
+        super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+
+        self.set_hexpand(True)
+
+        self.advanced_btn = Gtk.Button(label="Advanced Settings")
+        self.advanced_btn.connect("clicked", self.on_advanced_clicked)
+        self.advanced_btn.set_halign(Gtk.Align.START)
+
+        self.revealer = Gtk.Revealer()
+        self.revealer.set_transition_type(Gtk.RevealerTransitionType.SLIDE_DOWN)
+        self.revealer.set_transition_duration(200)
+
+        self.inner_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
+        self.inner_box.set_hexpand(True)
+
+        self.label = Gtk.Label("Bluetooth on Boot", name="bold")
+
+        self.on_btn = Gtk.RadioButton.new_with_label_from_widget(None, "On")
+        self.on_btn.connect("toggled", self.on_button_toggled, "on")
+        self.on_btn.set_halign(Gtk.Align.END)
+        self.off_btn = Gtk.RadioButton.new_with_label_from_widget(self.on_btn, "Off")
+        self.off_btn.connect("toggled", self.on_button_toggled, "off")
+        self.off_btn.set_halign(Gtk.Align.END)
+
+        self.set_by_app = True
+        self.set_selected()
+
+        self.inner_box.pack_start(self.label, False, False, 0)
+        self.inner_box.pack_start(self.on_btn, True, True, 0)
+        self.inner_box.pack_start(self.off_btn, True, True, 0)
+
+        self.revealer.add(self.inner_box)
+
+        if show_advanced_button:
+            self.pack_start(self.advanced_btn, False, False, 0)
+        self.pack_start(self.revealer, False, False, 0)
+
+    def on_advanced_clicked(self, button):
+        revealed = self.revealer.get_reveal_child()
+        self.revealer.set_reveal_child(not revealed)
+        if revealed:
+            self.advanced_btn.set_label("Advanced Settings")
+        else:
+            self.advanced_btn.set_label("Hide Advanced Settings")
+
+    def on_button_toggled(self, button, action):
+        if not button.get_active():
+            return
+        if self.set_by_app:
+            self.set_by_app = False
+            return
+
+        option = (
+            "--bluetooth_boot_on"
+            if action == "on"
+            else "--bluetooth_boot_off"
+        )
+
+        self.set_sensitive(False)
+        self.advanced_btn.set_sensitive(False)
+        parent = self.get_toplevel()
+        _run_privileged_async(
+            [option],
+            lambda result, error: (
+                self._finish_command(result, error)
+                if not getattr(parent, "destroyed", False) else False
+            ),
+        )
+
+    def _finish_command(self, result, error):
+        self.set_sensitive(True)
+        self.advanced_btn.set_sensitive(True)
+
+        if _privileged_command_error(result, error) is not None:
+            self.set_by_app = True
+            self.set_selected()
+
+        return False
+
+    def set_selected(self):
+        status = get_bluetooth_boot_status()
+        match status:
+            case "off": self.off_btn.set_active(True)
+            case "on" | _:
+                # because this is the default button, it does not trigger the callback when set by the app
+                self.on_btn.set_active(True)
+                if self.set_by_app: self.set_by_app = False
+
+class DropDownMenu(Gtk.MenuButton):
+    def __init__(self, parent):
+        super().__init__()
+        self.set_halign(Gtk.Align.END)
+        self.set_valign(Gtk.Align.START)
+        self.image = Gtk.Image.new_from_icon_name("open-menu-symbolic", Gtk.IconSize.LARGE_TOOLBAR)
+        self.add(self.image)
+        self.menu = self.build_menu(parent)
+        self.set_popup(self.menu)
+
+    def build_menu(self, parent):
+        menu = Gtk.Menu()
+
+        daemon = Gtk.MenuItem(label="Remove Daemon")
+        daemon.connect("activate", self._remove_daemon, parent)
+        menu.append(daemon)
+
+        debug = Gtk.CheckMenuItem(label="Enable debug logging")
+        debug.set_active(diagnostics.enabled)
+        debug.connect("toggled", self._toggle_debug_logging, parent)
+        menu.append(debug)
+
+        log_location = Gtk.MenuItem(label="Debug log location")
+        log_location.connect("activate", self._show_debug_log_location, parent)
+        menu.append(log_location)
+
+        about = Gtk.MenuItem(label="About")
+        about.connect("activate", self.about_dialog, parent)
+        menu.append(about)
+
+        menu.show_all()
+        return menu
+
+    def _toggle_debug_logging(self, item, parent):
+        if getattr(self, "_syncing_debug_logging", False):
+            return
+        try:
+            diagnostics.set_enabled(item.get_active())
+        except (OSError, RuntimeError) as error:
+            self._syncing_debug_logging = True
+            try:
+                item.set_active(diagnostics.enabled)
+            finally:
+                self._syncing_debug_logging = False
+
+            dialog = Gtk.MessageDialog(
+                transient_for=parent,
+                message_type=Gtk.MessageType.ERROR,
+                buttons=Gtk.ButtonsType.OK,
+                text="Unable to change debug logging",
+            )
+            dialog.format_secondary_text(str(error))
+            dialog.set_destroy_with_parent(True)
+            dialog.connect("response", lambda widget, _response: widget.destroy())
+            dialog.show_all()
+
+
+    def _show_debug_log_location(self, _item, parent):
+        log_path = diagnostics.log_path
+        logging_enabled = diagnostics.enabled
+        if not log_path.is_file():
+            if logging_enabled:
+                status = "Log file unavailable. Check for logging errors."
+            else:
+                status = (
+                    "No log file yet. Enable debug logging to create one."
+                )
+        elif logging_enabled:
+            status = "Debug logging is enabled."
+        else:
+            status = "Debug logging is disabled. Showing the last session path."
+
+        dialog = Gtk.MessageDialog(
+            transient_for=parent,
+            message_type=Gtk.MessageType.INFO,
+            buttons=Gtk.ButtonsType.CLOSE,
+            text="GTK debug log location",
+        )
+        dialog.format_secondary_text(
+            f"File: {log_path.name}\n"
+            f"Directory: {log_path.parent}\n\n"
+            f"{status}\n\n"
+            "Each session supports three 1 MiB backups. "
+            "Review the contents before sharing."
+        )
+        dialog.add_button("Copy full path", Gtk.ResponseType.APPLY)
+        dialog.add_button("Open folder", Gtk.ResponseType.YES)
+        response = dialog.run()
+        if response == Gtk.ResponseType.APPLY:
+            dialog.get_clipboard(Gdk.SELECTION_CLIPBOARD).set_text(
+                str(log_path), -1
+            )
+        dialog.destroy()
+        if response == Gtk.ResponseType.YES:
+            if logging_enabled:
+                hint = (
+                    "Debug logging is enabled, but the directory is missing. "
+                    "Check for logging errors."
+                )
+            else:
+                hint = "Enable debug logging first to create the log directory."
+            open_containing_folder(parent, log_path, missing_hint=hint)
+
+    def about_dialog(self, MenuItem, parent):
+        dialog = AboutDialog(parent)
+        response = dialog.run()
+        dialog.destroy()
+
+    def _remove_daemon(self, MenuItem, parent):
+        confirm = ConfirmDialog(
+            parent,
+            message="Are you sure you want to remove the daemon?",
+        )
+        response = confirm.run()
+        confirm.destroy()
+
+        if response != Gtk.ResponseType.YES:
+            return
+
+        self.set_sensitive(False)
+        _run_privileged_async(
+            ["--remove"],
+            lambda result, error: self._finish_remove(
+                parent,
+                result,
+                error,
+            ),
+        )
+
+    def _finish_remove(self, parent, result, error):
+        self.set_sensitive(True)
+
+        try:
+            command_error = _privileged_command_error(
+                result,
+                error,
+            )
+            if command_error is not None:
+                raise RuntimeError(command_error)
+
+            dialog = Gtk.MessageDialog(
+                transient_for=parent,
+                message_type=Gtk.MessageType.INFO,
+                buttons=Gtk.ButtonsType.OK,
+                text="Daemon successfully removed",
+            )
+            dialog.format_secondary_text(
+                "The app will now close. "
+                "Please reopen to apply changes"
+            )
+            dialog.run()
+            dialog.destroy()
+            parent.destroy()
+
+        except Exception as e:
+            dialog = Gtk.MessageDialog(
+                transient_for=parent,
+                message_type=Gtk.MessageType.ERROR,
+                buttons=Gtk.ButtonsType.OK,
+                text="Daemon removal failed",
+            )
+            dialog.format_secondary_text(
+                f"The following error occurred:\n{e}"
+            )
+            dialog.run()
+            dialog.destroy()
+
+        return False
+
+def _open_url_safe(uri):
+    import os, subprocess
+    real_user = os.environ.get("SUDO_USER") or os.environ.get("PKEXEC_UID")
+    try:
+        if real_user and real_user != "0":
+            import pwd
+            pw = pwd.getpwuid(int(real_user)) if real_user.isdigit() else pwd.getpwnam(real_user)
+            uid = pw.pw_uid
+            env = os.environ.copy()
+            env["XDG_RUNTIME_DIR"] = f"/run/user/{uid}"
+            env["DBUS_SESSION_BUS_ADDRESS"] = f"unix:path=/run/user/{uid}/bus"
+            subprocess.Popen(["sudo", "-u", pw.pw_name, "xdg-open", uri], env=env)
+            return True
+    except Exception:
+        pass
+    try:
+        Gtk.show_uri_on_window(None, uri, 0)
+        return True
+    except Exception:
+        import webbrowser
+        webbrowser.open(uri)
+        return True
+
+def _get_core_ver():
+    try:
+        import importlib.metadata
+        return importlib.metadata.version("auto-cpufreq")
+    except Exception:
+        pass
+    try:
+        import auto_cpufreq
+        return getattr(auto_cpufreq, "__version__", "3.2.0")
+    except Exception:
+        return "3.2.0"
+
+class AboutDialog(Gtk.Dialog):
+    def __init__(self, parent):
+        super().__init__(title="About", transient_for=parent, flags=0)
+        self.set_default_size(430, 330)
+        self.set_resizable(False)
+        box = self.get_content_area()
+        box.set_spacing(10)
+        box.set_margin_top(18)
+        box.set_margin_bottom(18)
+        box.set_margin_start(24)
+        box.set_margin_end(24)
+
+        img = Gtk.Image()
+        try:
+            from gi.repository import GdkPixbuf
+            pb = GdkPixbuf.Pixbuf.new_from_file_at_scale("/usr/share/pixmaps/auto-cpufreq-full.png", 72, 72, True)
+            img.set_from_pixbuf(pb)
+        except Exception:
+            img.set_from_icon_name("auto-cpufreq", Gtk.IconSize.DIALOG)
+        box.pack_start(img, False, False, 2)
+
+        title = Gtk.Label()
+        title.set_markup("<span size='x-large' weight='bold'>auto-cpufreq mod by VanSerhii</span>")
+        title.set_justify(Gtk.Justification.CENTER)
+        box.pack_start(title, False, False, 0)
+
+        ver = Gtk.Label()
+        try:
+            mv = __import__("update_ui").MOD_VERSION
+        except Exception:
+            mv = "3.2.0-11"
+        cv = _get_core_ver()
+        ver.set_markup(f"<span foreground='#38bdf8' weight='bold'>v{mv}</span> <span foreground='#94a3b8'>(Core {cv})</span>")
+        ver.set_justify(Gtk.Justification.CENTER)
+        box.pack_start(ver, False, False, 0)
+
+        _orig_notes = {
+            "Статистика процессора": "Оригинальный проект автора находится здесь:",
+            "Статистика процесора": "Оригінальний проєкт автора знаходиться тут:",
+            "Statystyki procesora": "Oryginalny projekt autora znajduje się tutaj:",
+            "CPU-Statistiken": "Das Originalprojekt des Autors befindet sich hier:",
+            "Statistiques CPU": "Le projet original de l'auteur se trouve ici :",
+            "Estadísticas de CPU": "El proyecto original del autor se encuentra aquí:",
+            "Estatísticas da CPU": "O projeto original do autor está localizado aqui:",
+            "Statistiche CPU": "Il progetto originale dell'autore si trova qui:",
+            "处理器统计": "原作者项目地址：",
+            "CPU統計": "オリジナル作者のプロジェクトはこちら:",
+        }
+        _mod_notes = {
+            "Статистика процессора": "Модификация и новые функции (VanSerhii):",
+            "Статистика процесора": "Модифікація та нові функції (VanSerhii):",
+            "Statystyki procesora": "Modyfikacja i nowe funkcje (VanSerhii):",
+            "CPU-Statistiken": "Modifikation und neue Funktionen (VanSerhii):",
+            "Statistiques CPU": "Modification et nouvelles fonctionnalités (VanSerhii):",
+            "Estadísticas de CPU": "Modificación y nuevas funciones (VanSerhii):",
+            "Estatísticas da CPU": "Modificação e novos recursos (VanSerhii):",
+            "Statistiche CPU": "Modifica e nuove funzionalità (VanSerhii):",
+            "处理器统计": "修改版与新功能 (VanSerhii)：",
+            "CPU統計": "モディフィケーションと新機能 (VanSerhii):",
+        }
+        try:
+            _pr = __import__("lang_ui")._map_text("CPU Statistics")
+            _note = _orig_notes.get(_pr, "Original author's project is located here:")
+            _mod_note = _mod_notes.get(_pr, "Modification & new features (VanSerhii):")
+        except Exception:
+            _note = "Original author's project is located here:"
+            _mod_note = "Modification & new features (VanSerhii):"
+
+        MOD_URL = GITHUB.replace("AdnanHodzic/auto-cpufreq", "VanSerhii/auto-cpufreq-mod")
+        def _make_link_pill(caption, target_url):
+            from gi.repository import Gdk
+            eb = Gtk.EventBox()
+            eb.set_halign(Gtk.Align.CENTER)
+            eb.set_visible_window(True)
+            lbl = Gtk.Label()
+            lbl.set_markup(f"<span foreground='#38bdf8' weight='bold'>{caption}</span>")
+            lbl.set_margin_top(5); lbl.set_margin_bottom(5)
+            lbl.set_margin_start(16); lbl.set_margin_end(16)
+            eb.add(lbl)
+            css = Gtk.CssProvider()
+            css.load_from_data(b"""
+                eventbox {
+                    background-color: rgba(56, 189, 248, 0.12);
+                    border: 1px solid rgba(56, 189, 248, 0.50);
+                    border-radius: 999px;
+                }
+                eventbox:hover {
+                    background-color: rgba(56, 189, 248, 0.25);
+                }
+            """)
+            eb.get_style_context().add_provider(css, Gtk.STYLE_PROVIDER_PRIORITY_USER + 950)
+            eb.connect("realize", lambda w: w.get_window() and w.get_window().set_cursor(Gdk.Cursor.new_for_display(w.get_display(), Gdk.CursorType.HAND2)))
+            eb.connect("button-press-event", lambda _w, _e: _open_url_safe(target_url))
+            return eb
+
+        l1 = Gtk.Label()
+        l1.set_markup("<span size='small' foreground='#94a3b8'>" + _mod_note + "</span>")
+        box.pack_start(l1, False, False, 0)
+        box.pack_start(_make_link_pill("GitHub: VanSerhii/auto-cpufreq-mod", MOD_URL), False, False, 2)
+
+        l2 = Gtk.Label()
+        l2.set_markup("<span size='small' foreground='#94a3b8'>" + _note + "</span>")
+        l2.set_margin_top(6)
+        box.pack_start(l2, False, False, 0)
+        box.pack_start(_make_link_pill("GitHub: AdnanHodzic/auto-cpufreq", GITHUB), False, False, 2)
+
+        lic = Gtk.Label()
+        lic.set_markup("<span size='small' foreground='#94a3b8'>License: GNU GPL v3 / LGPL v3</span>")
+        lic.set_justify(Gtk.Justification.CENTER)
+        box.pack_start(lic, False, False, 2)
+
+        self.show_all()
+
+
+class DaemonNotRunningView(Gtk.Box):
+    def __init__(self, parent):
+        super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+        self.set_valign(Gtk.Align.CENTER)
+        self.set_halign(Gtk.Align.CENTER)
+        lbl = Gtk.Label(label="auto-cpufreq daemon is not running.\nRun: sudo systemctl enable --now auto-cpufreq")
+        lbl.set_justify(Gtk.Justification.CENTER)
+        self.pack_start(lbl, False, False, 0)
+        self.show_all()
+
+
+class UpdateDialog(Gtk.Dialog):
+    def __init__(self, parent, latest_version=""):
+        super().__init__(title="Update Available", transient_for=parent, flags=0)
+        self.add_buttons(Gtk.STOCK_OK, Gtk.ResponseType.OK)
+        box = self.get_content_area()
+        lbl = Gtk.Label(label=f"New version available: {latest_version}")
+        lbl.set_margin_top(12); lbl.set_margin_bottom(12)
+        lbl.set_margin_start(16); lbl.set_margin_end(16)
+        box.add(lbl)
+        self.show_all()

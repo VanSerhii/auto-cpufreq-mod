@@ -1,0 +1,72 @@
+#!/bin/bash
+MODE="$1"
+echo "$MODE" > /var/tmp/amd-freq-mode.txt
+chmod 666 /var/tmp/amd-freq-mode.txt 2>/dev/null || true
+
+_set_boost() {
+    local en="$1"
+    [ -f /sys/devices/system/cpu/cpufreq/boost ] && echo "$en" > /sys/devices/system/cpu/cpufreq/boost 2>/dev/null || true
+    if [ -f /sys/devices/system/cpu/intel_pstate/no_turbo ]; then
+        [ "$en" == "1" ] && echo "0" > /sys/devices/system/cpu/intel_pstate/no_turbo 2>/dev/null || echo "1" > /sys/devices/system/cpu/intel_pstate/no_turbo 2>/dev/null || true
+    fi
+}
+
+case "$MODE" in
+    default|auto)
+        _set_boost 1
+        for cpu in /sys/devices/system/cpu/cpu[0-9]*; do
+            [ -f "$cpu/cpufreq/cpuinfo_min_freq" ] && cat "$cpu/cpufreq/cpuinfo_min_freq" > "$cpu/cpufreq/scaling_min_freq" 2>/dev/null || true
+            [ -f "$cpu/cpufreq/cpuinfo_max_freq" ] && cat "$cpu/cpufreq/cpuinfo_max_freq" > "$cpu/cpufreq/scaling_max_freq" 2>/dev/null || true
+        done
+        auto-cpufreq --force=reset 2>/dev/null || true
+        systemctl start auto-cpufreq.service 2>/dev/null || true
+        ;;
+    powersave)
+        systemctl stop auto-cpufreq.service 2>/dev/null || true
+        _set_boost 0
+        for cpu in /sys/devices/system/cpu/cpu[0-9]*; do
+            [ -f "$cpu/cpufreq/cpuinfo_min_freq" ] && cat "$cpu/cpufreq/cpuinfo_min_freq" > "$cpu/cpufreq/scaling_min_freq" 2>/dev/null || true
+            [ -f "$cpu/cpufreq/cpuinfo_max_freq" ] && cat "$cpu/cpufreq/cpuinfo_max_freq" > "$cpu/cpufreq/scaling_max_freq" 2>/dev/null || true
+            [ -f "$cpu/cpufreq/scaling_governor" ] && echo "powersave" > "$cpu/cpufreq/scaling_governor" 2>/dev/null || true
+        done
+        ;;
+    performance)
+        systemctl stop auto-cpufreq.service 2>/dev/null || true
+        _set_boost 1
+        for cpu in /sys/devices/system/cpu/cpu[0-9]*; do
+            [ -f "$cpu/cpufreq/cpuinfo_min_freq" ] && cat "$cpu/cpufreq/cpuinfo_min_freq" > "$cpu/cpufreq/scaling_min_freq" 2>/dev/null || true
+            [ -f "$cpu/cpufreq/cpuinfo_max_freq" ] && cat "$cpu/cpufreq/cpuinfo_max_freq" > "$cpu/cpufreq/scaling_max_freq" 2>/dev/null || true
+            [ -f "$cpu/cpufreq/scaling_governor" ] && echo "performance" > "$cpu/cpufreq/scaling_governor" 2>/dev/null || true
+        done
+        ;;
+    eco|800|min)
+        systemctl stop auto-cpufreq.service 2>/dev/null || true
+        _set_boost 0
+        for cpu in /sys/devices/system/cpu/cpu[0-9]*; do
+            MIN_F=$(cat "$cpu/cpufreq/cpuinfo_min_freq" 2>/dev/null || echo "800000")
+            echo "$MIN_F" > "$cpu/cpufreq/scaling_min_freq" 2>/dev/null || true
+            echo "$MIN_F" > "$cpu/cpufreq/scaling_max_freq" 2>/dev/null || true
+        done
+        ;;
+    turbo|2300|max)
+        systemctl stop auto-cpufreq.service 2>/dev/null || true
+        _set_boost 1
+        for cpu in /sys/devices/system/cpu/cpu[0-9]*; do
+            MAX_F=$(cat "$cpu/cpufreq/cpuinfo_max_freq" 2>/dev/null || echo "2300000")
+            echo "$MAX_F" > "$cpu/cpufreq/scaling_max_freq" 2>/dev/null || true
+            echo "$MAX_F" > "$cpu/cpufreq/scaling_min_freq" 2>/dev/null || true
+        done
+        ;;
+    *)
+        systemctl stop auto-cpufreq.service 2>/dev/null || true
+        _set_boost 0
+        for cpu in /sys/devices/system/cpu/cpu[0-9]*; do
+            MIN_F=$(cat "$cpu/cpufreq/cpuinfo_min_freq" 2>/dev/null || echo "800000")
+            MAX_F=$(cat "$cpu/cpufreq/cpuinfo_max_freq" 2>/dev/null || echo "1400000")
+            BASE_F=$(cat "$cpu/cpufreq/base_frequency" 2>/dev/null || echo "$(((MIN_F + MAX_F) / 2))")
+            [ -z "$BASE_F" ] && BASE_F="$MAX_F"
+            echo "$BASE_F" > "$cpu/cpufreq/scaling_max_freq" 2>/dev/null || true
+            echo "$BASE_F" > "$cpu/cpufreq/scaling_min_freq" 2>/dev/null || true
+        done
+        ;;
+esac

@@ -1,0 +1,8 @@
+#!/bin/bash
+set -e
+SRC="$1"
+if [ -f "$SRC" ]; then
+    cp -f "$SRC" /etc/auto-cpufreq.conf
+    chmod 644 /etc/auto-cpufreq.conf
+    systemctl restart auto-cpufreq.service 2>/dev/null || true
+fi

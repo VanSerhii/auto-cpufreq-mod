@@ -1,0 +1,106 @@
+#!/bin/bash
+set -e
+
+BIN_DIR="/opt/auto-cpufreq/current/venv/bin"
+PIP_BIN="$BIN_DIR/pip"
+PY_BIN="$BIN_DIR/python3"
+RV_FILE="/opt/auto-cpufreq/current/venv/lib/python3.14/site-packages/auto_cpufreq/gui/report_view.py"
+BAK_DIR="/var/tmp/auto-cpufreq-mod-backup"
+TMP_DIR="/var/tmp/upstream-auto-cpufreq"
+
+MOD_FILES=(
+    "auto-cpufreq-gtk" "theme_ui.py" "lang_ui.py" "freq_ui.py"
+    "power_sensors.py" "compact_ui.py" "autostart_ui.py"
+    "single_instance.py" "update_ui.py" "cpu_passport.py"
+)
+
+if [ "$1" == "--backup-only" ]; then
+    echo "[1/2] Создание резервного снапшота всех файлов мода..."
+    rm -rf "$BAK_DIR"
+    mkdir -p "$BAK_DIR"
+    for fn in "${MOD_FILES[@]}"; do
+        [ -f "$BIN_DIR/$fn" ] && cp -f "$BIN_DIR/$fn" "$BAK_DIR/$fn"
+    done
+    [ -f "$RV_FILE" ] && cp -f "$RV_FILE" "$BAK_DIR/report_view.py"
+    chmod -R 777 "$BAK_DIR" 2>/dev/null || true
+    echo "[2/2] Резервная копия сохранена в $BAK_DIR"
+    exit 0
+fi
+
+if [ "$1" == "--restore-only" ]; then
+    if [ ! -d "$BAK_DIR" ]; then
+        echo "Ошибка: резервная копия в $BAK_DIR не найдена!"
+        exit 1
+    fi
+    echo "[1/2] Восстановление всех файлов мода из резервной копии..."
+    for fn in "${MOD_FILES[@]}"; do
+        if [ -f "$BAK_DIR/$fn" ]; then
+            cp -f "$BAK_DIR/$fn" "$BIN_DIR/$fn"
+            [ "$fn" == "auto-cpufreq-gtk" ] && chmod 755 "$BIN_DIR/$fn"
+        fi
+    done
+    [ -f "$BAK_DIR/report_view.py" ] && cp -f "$BAK_DIR/report_view.py" "$RV_FILE"
+    echo "[2/2] Перезапуск службы auto-cpufreq..."
+    systemctl restart auto-cpufreq 2>/dev/null || true
+    echo "ГОТОВО! Мод восстановлен из резервной копии. Перезапустите окно программы."
+    exit 0
+fi
+
+echo "[1/5] Создание резервного снапшота файлов мода..."
+rm -rf "$BAK_DIR"
+mkdir -p "$BAK_DIR" && chmod 777 "$BAK_DIR"
+for fn in "${MOD_FILES[@]}"; do
+    [ -f "$BIN_DIR/$fn" ] && cp -f "$BIN_DIR/$fn" "$BAK_DIR/$fn"
+done
+[ -f "$RV_FILE" ] && cp -f "$RV_FILE" "$BAK_DIR/report_view.py"
+
+echo "[2/5] Скачивание свежего исходного кода AdnanHodzic/auto-cpufreq..."
+rm -rf "$TMP_DIR"
+mkdir -p "$TMP_DIR"
+rm -rf "$TMP_DIR"
+git clone --depth 1 "https://github.com/AdnanHodzic/auto-cpufreq.git" "$TMP_DIR" 2>&1
+
+echo "[3/5] Обновление ядра auto_cpufreq внутри venv..."
+POETRY_DYNAMIC_VERSIONING_BYPASS="3.2.0" PIP_NO_CACHE_DIR=1 "$PIP_BIN" install --no-deps --force-reinstall "$TMP_DIR" >/dev/null
+
+echo "[4/5] Восстановление всех модулей мода поверх нового ядра..."
+for fn in "${MOD_FILES[@]}"; do
+    if [ -f "$BAK_DIR/$fn" ]; then
+        cp -f "$BAK_DIR/$fn" "$BIN_DIR/$fn"
+        [ "$fn" == "auto-cpufreq-gtk" ] && chmod 755 "$BIN_DIR/$fn"
+    fi
+done
+
+# Повторно применяем цветную подсветку частот/температур и перевод колонок к новому report_view.py
+if [ -f "$RV_FILE" ]; then
+    "$PY_BIN" -c '
+p = "/opt/auto-cpufreq/current/venv/lib/python3.14/site-packages/auto_cpufreq/gui/report_view.py"
+code = open(p, encoding="utf-8").read()
+old = """                label = Gtk.Label(label=text)
+                label.set_halign(Gtk.Align.START)"""
+new = """                label = Gtk.Label(label=text)
+                if column == 3 and "MHz" in text:
+                    f = int(core.frequency)
+                    c = "#40c4ff" if f < 1000 else ("#00e676" if f < 1500 else ("#ffab40" if f < 2100 else ("#00f0ff" if f <= 2400 else "#ea80fc")))
+                    label.set_markup(f\x27<span foreground="{c}" weight="bold">{text}</span>\x27)
+                elif column == 2 and "°C" in text:
+                    c = "#00f0ff" if core.temperature < 55 else ("#ffab40" if core.temperature < 75 else "#ff5252")
+                    label.set_markup(f\x27<span foreground="{c}" weight="bold">{text}</span>\x27)
+                label.set_halign(Gtk.Align.START)"""
+if old in code:
+    code = code.replace(old, new, 1)
+for w in ("Загрузка", "Температура", "Частота"):
+    code = code.replace(f"\"{w}\"", f"__import__(\"lang_ui\")._map_text(\"{w}\")")
+open(p, "w", encoding="utf-8").write(code)
+'
+    if ! "$PY_BIN" -m py_compile "$RV_FILE" 2>/dev/null; then
+        echo "Обнаружено изменение структуры report_view.py — откат файла из снапшота..."
+        cp -f "$BAK_DIR/report_view.py" "$RV_FILE"
+    fi
+fi
+
+echo "[5/5] Перезапуск системной службы auto-cpufreq..."
+systemctl restart auto-cpufreq 2>/dev/null || true
+rm -rf "$TMP_DIR"
+chmod -R 777 "$BAK_DIR" 2>/dev/null || true
+echo "ГОТОВО! Ядро обновлено, все модули мода сохранены."
