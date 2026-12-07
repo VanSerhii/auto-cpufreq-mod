@@ -1,0 +1,3 @@
+cebbcbc0f6f90b5e3c308bc024987f339049418ced08aa4010f8fceb6829b391  auto-cpufreq-mod-VanSerhii_3.2.0-11_amd64.deb
+caf91930afec9a270f0b3a9a5e902e16d21a98152855c769fe1b6a99bb25a4f5  auto-cpufreq-mod-VanSerhii-3.2.0-11.x86_64.rpm
+7d23670c70fc5483aea9a91460c37a80a8a383a2d5086b15c2d82b459fa69d33  auto-cpufreq-mod-VanSerhii_3.2.0-11-universal.tar.gz
