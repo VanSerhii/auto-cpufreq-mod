@@ -93,12 +93,12 @@ sudo apt install ./auto-cpufreq-mod-VanSerhii_3.2.0-11_amd64.deb
 
 ### Fedora / RHEL / AlmaLinux / Rocky Linux (`.rpm`)
 ```bash
-sudo dnf install ./auto-cpufreq-mod-VanSerhii-3.2.0-11-1.x86_64.rpm
+sudo dnf install ./auto-cpufreq-mod-VanSerhii-3.2.0-11.x86_64.rpm
 ```
 
 ### Universal Linux Installer (Arch, Manjaro, openSUSE, EndeavourOS, etc.)
 ```bash
-tar -xzf auto-cpufreq-mod-VanSerhii_3.2.0-11_universal.tar.gz
+tar -xzf auto-cpufreq-mod-VanSerhii_3.2.0-11-universal.tar.gz
 cd auto-cpufreq-mod-VanSerhii-3.2.0-11
 sudo ./install.sh
 ```
