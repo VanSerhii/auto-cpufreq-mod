@@ -61,7 +61,8 @@ sudo apt install ./auto-cpufreq-mod_*_all.deb
 - То, чего на этом компьютере нет, пропускается, и программа называет причину.
 - Разгон, снижение напряжения и фиксированная частота в профиль не попадают.
 - Прежние настройки можно вернуть кнопкой.
-- Файл `.acfm` текстовый, с пояснениями на английском. Читается и `auto-cpufreq.conf` из auto-cpufreq.
+- Файл `.acfm` текстовый, с пояснениями на английском.
+- Подходят и профили оригинальной программы: файл `auto-cpufreq.conf` из [auto-cpufreq](https://github.com/AdnanHodzic/auto-cpufreq) Аднана Ходжича. Переносятся режимы, турбо и предел зарядки, частоты в кГц пропускаются.
 
 В терминале:
 
@@ -218,7 +219,8 @@ Before a profile is used, the program shows how it is now and how it will be, an
 - What this computer does not have is skipped, with the reason.
 - Overclocking, undervolting and fixed frequencies are never part of a profile.
 - One button brings the settings before back.
-- The `.acfm` file is plain text with comments. `auto-cpufreq.conf` of auto-cpufreq can be read, too.
+- The `.acfm` file is plain text with comments.
+- Profiles of the original program work, too: the file `auto-cpufreq.conf` of [auto-cpufreq](https://github.com/AdnanHodzic/auto-cpufreq) by Adnan Hodzic. The modes, turbo and the charge limit are taken over, frequencies in kHz are left out.
 
 ```bash
 auto-cpufreq-mod --export mine.acfm          # save the settings
