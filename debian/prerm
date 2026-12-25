@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+
+#DEBHELPER#
+
+# The service has been stopped above, so nothing sets the limit again.
+if [ "$1" = remove ] && grep -qs '"charge_limit": [1-9]' \
+        /var/lib/auto-cpufreq-mod/settings.json; then
+    /usr/libexec/auto-cpufreq-mod-daemon --charge-fully || true
+fi

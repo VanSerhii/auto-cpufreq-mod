@@ -1,0 +1,25 @@
+name: "Problem / Проблема"
+description: "Any of the 11 languages of the program is fine / Пишите на любом из 11 языков программы"
+title: "Problem: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The easiest way is the program itself: menu, “Report a problem”. It collects everything below, and you read it before you send it.
+
+        Проще всего из самой программы: меню, «Сообщить о проблеме». Она соберёт всё нужное, а вы прочитаете отчёт до отправки.
+  - type: textarea
+    id: description
+    attributes:
+      label: "What happened, and what did you expect? / Что произошло и чего вы ожидали?"
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: "Report from the program / Отчёт из программы"
+      description: "Or the computer model, the processor and the version / Или модель компьютера, процессор и версия"
+      render: text
+    validations:
+      required: true

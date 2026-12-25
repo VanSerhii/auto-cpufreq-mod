@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>auto-cpufreq mod</vendor>
+  <vendor_url>https://github.com/VanSerhii/auto-cpufreq-mod</vendor_url>
+  <icon_name>io.github.VanSerhii.AutoCpufreqMod</icon_name>
+  <!-- The person at the computer may switch the mode freely, as in GNOME. -->
+  <action id="io.github.VanSerhii.AutoCpufreqMod.set-mode">
+    <description>Switch the processor mode</description>
+    <message>Authentication is required to switch the processor mode</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+  </action>
+  <!-- Limits, the thermal guard and program rules need an administrator. -->
+  <action id="io.github.VanSerhii.AutoCpufreqMod.configure">
+    <description>Change processor power settings</description>
+    <message>Authentication is required to change processor power settings</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+  </action>
+  <!-- Fixed frequencies and overclocking can crash or wear out the computer. -->
+  <action id="io.github.VanSerhii.AutoCpufreqMod.expert">
+    <description>Overclock the processor or fix its frequency</description>
+    <message>Authentication is required to overclock the processor or fix its frequency</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+  </action>
+  <!-- Loads a driver of the kernel. -->
+  <action id="io.github.VanSerhii.AutoCpufreqMod.sensors">
+    <description>Look for the sensors of the board</description>
+    <message>Authentication is required to look for the sensors of the board</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+  </action>
+  <action id="io.github.VanSerhii.AutoCpufreqMod.update">
+    <description>Install an update of auto-cpufreq mod</description>
+    <message>Authentication is required to install the update of auto-cpufreq mod</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/auto-cpufreq-mod-update</annotate>
+  </action>
+</policyconfig>

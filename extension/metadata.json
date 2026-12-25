@@ -1,0 +1,8 @@
+{
+  "uuid": "auto-cpufreq-mod@VanSerhii",
+  "name": "auto-cpufreq mod",
+  "description": "Processor mode and readings in the top bar and quick settings",
+  "url": "https://github.com/VanSerhii/auto-cpufreq-mod",
+  "gettext-domain": "auto-cpufreq-mod",
+  "shell-version": ["48", "49", "50"]
+}

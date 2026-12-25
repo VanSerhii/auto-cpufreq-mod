@@ -1,0 +1,36 @@
+[Unit]
+Description=Processor power control (auto-cpufreq mod)
+Documentation=https://github.com/VanSerhii/auto-cpufreq-mod
+# Tells whether the multiplier is unlocked. Optional: without it only that
+# part of overclocking is missing.
+Wants=modprobe@msr.service
+After=modprobe@msr.service
+
+[Service]
+Type=dbus
+BusName=io.github.VanSerhii.AutoCpufreqMod.Daemon
+ExecStart=/usr/libexec/auto-cpufreq-mod-daemon
+Restart=on-failure
+RestartSec=3
+StateDirectory=auto-cpufreq-mod
+UMask=0022
+
+# It needs to write to /sys and /dev/cpu/*/msr and nothing else. ProtectClock is
+# left out, because it would hide the second one.
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateNetwork=yes
+RestrictAddressFamilies=AF_UNIX
+NoNewPrivileges=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

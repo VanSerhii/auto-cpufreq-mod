@@ -1,0 +1,6 @@
+"""auto-cpufreq mod 4: CPU power control for Intel and AMD on Linux."""
+VERSION = "1.0"
+APP_ID = "io.github.VanSerhii.AutoCpufreqMod"
+BUS_NAME = APP_ID + ".Daemon"
+OBJECT_PATH = "/io/github/VanSerhii/AutoCpufreqMod"
+INTERFACE = APP_ID + "1"

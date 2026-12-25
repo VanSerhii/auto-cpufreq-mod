@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.VanSerhii.AutoCpufreqMod</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>auto-cpufreq mod</name>
+  <summary>Processor modes, temperature and power for Intel and AMD</summary>
+  <description>
+    <p>Switches processor power modes by hand or by power source, shows real
+    sensor readings and protects the processor from overheating.</p>
+    <p>Pictures of the processor, the battery and the fan, a history of up to a
+    month, the programs that use the energy, and a widget for GNOME.</p>
+  </description>
+  <developer id="io.github.vanserhii"><name>VanSerhii</name></developer>
+  <launchable type="desktop-id">io.github.VanSerhii.AutoCpufreqMod.desktop</launchable>
+  <url type="homepage">https://github.com/VanSerhii/auto-cpufreq-mod</url>
+  <url type="bugtracker">https://github.com/VanSerhii/auto-cpufreq-mod/issues</url>
+  <screenshots>
+    <screenshot type="default"><image>https://raw.githubusercontent.com/VanSerhii/auto-cpufreq-mod/main/docs/hero-en.webp</image></screenshot>
+    <screenshot><image>https://raw.githubusercontent.com/VanSerhii/auto-cpufreq-mod/main/docs/battery.webp</image></screenshot>
+    <screenshot><image>https://raw.githubusercontent.com/VanSerhii/auto-cpufreq-mod/main/docs/programs.webp</image></screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1"/>
+  <releases><release version="1.0" date="2026-12-25" type="stable"/></releases>
+</component>

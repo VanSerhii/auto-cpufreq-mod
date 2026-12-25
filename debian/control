@@ -1,0 +1,22 @@
+Source: auto-cpufreq-mod
+Section: utils
+Priority: optional
+Maintainer: VanSerhii <VanSerhii@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13), dh-python, gettext, python3, python3-pytest <!nocheck>, python3-gi <!nocheck>,
+ gir1.2-gtk-4.0 <!nocheck>, gir1.2-adw-1 <!nocheck>, librsvg2-common <!nocheck>,
+ xvfb <!nocheck>, xauth <!nocheck>, dbus-daemon <!nocheck>
+Standards-Version: 4.7.0
+Homepage: https://github.com/VanSerhii/auto-cpufreq-mod
+Rules-Requires-Root: no
+
+Package: auto-cpufreq-mod
+Architecture: all
+Depends: ${misc:Depends}, ${python3:Depends}, python3 (>= 3.10), python3-gi, gir1.2-gtk-4.0 (>= 4.14),
+ gir1.2-adw-1 (>= 1.5), librsvg2-common, polkitd, pkexec, dbus, systemd
+Conflicts: auto-cpufreq-mod-vanserhii
+Replaces: auto-cpufreq-mod-vanserhii
+Description: processor power control for Intel and AMD
+ Switches processor modes by hand, by power source or by running program,
+ shows real sensor readings, and lowers the frequency when the processor
+ overheats. A small system service does the work, so the window needs no
+ administrator rights.

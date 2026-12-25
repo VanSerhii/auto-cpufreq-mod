@@ -1,0 +1,10 @@
+.acfm-card { width: 372px; padding: 10px 14px 6px 14px; spacing: 14px; }
+.acfm-accent { color: -st-accent-color; }
+.acfm-metric { spacing: 5px; }
+.acfm-name { font-size: 0.92em; }
+.acfm-value { font-weight: 600; font-feature-settings: "tnum"; }
+.acfm-modes { background-color: st-transparentize(-st-accent-color, 0.86);
+  border-radius: 99px; padding: 4px; spacing: 2px; }
+.acfm-mode { border-radius: 99px; padding: 9px 0; transition-duration: 200ms; }
+.acfm-mode:hover, .acfm-mode:focus { background-color: st-transparentize(-st-accent-color, 0.75); }
+.acfm-mode:checked { background-color: -st-accent-color; color: -st-accent-fg-color; }

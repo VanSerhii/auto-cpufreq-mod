@@ -1,0 +1,30 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: auto-cpufreq-mod
+Source: https://github.com/VanSerhii/auto-cpufreq-mod
+
+Files: *
+Copyright: 2026 VanSerhii
+License: GPL-3+
+
+Files: acfm/hw/boards.py
+Copyright: LibreHardwareMonitor and Contributors
+           Michael Möller and Contributors
+License: MPL-2.0
+Comment: Made from https://github.com/LibreHardwareMonitor/LibreHardwareMonitor
+
+Files: acfm/hw/laptops.py
+Copyright: the authors of NBFC and NBFC-Linux
+License: GPL-3
+Comment: Made from https://github.com/nbfc-linux/nbfc-linux
+
+License: GPL-3+
+ On Debian systems, the full text of the GNU General Public License
+ version 3 is in /usr/share/common-licenses/GPL-3.
+
+License: GPL-3
+ On Debian systems, the full text of the GNU General Public License
+ version 3 is in /usr/share/common-licenses/GPL-3.
+
+License: MPL-2.0
+ On Debian systems, the full text of the Mozilla Public License
+ version 2.0 is in /usr/share/common-licenses/MPL-2.0.

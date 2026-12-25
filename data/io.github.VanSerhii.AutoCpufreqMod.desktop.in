@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=auto-cpufreq mod
+GenericName=Processor Power Control
+Comment=Processor modes, temperature and power for Intel and AMD
+Keywords=cpu;processor;frequency;power;battery;temperature;governor;
+Exec=auto-cpufreq-mod
+Icon=io.github.VanSerhii.AutoCpufreqMod
+Categories=System;
+StartupNotify=true

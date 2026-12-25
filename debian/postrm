@@ -1,0 +1,20 @@
+#!/bin/sh
+set -e
+
+STATE=/var/lib/auto-cpufreq-mod
+LIST=$STATE/switched-off
+
+if [ "$1" = remove ] && [ -f "$LIST" ]; then
+    if [ -d /run/systemd/system ]; then
+        while read -r name; do
+            systemctl unmask "$name.service" || true
+            systemctl start "$name.service" || true
+        done < "$LIST"
+    fi
+    rm -f "$LIST"
+fi
+if [ "$1" = purge ]; then
+    rm -rf "$STATE"
+fi
+
+#DEBHELPER#

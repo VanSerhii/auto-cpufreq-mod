@@ -1,0 +1,61 @@
+name: Build
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:  # The button "Run workflow" publishes the present version.
+permissions:
+  contents: read
+jobs:
+  deb:
+    runs-on: ubuntu-latest
+    container: ubuntu:26.04
+    steps:
+      - name: Install tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends build-essential debhelper dh-python \
+            gettext git ca-certificates lintian python3 python3-pytest python3-gi \
+            gir1.2-gtk-4.0 gir1.2-adw-1 librsvg2-common xvfb xauth dbus-daemon \
+            adwaita-icon-theme fonts-dejavu-core gjs
+      - uses: actions/checkout@v4
+      - name: Build and test
+        run: dpkg-buildpackage -us -uc -b
+      - name: Install the package
+        run: |
+          apt-get install -y ../auto-cpufreq-mod_*.deb
+          /usr/libexec/auto-cpufreq-mod-daemon --version
+          mkdir out && cp ../auto-cpufreq-mod_*.deb out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deb
+          path: out/
+  # The button, or a pushed tag such as v1.1, makes a release. The program finds its
+  # updates there, so the file name and the version have to fit the tag.
+  release:
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    needs: deb
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: deb
+          path: out
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUSHED: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+        run: |
+          version=$(dpkg-deb -f out/*.deb Version)
+          version=${version#*:}  # The epoch: the old program had higher numbers.
+          TAG="v${version/\~/-}"
+          test -z "$PUSHED" || test "$PUSHED" = "$TAG"
+          file="auto-cpufreq-mod_${version/\~/-}_all.deb"
+          mv out/*.deb "$file"
+          case "$TAG" in *alpha*|*beta*|*rc*) kind=--prerelease ;; *) kind=--latest ;; esac
+          gh release create "$TAG" "$file" --title "auto-cpufreq mod $version" \
+            --target "$GITHUB_SHA" --notes-file docs/release-notes.md $kind

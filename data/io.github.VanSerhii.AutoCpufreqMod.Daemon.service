@@ -1,0 +1,5 @@
+[D-BUS Service]
+Name=io.github.VanSerhii.AutoCpufreqMod.Daemon
+Exec=/bin/false
+User=root
+SystemdService=auto-cpufreq-mod.service

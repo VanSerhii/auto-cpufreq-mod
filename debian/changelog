@@ -1,0 +1,11 @@
+auto-cpufreq-mod (1:1.0) resolute; urgency=medium
+
+  * First release. Processor modes by hand, by power source, by running program
+    and by schedule, for Intel and AMD on Ubuntu 26.04 and newer.
+  * Live pictures of the processor, the battery and the fan, every sensor of the
+    computer, a history of up to a month and the programs that use the energy.
+  * Thermal guard, charge limit, warnings, stress test, section for experts.
+  * A widget for the top bar of GNOME, 11 languages, five palettes.
+
+ -- VanSerhii <VanSerhii@users.noreply.github.com>  Fri, 25 Dec 2026 19:00:00 +0100
+

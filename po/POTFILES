@@ -1,0 +1,16 @@
+acfm/ui/about.py
+acfm/ui/battery.py
+acfm/ui/chip.py
+acfm/ui/control.py
+acfm/ui/expert.py
+acfm/ui/help.py
+acfm/ui/journal.py
+acfm/ui/labels.py
+acfm/ui/pages.py
+acfm/ui/power.py
+acfm/ui/report.py
+acfm/ui/scenes.py
+acfm/ui/schedule.py
+acfm/ui/tools.py
+acfm/ui/usage.py
+acfm/ui/window.py

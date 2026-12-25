@@ -1,0 +1,52 @@
+#!/bin/sh
+set -e
+
+STATE=/var/lib/auto-cpufreq-mod
+LIST=$STATE/switched-off
+
+# Two services that control the processor undo each other. Switch the others
+# off and remember which, so that removing this package brings them back.
+switch_off_others() {
+    [ -d /run/systemd/system ] || return 0
+    mkdir -p "$STATE"
+    for name in power-profiles-daemon tuned-ppd tuned; do
+        if systemctl is-active --quiet "$name.service"; then
+            # A mask is needed, because D-Bus would start it again.
+            systemctl mask --now "$name.service" && echo "$name" >> "$LIST" || true
+        fi
+    done
+    if systemctl is-active --quiet auto-cpufreq.service; then
+        # Stop first: "disable" fails when the unit file is already gone.
+        systemctl stop auto-cpufreq.service || true
+        systemctl disable auto-cpufreq.service || true
+    fi
+}
+
+# The old version 3.2 left files that every user could write to, and a sudo
+# rule for scripts that no longer exist.
+clean_up_old_version() {
+    rm -f /var/tmp/amd-freq-mode.txt /var/tmp/auto-cpufreq-repo.txt \
+        /var/tmp/auto-cpufreq-autochk.txt /var/tmp/auto-cpufreq-exp-cfg.json \
+        /var/tmp/auto-cpufreq-full-guard.json /var/tmp/auto-cpufreq-lang.txt \
+        /dev/shm/auto-cpufreq-live.txt
+    rm -rf /var/tmp/auto-cpufreq-mod-backup
+    link=/etc/systemd/system/multi-user.target.wants/auto-cpufreq.service
+    if [ -L "$link" ] && [ ! -e "$link" ]; then
+        rm -f "$link"
+    fi
+    rule=/etc/sudoers.d/zz-amd-freq
+    if [ -f "$rule" ] && ! grep -vE \
+        '^[[:space:]]*(#|$)|set-amd-freq|save-cpufreq-conf|upgrade-upstream-core' \
+        "$rule" >/dev/null; then
+        rm -f "$rule"
+    fi
+}
+
+if [ "$1" = configure ]; then
+    if [ -z "$2" ]; then
+        clean_up_old_version
+    fi
+    switch_off_others
+fi
+
+#DEBHELPER#

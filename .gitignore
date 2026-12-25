@@ -1,0 +1,11 @@
+__pycache__/
+/build/
+/debian/.debhelper/
+/debian/auto-cpufreq-mod/
+/debian/files
+/debian/*.debhelper*
+/debian/*.substvars
+/debian/debhelper-build-stamp
+*.deb
+*.buildinfo
+*.changes
