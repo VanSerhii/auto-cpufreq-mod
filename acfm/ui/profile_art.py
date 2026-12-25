@@ -46,7 +46,10 @@ def chips(settings, facts):
     guard = (_("off") if not settings["guard"] else labels.degrees(settings["guard_limit"])
              if settings["guard_limit"] else _("on"))
     found = [("max_percent", "acfm-processor-symbolic",
-              _("up to {value} %").format(value=settings["max_percent"])),
+              _("up to {value} %").format(value=" / ".join(map(str, dict.fromkeys((
+                  settings["max_percent"], settings["battery_percent"]
+                  if facts.get("laptop") and settings["battery_percent"]
+                  else settings["max_percent"])))))),
              ("turbo", "acfm-turbo-symbolic",
               profile_words.value("turbo", "auto") if settings["turbo"] == "auto"
               else labels.on_off(settings["turbo"] == "on")),
@@ -61,7 +64,8 @@ def chips(settings, facts):
     return found
 
 
-TOGETHER = {"guard": {"guard", "guard_limit"}, "app_rules": {"app_rules", "apps"}}
+TOGETHER = {"max_percent": {"max_percent", "battery_percent"},
+            "guard": {"guard", "guard_limit"}, "app_rules": {"app_rules", "apps"}}
 
 
 def draw_chips(paint, settings, facts, left, top, width, changed=()):
@@ -257,7 +261,7 @@ def draw_value(paint, key, value, old, x, width, height):
                    else fade(paint.ink, 0.2))
         paint.dot(x + (32 if value else 12), y, 9, WHITE_TEXT)
         paint.text(text, x + 56, y - 9 * paint.text_scale, 10.5, paint.ink, 600)
-    elif key == "max_percent":
+    elif key == "max_percent" or key == "battery_percent" and value:
         _bar(paint, x, y, width, value / 100, old / 100 if old else None, text, paint.accent)
     elif key == "charge_limit":
         _bar(paint, x, y, width, (value or 100) / 100, (old or 100) / 100

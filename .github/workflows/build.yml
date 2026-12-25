@@ -57,5 +57,13 @@ jobs:
           file="auto-cpufreq-mod_${version/\~/-}_all.deb"
           mv out/*.deb "$file"
           case "$TAG" in *alpha*|*beta*|*rc*) kind=--prerelease ;; *) kind=--latest ;; esac
-          gh release create "$TAG" "$file" --title "auto-cpufreq mod $version" \
-            --target "$GITHUB_SHA" --notes-file docs/release-notes.md $kind
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            # The same version again: replace the file, the text and the source.
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/$TAG" \
+              -f sha="$GITHUB_SHA" -F force=true
+            gh release upload "$TAG" "$file" --clobber
+            gh release edit "$TAG" --notes-file docs/release-notes.md
+          else
+            gh release create "$TAG" "$file" --title "auto-cpufreq mod $version" \
+              --target "$GITHUB_SHA" --notes-file docs/release-notes.md $kind
+          fi

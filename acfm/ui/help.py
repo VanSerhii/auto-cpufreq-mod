@@ -371,8 +371,8 @@ def topics():
           _("“Save as a file” makes a text file with the ending .acfm. Send it to others or "
             "take it to another computer. A double click opens the comparison."),
           _("“Open a file” reads such profiles, and also auto-cpufreq.conf of the program "
-            "auto-cpufreq. Frequencies in kHz from there are left out, because they belong to "
-            "one processor."),
+            "auto-cpufreq. Frequencies in kHz from there are recalculated into percent of your "
+            "processor."),
           _("Before a profile of someone else is used for the first time, you confirm that you "
             "take the responsibility. If its file changes later, you are asked again."),
           _("Settings that this computer does not have are skipped, and the reason is shown."),

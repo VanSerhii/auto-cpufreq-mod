@@ -41,6 +41,10 @@ class Decision:
     fixed: dict = field(default_factory=dict)
 
 
+def highest_percent(settings, on_ac):
+    return (not on_ac and settings["battery_percent"]) or settings["max_percent"]
+
+
 def decide(settings, on_ac, app_running, guard_percent=100, watched=None, moment=None):
     rule = planned(settings["schedule"], on_ac, moment) if moment else None
     if settings["mode"] != "auto":
@@ -63,7 +67,7 @@ def decide(settings, on_ac, app_running, guard_percent=100, watched=None, moment
         turbo = watched
     if profile == "balanced" and not on_ac:
         profile = "balanced-battery"
-    percent = min(settings["max_percent"], guard_percent)
+    percent = min(highest_percent(settings, on_ac), guard_percent)
     if fixed:
         turbo, percent, reason = True, guard_percent, "fixed"
     if guard_percent < 100:
@@ -163,7 +167,7 @@ class Engine:
         if self.trial and now < self.trial[1]:
             # Nothing else may hold the processor back, or a trial shows nothing.
             settings = {**settings, "mode": "performance", "turbo": "on",
-                        "max_percent": 100, "fixed": {}}
+                        "max_percent": 100, "battery_percent": 0, "fixed": {}}
         watched = None
         if settings["method"] == "watch":
             watched = self.watcher.update(
@@ -223,7 +227,7 @@ class Engine:
         found = self.limits.read()
         if self.guard.active:
             found.append("guard")
-        if self.decision.fixed or settings["max_percent"] < 100 or not (
+        if self.decision.fixed or highest_percent(settings, self.sample["on_ac"]) < 100 or not (
                 self.decision.turbo or self.guard.active):
             found.append("settings")
         return found

@@ -37,6 +37,11 @@ def steps():
             yield lambda: saved("mode") == mode
         pages["processor"].maximum.set_value(60)
         yield lambda: saved("max_percent") == 60
+        pages["processor"].on_battery.set_enable_expansion(True)
+        pages["processor"].battery_maximum.set_value(45)
+        yield lambda: saved("battery_percent") == 45
+        pages["processor"].on_battery.set_enable_expansion(False)
+        yield lambda: saved("battery_percent") == 0
     pages["automation"].guard.set_active(False)
     yield lambda: saved("guard") is False
     pages["automation"].guard.set_active(True)

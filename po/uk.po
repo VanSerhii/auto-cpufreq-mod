@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: auto-cpufreq-mod\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 22:35+0100\n"
+"POT-Creation-Date: 2026-12-25 23:17+0100\n"
 "PO-Revision-Date: 2026-12-23 17:30+0100\n"
 "Last-Translator: VanSerhii\n"
 "Language-Team: Ukrainian\n"
@@ -16,78 +16,83 @@ msgstr ""
 msgid "Not allowed. Run the command with sudo."
 msgstr "Немає дозволу. Запустіть команду через sudo."
 
-#: acfm/cli.py:61 acfm/ui/profiles.py:388
+#: acfm/cli.py:61 acfm/ui/profiles.py:389
 #, python-brace-format
 msgid "Made on: {computer}"
 msgstr "Створено на: {computer}"
 
-#: acfm/cli.py:66 acfm/ui/profiles.py:416
+#: acfm/cli.py:66 acfm/ui/profiles.py:419
 msgid "Nothing changes: these settings are in force already."
 msgstr "Нічого не зміниться: ці налаштування вже діють."
 
-#: acfm/cli.py:68 acfm/ui/profiles.py:398
+#: acfm/cli.py:68 acfm/ui/profiles.py:399
 #, python-brace-format
 msgid "What changes: {count}"
 msgstr "Що зміниться: {count}"
 
-#: acfm/cli.py:76 acfm/ui/profiles.py:420
+#: acfm/cli.py:78 acfm/ui/profiles.py:423
 #, python-brace-format
 msgid "Stays as it is: {count}"
 msgstr "Залишиться як є: {count}"
 
-#: acfm/cli.py:78 acfm/ui/profiles.py:422
+#: acfm/cli.py:80 acfm/ui/profiles.py:425
 #, python-brace-format
 msgid "Does not fit this computer: {count}"
 msgstr "Не підходить цьому комп’ютеру: {count}"
 
-#: acfm/cli.py:82 acfm/ui/profiles.py:435
+#: acfm/cli.py:84 acfm/ui/profiles.py:438
+#, python-brace-format
+msgid "The program does this itself: {count}"
+msgstr "Це програма робить сама: {count}"
+
+#: acfm/cli.py:89 acfm/ui/profiles.py:446
 #, python-brace-format
 msgid "Unknown lines of the file: {count}"
 msgstr "Невідомі рядки файлу: {count}"
 
-#: acfm/cli.py:107 acfm/ui/profiles.py:203 acfm/ui/report.py:93
+#: acfm/cli.py:114 acfm/ui/profiles.py:203 acfm/ui/report.py:93
 #: acfm/ui/tools.py:268
 msgid "Saved"
 msgstr "Збережено"
 
-#: acfm/cli.py:119
+#: acfm/cli.py:126
 msgid "Nothing was changed. Without a terminal add --accept-risk."
 msgstr "Нічого не змінено. Без термінала додайте --accept-risk."
 
-#: acfm/cli.py:121
+#: acfm/cli.py:128
 msgid "Type yes to agree:"
 msgstr "Введіть yes, щоб погодитися:"
 
-#: acfm/cli.py:122
+#: acfm/cli.py:129
 msgid "Nothing was changed."
 msgstr "Нічого не змінено."
 
-#: acfm/cli.py:128
+#: acfm/cli.py:135
 #, python-brace-format
 msgid "Done. The settings before are here: {path}"
 msgstr "Готово. Попередні налаштування збережено тут: {path}"
 
-#: acfm/cli.py:134
+#: acfm/cli.py:141
 msgid "Without options the window opens."
 msgstr "Без параметрів відкриється вікно."
 
-#: acfm/cli.py:137
+#: acfm/cli.py:144
 msgid "take the responsibility for a profile without being asked"
 msgstr "взяти відповідальність за профіль без запитання"
 
-#: acfm/cli.py:139 acfm/cli.py:141 acfm/cli.py:143
+#: acfm/cli.py:146 acfm/cli.py:148 acfm/cli.py:150
 msgid "FILE"
 msgstr "ФАЙЛ"
 
-#: acfm/cli.py:140
+#: acfm/cli.py:147
 msgid "show what a profile would change, and change nothing"
 msgstr "показати, що змінить профіль, і нічого не змінювати"
 
-#: acfm/cli.py:142
+#: acfm/cli.py:149
 msgid "save the present settings as a profile"
 msgstr "зберегти теперішні налаштування як профіль"
 
-#: acfm/cli.py:144
+#: acfm/cli.py:151
 msgid "use a profile, after a comparison and your consent"
 msgstr "увімкнути профіль після порівняння та вашої згоди"
 
@@ -251,7 +256,7 @@ msgid "Reset all settings?"
 msgstr "Скинути всі налаштування?"
 
 #: acfm/ui/about.py:214 acfm/ui/expert.py:159 acfm/ui/journal.py:417
-#: acfm/ui/profiles.py:215 acfm/ui/profiles.py:296 acfm/ui/profiles.py:456
+#: acfm/ui/profiles.py:215 acfm/ui/profiles.py:296 acfm/ui/profiles.py:467
 #: acfm/ui/tools.py:219
 msgid "Cancel"
 msgstr "Скасувати"
@@ -303,8 +308,8 @@ msgstr "Знос"
 msgid "The last day and the forecast"
 msgstr "Остання доба і прогноз"
 
-#: acfm/ui/battery.py:445 acfm/ui/power.py:36 acfm/ui/profile_art.py:165
-#: acfm/ui/profiles.py:401
+#: acfm/ui/battery.py:445 acfm/ui/power.py:36 acfm/ui/profile_art.py:170
+#: acfm/ui/profiles.py:402
 msgid "Now"
 msgstr "Зараз"
 
@@ -400,7 +405,7 @@ msgstr "Дата випуску"
 msgid "Maker"
 msgstr "Виробник"
 
-#: acfm/ui/battery.py:456 acfm/ui/pages.py:192 acfm/ui/power.py:47
+#: acfm/ui/battery.py:456 acfm/ui/pages.py:202 acfm/ui/power.py:47
 msgid "Model"
 msgstr "Модель"
 
@@ -1057,7 +1062,7 @@ msgid "No turbo, little heat, quiet fans."
 msgstr "Без турбо, мало тепла, тихі вентилятори."
 
 #: acfm/ui/help.py:281 acfm/ui/labels.py:11 acfm/ui/labels.py:12
-#: acfm/ui/labels.py:252 acfm/ui/profile_words.py:59 extension/extension.js:37
+#: acfm/ui/labels.py:252 acfm/ui/profile_words.py:61 extension/extension.js:37
 msgid "Balanced"
 msgstr "Баланс"
 
@@ -1065,7 +1070,7 @@ msgstr "Баланс"
 msgid "Full speed when it is needed, slower at rest."
 msgstr "Повна швидкість, коли потрібно, і повільніше у спокої."
 
-#: acfm/ui/help.py:282 acfm/ui/labels.py:13 acfm/ui/profile_words.py:60
+#: acfm/ui/help.py:282 acfm/ui/labels.py:13 acfm/ui/profile_words.py:62
 #: extension/extension.js:38
 msgid "Performance"
 msgstr "Продуктивність"
@@ -1256,7 +1261,7 @@ msgstr "Попередження приходять сповіщеннями: п
 msgid "Keep the thermal guard on."
 msgstr "Не вимикайте термозахист."
 
-#: acfm/ui/help.py:358 acfm/ui/pages.py:264 acfm/ui/profiles.py:136
+#: acfm/ui/help.py:358 acfm/ui/pages.py:281 acfm/ui/profiles.py:136
 msgid "Profiles"
 msgstr "Профілі"
 
@@ -1289,8 +1294,8 @@ msgid "“Save as a file” makes a text file with the ending .acfm. Send it to 
 msgstr "«Зберегти у файл» створює текстовий файл із закінченням .acfm. Його можна надіслати іншим або перенести на інший комп’ютер. Подвійне клацання відкриває порівняння."
 
 #: acfm/ui/help.py:373
-msgid "“Open a file” reads such profiles, and also auto-cpufreq.conf of the program auto-cpufreq. Frequencies in kHz from there are left out, because they belong to one processor."
-msgstr "«Відкрити файл» читає такі профілі, а також auto-cpufreq.conf програми auto-cpufreq. Частоти в кГц звідти не переносяться: вони підходять лише одному процесору."
+msgid "“Open a file” reads such profiles, and also auto-cpufreq.conf of the program auto-cpufreq. Frequencies in kHz from there are recalculated into percent of your processor."
+msgstr "«Відкрити файл» читає такі профілі, а також auto-cpufreq.conf програми auto-cpufreq. Частоти в кГц звідти перераховуються у відсотки для вашого процесора."
 
 #: acfm/ui/help.py:376
 msgid "Before a profile of someone else is used for the first time, you confirm that you take the responsibility. If its file changes later, you are asked again."
@@ -2031,8 +2036,8 @@ msgstr "Зайнято кілька ядер"
 msgid "Normal: the top turbo is for one or two"
 msgstr "Норма: найвищий турбо лише для одного-двох"
 
-#: acfm/ui/labels.py:233 acfm/ui/pages.py:278 acfm/ui/profile_words.py:13
-#: acfm/ui/profile_words.py:52 acfm/ui/tools.py:70
+#: acfm/ui/labels.py:233 acfm/ui/pages.py:295 acfm/ui/profile_words.py:14
+#: acfm/ui/profile_words.py:54 acfm/ui/tools.py:70
 msgid "Thermal guard"
 msgstr "Термозахист"
 
@@ -2052,12 +2057,12 @@ msgstr "Режим, турбо або частота"
 msgid "Saving"
 msgstr "Ощадно"
 
-#: acfm/ui/labels.py:250 acfm/ui/profile_words.py:58
+#: acfm/ui/labels.py:250 acfm/ui/profile_words.py:60
 msgid "Cool"
 msgstr "Прохолодно"
 
-#: acfm/ui/labels.py:251 acfm/ui/profile_words.py:58
-#: acfm/ui/profile_words.py:129
+#: acfm/ui/labels.py:251 acfm/ui/profile_words.py:60
+#: acfm/ui/profile_words.py:155
 msgid "Quiet"
 msgstr "Тихо"
 
@@ -2132,20 +2137,20 @@ msgstr "Обмеження"
 msgid "They apply in every mode. The thermal guard can go lower."
 msgstr "Діють у всіх режимах. Термозахист може знизити частоту ще більше."
 
-#: acfm/ui/pages.py:174 acfm/ui/pages.py:197 acfm/ui/power.py:42
+#: acfm/ui/pages.py:174 acfm/ui/pages.py:207 acfm/ui/power.py:42
 #: acfm/ui/profile_words.py:10 acfm/ui/scenes.py:531 acfm/ui/scenes.py:1093
 msgid "Turbo boost"
 msgstr "Турборежим"
 
-#: acfm/ui/pages.py:175 acfm/ui/profile_words.py:68
+#: acfm/ui/pages.py:175 acfm/ui/profile_words.py:70
 msgid "By mode"
 msgstr "За режимом"
 
-#: acfm/ui/pages.py:175 acfm/ui/profile_words.py:68
+#: acfm/ui/pages.py:175 acfm/ui/profile_words.py:70
 msgid "Always on"
 msgstr "Завжди увімкнено"
 
-#: acfm/ui/pages.py:175 acfm/ui/profile_words.py:68
+#: acfm/ui/pages.py:175 acfm/ui/profile_words.py:70
 msgid "Always off"
 msgstr "Завжди вимкнено"
 
@@ -2153,176 +2158,188 @@ msgstr "Завжди вимкнено"
 msgid "Highest frequency"
 msgstr "Найбільша частота"
 
-#: acfm/ui/pages.py:179
+#: acfm/ui/pages.py:179 acfm/ui/pages.py:189
 msgid "Percent of what the processor can do"
 msgstr "Відсоток від максимуму процесора"
 
-#: acfm/ui/pages.py:183 acfm/ui/profile_words.py:12
+#: acfm/ui/pages.py:184
+msgid "Own limit on battery"
+msgstr "Своя межа від батареї"
+
+#: acfm/ui/pages.py:185
+msgid "Otherwise the same as above"
+msgstr "Інакше така сама, як вище"
+
+#: acfm/ui/pages.py:188 acfm/ui/profile_words.py:12
+msgid "Highest frequency on battery"
+msgstr "Найбільша частота від батареї"
+
+#: acfm/ui/pages.py:193 acfm/ui/profile_words.py:13
 msgid "Quick reaction"
 msgstr "Швидка реакція"
 
-#: acfm/ui/pages.py:184
+#: acfm/ui/pages.py:194
 msgid "Speeds up at once after waiting for a disk or the network. Only on mains power."
 msgstr "Одразу прискорюється після очікування диска чи мережі. Лише при живленні від мережі."
 
-#: acfm/ui/pages.py:190 acfm/ui/window.py:53 acfm/ui/window.py:55
+#: acfm/ui/pages.py:200 acfm/ui/window.py:53 acfm/ui/window.py:55
 #: acfm/ui/window.py:59 acfm/ui/window.py:248
 msgid "Details"
 msgstr "Докладніше"
 
-#: acfm/ui/pages.py:193 acfm/ui/power.py:49
+#: acfm/ui/pages.py:203 acfm/ui/power.py:49
 msgid "Cores and threads"
 msgstr "Ядра та потоки"
 
-#: acfm/ui/pages.py:194
+#: acfm/ui/pages.py:204
 msgid "Kernel driver"
 msgstr "Драйвер ядра Linux"
 
-#: acfm/ui/pages.py:195 acfm/ui/power.py:43
+#: acfm/ui/pages.py:205 acfm/ui/power.py:43
 msgid "Governor"
 msgstr "Регулятор частоти"
 
-#: acfm/ui/pages.py:196
+#: acfm/ui/pages.py:206
 msgid "Energy preference"
 msgstr "Енергоналаштування (EPP)"
 
-#: acfm/ui/pages.py:198 acfm/ui/power.py:52
+#: acfm/ui/pages.py:208 acfm/ui/power.py:52
 msgid "Critical temperature"
 msgstr "Критична температура"
 
-#: acfm/ui/pages.py:203
+#: acfm/ui/pages.py:213
 msgid "What holds the processor back"
 msgstr "Що стримує процесор"
 
-#: acfm/ui/pages.py:204
+#: acfm/ui/pages.py:214
 msgid "Why it does not run at its top speed under load. The strips show when, the percent how much of the busy time."
 msgstr "Чому він під навантаженням працює не на найвищій частоті. Смуги показують коли, відсоток — яку частину часу під навантаженням."
 
-#: acfm/ui/pages.py:208
+#: acfm/ui/pages.py:218
 msgid "Load by core"
 msgstr "Завантаження за ядрами"
 
-#: acfm/ui/pages.py:208
+#: acfm/ui/pages.py:218
 msgid "The last minutes, from cold to hot."
 msgstr "Останні хвилини: що яскравіше, то більше навантаження."
 
-#: acfm/ui/pages.py:222 acfm/ui/profile_art.py:309 acfm/ui/profile_words.py:80
-#: acfm/ui/profile_words.py:90
+#: acfm/ui/pages.py:237 acfm/ui/profile_art.py:314 acfm/ui/profile_words.py:84
+#: acfm/ui/profile_words.py:94
 msgid "None"
 msgstr "Немає"
 
-#: acfm/ui/pages.py:249
+#: acfm/ui/pages.py:266
 msgid "What decides the mode"
 msgstr "Від чого залежить режим"
 
-#: acfm/ui/pages.py:250
+#: acfm/ui/pages.py:267
 msgid "The bright line is in force now. A listed program comes first."
 msgstr "Яскрава лінія діє зараз. Програма зі списку важливіша за джерело живлення."
 
-#: acfm/ui/pages.py:253
+#: acfm/ui/pages.py:270
 msgid "These rules are waiting"
 msgstr "Ці правила чекають"
 
-#: acfm/ui/pages.py:254
+#: acfm/ui/pages.py:271
 msgid "You chose a mode yourself, so it stays the same on mains and on battery."
 msgstr "Ви самі вибрали режим, тому він однаковий і від мережі, і від батареї."
 
-#: acfm/ui/pages.py:256
+#: acfm/ui/pages.py:273
 msgid "Switch to Automatic"
 msgstr "Увімкнути «Автоматичний»"
 
-#: acfm/ui/pages.py:265
+#: acfm/ui/pages.py:282
 msgid "All these settings in one file: for another computer, for later, or for others. You always see what would change before a profile is used."
 msgstr "Усі ці налаштування в одному файлі: для іншого комп’ютера, на потім або для інших людей. Перед увімкненням профілю ви завжди бачите, що зміниться."
 
-#: acfm/ui/pages.py:271
+#: acfm/ui/pages.py:288
 msgid "Automatic mode"
 msgstr "Автоматичний режим"
 
-#: acfm/ui/pages.py:271
+#: acfm/ui/pages.py:288
 msgid "Used when the mode is set to Automatic."
 msgstr "Працює, коли вибрано режим «Автоматичний»."
 
-#: acfm/ui/pages.py:272 acfm/ui/profile_words.py:9 acfm/ui/scenes.py:826
+#: acfm/ui/pages.py:289 acfm/ui/profile_words.py:9 acfm/ui/scenes.py:826
 #: extension/extension.js:352
 msgid "On mains power"
 msgstr "Від мережі"
 
-#: acfm/ui/pages.py:273 acfm/ui/profile_words.py:10 acfm/ui/scenes.py:827
+#: acfm/ui/pages.py:290 acfm/ui/profile_words.py:10 acfm/ui/scenes.py:827
 msgid "On battery"
 msgstr "Від батареї"
 
-#: acfm/ui/pages.py:279
+#: acfm/ui/pages.py:296
 msgid "Lowers the frequency step by step while the processor stays too hot. Works even when this window is closed."
 msgstr "Поступово знижує частоту, поки процесор перегрітий. Працює й тоді, коли вікно закрите."
 
-#: acfm/ui/pages.py:281
+#: acfm/ui/pages.py:298
 msgid "Protect from overheating"
 msgstr "Захищати від перегріву"
 
-#: acfm/ui/pages.py:286 acfm/ui/profile_words.py:13
+#: acfm/ui/pages.py:303 acfm/ui/profile_words.py:14
 msgid "Own temperature limit"
 msgstr "Власний поріг температури"
 
-#: acfm/ui/pages.py:289
+#: acfm/ui/pages.py:306
 msgid "Limit, °C"
 msgstr "Поріг, °C"
 
-#: acfm/ui/pages.py:295 acfm/ui/power.py:509 acfm/ui/profile_words.py:14
-#: acfm/ui/profile_words.py:52
+#: acfm/ui/pages.py:312 acfm/ui/power.py:509 acfm/ui/profile_words.py:15
+#: acfm/ui/profile_words.py:54
 msgid "Programs"
 msgstr "Програми"
 
-#: acfm/ui/pages.py:296
+#: acfm/ui/pages.py:313
 msgid "Automatic mode switches to Performance while one of them is running."
 msgstr "Поки запущено одну з них, автоматичний режим вмикає «Продуктивність»."
 
-#: acfm/ui/pages.py:297 acfm/ui/profile_words.py:14
+#: acfm/ui/pages.py:314 acfm/ui/profile_words.py:15
 msgid "Watch for programs"
 msgstr "Стежити за програмами"
 
-#: acfm/ui/pages.py:301
+#: acfm/ui/pages.py:318
 msgid "Add a process name"
 msgstr "Додати ім'я процесу"
 
-#: acfm/ui/pages.py:307 acfm/ui/profile_words.py:16 acfm/ui/profile_words.py:53
+#: acfm/ui/pages.py:324 acfm/ui/profile_words.py:17 acfm/ui/profile_words.py:55
 msgid "Warnings"
 msgstr "Попередження"
 
-#: acfm/ui/pages.py:308
+#: acfm/ui/pages.py:325
 msgid "As a notification of the desktop, also when this window is closed."
 msgstr "Сповіщенням на робочому столі, навіть коли це вікно закрите."
 
-#: acfm/ui/pages.py:311 acfm/ui/profile_words.py:88
+#: acfm/ui/pages.py:328 acfm/ui/profile_words.py:92
 msgid "Too hot"
 msgstr "Перегрів"
 
-#: acfm/ui/pages.py:311
+#: acfm/ui/pages.py:328
 msgid "Just below the critical temperature"
 msgstr "Трохи нижче критичної температури"
 
-#: acfm/ui/pages.py:312 acfm/ui/profile_words.py:88
+#: acfm/ui/pages.py:329 acfm/ui/profile_words.py:92
 msgid "Fan has stopped"
 msgstr "Вентилятор зупинився"
 
-#: acfm/ui/pages.py:312
+#: acfm/ui/pages.py:329
 msgid "Although the processor is warm"
 msgstr "Хоча процесор теплий"
 
-#: acfm/ui/pages.py:313 acfm/ui/profile_words.py:89
+#: acfm/ui/pages.py:330 acfm/ui/profile_words.py:93
 msgid "Battery drains fast"
 msgstr "Швидкий розряд батареї"
 
-#: acfm/ui/pages.py:314
+#: acfm/ui/pages.py:331
 msgid "Much more than usual on this computer, for five minutes"
 msgstr "Набагато більше звичайного для цього комп’ютера, п’ять хвилин поспіль"
 
-#: acfm/ui/pages.py:367
+#: acfm/ui/pages.py:384
 #, python-brace-format
 msgid "Starts at {value}"
 msgstr "Спрацьовує при {value}"
 
-#: acfm/ui/pages.py:381
+#: acfm/ui/pages.py:398
 #, python-brace-format
 msgid "Remove {name}"
 msgstr "Видалити {name}"
@@ -2591,7 +2608,7 @@ msgstr "На деяких ноутбуках він з’являється, к�
 msgid "Mode of the maker"
 msgstr "Заводський режим"
 
-#: acfm/ui/power.py:370 acfm/ui/profile_words.py:57
+#: acfm/ui/power.py:370 acfm/ui/profile_words.py:59
 msgid "Follows the mode"
 msgstr "Іде за режимом"
 
@@ -2659,219 +2676,264 @@ msgstr "вимкнено"
 msgid "on"
 msgstr "увімкнено"
 
-#: acfm/ui/profile_art.py:49 acfm/ui/profile_words.py:78
+#: acfm/ui/profile_art.py:49 acfm/ui/profile_words.py:82
 #, python-brace-format
 msgid "up to {value} %"
 msgstr "до {value} %"
 
-#: acfm/ui/profile_art.py:58
+#: acfm/ui/profile_art.py:62
 #, python-brace-format
 msgid "{count} programs"
 msgstr "програм: {count}"
 
-#: acfm/ui/profile_art.py:59
+#: acfm/ui/profile_art.py:63
 msgid "no programs"
 msgstr "без програм"
 
-#: acfm/ui/profile_art.py:165 acfm/ui/profiles.py:401
+#: acfm/ui/profile_art.py:170 acfm/ui/profiles.py:402
 msgid "With the profile"
 msgstr "З профілем"
 
-#: acfm/ui/profile_words.py:12
+#: acfm/ui/profile_words.py:13
 msgid "Cooling mode of the maker"
 msgstr "Режим охолодження виробника"
 
-#: acfm/ui/profile_words.py:15 acfm/ui/profile_words.py:53
+#: acfm/ui/profile_words.py:16 acfm/ui/profile_words.py:55
 msgid "Charge limit"
 msgstr "Межа заряджання"
 
-#: acfm/ui/profile_words.py:15 acfm/ui/profile_words.py:52
+#: acfm/ui/profile_words.py:16 acfm/ui/profile_words.py:54
 #: acfm/ui/schedule.py:81
 msgid "Schedule"
 msgstr "Розклад"
 
-#: acfm/ui/profile_words.py:22
+#: acfm/ui/profile_words.py:23
 msgid "Automatic follows the rules below. Any other mode stays on until you change it."
 msgstr "Автоматичний дотримується правил нижче. Будь-який інший режим залишається, доки ви його не зміните."
 
-#: acfm/ui/profile_words.py:24
+#: acfm/ui/profile_words.py:25
 msgid "The mode that Automatic takes while the computer is plugged in."
 msgstr "Режим, який Автоматичний вмикає під час роботи від мережі."
 
-#: acfm/ui/profile_words.py:25
+#: acfm/ui/profile_words.py:26
 msgid "The mode that Automatic takes while the computer runs on its battery."
 msgstr "Режим, який Автоматичний вмикає під час роботи від батареї."
 
-#: acfm/ui/profile_words.py:27
+#: acfm/ui/profile_words.py:28
 msgid "With turbo the processor runs above its normal speed for a while. Without it the computer is cooler and quieter, but slower in heavy work."
 msgstr "З турбо процесор якийсь час працює швидше, ніж зазвичай. Без турбо комп’ютер холодніший і тихіший, але повільніший у важкій роботі."
 
-#: acfm/ui/profile_words.py:29
+#: acfm/ui/profile_words.py:30
 msgid "The processor never runs faster than this share of its highest frequency. Lower means cooler and slower, in every mode."
 msgstr "Процесор ніколи не працює швидше за цю частку своєї найбільшої частоти. Менше означає холодніше й повільніше, у будь-якому режимі."
 
-#: acfm/ui/profile_words.py:31
+#: acfm/ui/profile_words.py:32
+msgid "The same limit while the computer runs on its battery."
+msgstr "Та сама межа, коли комп’ютер працює від батареї."
+
+#: acfm/ui/profile_words.py:33
 msgid "Whether the processor itself or the program decides when turbo goes on."
 msgstr "Хто вирішує, коли вмикати турбо: сам процесор чи програма."
 
-#: acfm/ui/profile_words.py:33
+#: acfm/ui/profile_words.py:35
 msgid "How the maker's own control handles fans and power. Quiet modes let the computer get warmer."
 msgstr "Як керування виробника поводиться з вентиляторами та потужністю. У тихих режимах комп’ютер гріється більше."
 
-#: acfm/ui/profile_words.py:35
+#: acfm/ui/profile_words.py:37
 msgid "After waiting for a disk or the network the processor speeds up sooner. Uses a little more power, only on mains."
 msgstr "Після очікування диска або мережі процесор прискорюється швидше. Витрати трохи більші, працює лише від мережі."
 
-#: acfm/ui/profile_words.py:37
+#: acfm/ui/profile_words.py:39
 msgid "Lowers the frequency step by step when the processor gets too hot."
 msgstr "Крок за кроком знижує частоту, коли процесор надто нагрівся."
 
-#: acfm/ui/profile_words.py:38
+#: acfm/ui/profile_words.py:40
 msgid "The temperature at which the thermal guard begins to work."
 msgstr "Температура, за якої починає працювати термозахист."
 
-#: acfm/ui/profile_words.py:39
+#: acfm/ui/profile_words.py:41
 msgid "Automatic switches to Performance while a program of the list runs."
 msgstr "Автоматичний вмикає Продуктивність, доки працює програма зі списку."
 
-#: acfm/ui/profile_words.py:40
+#: acfm/ui/profile_words.py:42
 msgid "The list of programs for which Automatic switches to Performance."
 msgstr "Список програм, для яких Автоматичний вмикає Продуктивність."
 
-#: acfm/ui/profile_words.py:41
+#: acfm/ui/profile_words.py:43
 msgid "Charging stops here, so that the battery lasts for more years. One charge then lasts for less time."
 msgstr "Заряджання зупиняється тут, щоб батарея прослужила більше років. Одного заряду вистачає на менший час."
 
-#: acfm/ui/profile_words.py:43
+#: acfm/ui/profile_words.py:45
 msgid "Times of the day at which Automatic takes a mode of its own."
 msgstr "Години, у які Автоматичний має свій режим."
 
-#: acfm/ui/profile_words.py:44
+#: acfm/ui/profile_words.py:46
 msgid "Notifications about heat, a stopped fan and a battery that drains fast."
 msgstr "Сповіщення про перегрів, зупинку вентилятора та швидку витрату батареї."
 
-#: acfm/ui/profile_words.py:51
+#: acfm/ui/profile_words.py:53
 msgid "Modes on mains and on battery"
 msgstr "Режими від мережі та від батареї"
 
-#: acfm/ui/profile_words.py:51
+#: acfm/ui/profile_words.py:53
 msgid "Speed, turbo and cooling mode"
 msgstr "Швидкість, турбо та режим охолодження"
 
-#: acfm/ui/profile_words.py:57
+#: acfm/ui/profile_words.py:59
 msgid "Not touched"
 msgstr "Не чіпати"
 
-#: acfm/ui/profile_words.py:58
+#: acfm/ui/profile_words.py:60
 msgid "Low power"
 msgstr "Мала потужність"
 
-#: acfm/ui/profile_words.py:59
+#: acfm/ui/profile_words.py:61
 msgid "Balanced, faster"
 msgstr "Баланс, швидше"
 
-#: acfm/ui/profile_words.py:60
+#: acfm/ui/profile_words.py:62
 msgid "Most power"
 msgstr "Найбільша потужність"
 
-#: acfm/ui/profile_words.py:72
+#: acfm/ui/profile_words.py:74
+msgid "As on mains"
+msgstr "Як від мережі"
+
+#: acfm/ui/profile_words.py:76
 msgid "The processor"
 msgstr "Процесор"
 
-#: acfm/ui/profile_words.py:72
+#: acfm/ui/profile_words.py:76
 msgid "The program"
 msgstr "Програма"
 
-#: acfm/ui/profile_words.py:76
+#: acfm/ui/profile_words.py:80
 msgid "Chosen by the program"
 msgstr "Вибирає програма"
 
-#: acfm/ui/profile_words.py:78
+#: acfm/ui/profile_words.py:82
 msgid "Full charge"
 msgstr "Повний заряд"
 
-#: acfm/ui/profile_words.py:86
+#: acfm/ui/profile_words.py:90
 msgid "Empty"
 msgstr "Порожньо"
 
-#: acfm/ui/profile_words.py:96
+#: acfm/ui/profile_words.py:100
 msgid "This computer does not allow a charge limit."
 msgstr "Цей комп’ютер не дозволяє обмежити заряджання."
 
-#: acfm/ui/profile_words.py:97
+#: acfm/ui/profile_words.py:101
+msgid "This computer has no battery."
+msgstr "У цього комп’ютера немає батареї."
+
+#: acfm/ui/profile_words.py:102
 msgid "This processor has no turbo that can be switched."
 msgstr "У цього процесора немає турбо, яким можна керувати."
 
-#: acfm/ui/profile_words.py:98
+#: acfm/ui/profile_words.py:103
 msgid "This computer has no cooling mode of that name."
 msgstr "На цьому комп’ютері немає такого режиму охолодження."
 
-#: acfm/ui/profile_words.py:99
+#: acfm/ui/profile_words.py:104
 msgid "Above the critical temperature of this processor. The present limit stays."
 msgstr "Вище за критичну температуру цього процесора. Залишиться теперішня межа."
 
-#: acfm/ui/profile_words.py:106
+#: acfm/ui/profile_words.py:111
 msgid "The profile switches the thermal guard off. The processor then protects itself only at its critical temperature."
 msgstr "Профіль вимикає термозахист. Тоді процесор захистить себе сам лише за критичної температури."
 
-#: acfm/ui/profile_words.py:108
+#: acfm/ui/profile_words.py:113
 msgid "The thermal guard would begin later than now, so the processor may get hotter."
 msgstr "Термозахист почне працювати пізніше, ніж зараз, і процесор може грітися більше."
 
-#: acfm/ui/profile_words.py:110
+#: acfm/ui/profile_words.py:115
+msgid "The processor would be limited to less than half of its speed. The computer may feel slow."
+msgstr "Процесор буде обмежено менше ніж половиною його швидкості. Комп’ютер може помітно сповільнитися."
+
+#: acfm/ui/profile_words.py:117
 msgid "You would no longer be warned about overheating."
 msgstr "Попереджень про перегрів більше не буде."
 
-#: acfm/ui/profile_words.py:116
+#: acfm/ui/profile_words.py:124
+msgid "The program finds this by itself."
+msgstr "Програма визначає це сама."
+
+#: acfm/ui/profile_words.py:125
+msgid "Set by the mode."
+msgstr "Задається режимом."
+
+#: acfm/ui/profile_words.py:126
+msgid "Used only on mains, to save the battery."
+msgstr "Працює лише від мережі, щоб берегти батарею."
+
+#: acfm/ui/profile_words.py:127
+msgid "The program keeps the cooling mode that you choose with the Fn key."
+msgstr "Програма зберігає режим охолодження, який ви вибрали клавішею Fn."
+
+#: acfm/ui/profile_words.py:128
+msgid "The processor chooses its lowest frequency itself. A higher one would only heat it."
+msgstr "Найменшу частоту процесор вибирає сам. Вища лише гріла б його."
+
+#: acfm/ui/profile_words.py:130
+msgid "This computer does not let programs limit the frequency."
+msgstr "Цей комп’ютер не дозволяє програмам обмежувати частоту."
+
+#: acfm/ui/profile_words.py:136
+#, python-brace-format
+msgid "In the file: {frequency}. For your processor this is {percent}."
+msgstr "У файлі: {frequency}. Для вашого процесора це {percent}."
+
+#: acfm/ui/profile_words.py:142
 msgid "The file is too large for a profile."
 msgstr "Файл завеликий для профілю."
 
-#: acfm/ui/profile_words.py:117
+#: acfm/ui/profile_words.py:143
 msgid "The file is not a text file."
 msgstr "Це не текстовий файл."
 
-#: acfm/ui/profile_words.py:118
+#: acfm/ui/profile_words.py:144
 msgid "This is not a profile of auto-cpufreq mod or auto-cpufreq."
 msgstr "Це не профіль auto-cpufreq mod і не файл auto-cpufreq."
 
-#: acfm/ui/profile_words.py:119
+#: acfm/ui/profile_words.py:145
 msgid "The profile was made by a newer version. Update the program first."
 msgstr "Профіль створено в новішій версії. Спочатку оновіть програму."
 
-#: acfm/ui/profile_words.py:120
+#: acfm/ui/profile_words.py:146
 msgid "The profile has no setting that this program knows."
 msgstr "У профілі немає налаштувань, які знає ця програма."
 
-#: acfm/ui/profile_words.py:121
+#: acfm/ui/profile_words.py:147
 #, python-brace-format
 msgid "The profile has a value that is not allowed: {detail}"
 msgstr "У профілі є неприпустиме значення: {detail}"
 
-#: acfm/ui/profile_words.py:129
+#: acfm/ui/profile_words.py:155
 msgid "No turbo and little heat, so the fan rests. For reading and for the night."
 msgstr "Без турбо й майже без нагріву, вентилятор відпочиває. Для читання та для ночі."
 
-#: acfm/ui/profile_words.py:131
+#: acfm/ui/profile_words.py:157
 msgid "Games"
 msgstr "Ігри"
 
-#: acfm/ui/profile_words.py:131
+#: acfm/ui/profile_words.py:157
 msgid "Full speed on mains. The fan may get loud."
 msgstr "Повна швидкість від мережі. Вентилятор може шуміти."
 
-#: acfm/ui/profile_words.py:132
+#: acfm/ui/profile_words.py:158
 msgid "On the road"
 msgstr "У дорозі"
 
-#: acfm/ui/profile_words.py:132
-msgid "Saves the battery: speed up to 70 %, Power Saver without mains."
-msgstr "Береже батарею: швидкість до 70 %, без мережі режим Економія."
+#: acfm/ui/profile_words.py:158
+msgid "On battery: Power Saver and speed up to 70 %."
+msgstr "Від батареї: режим Економія та швидкість до 70 %."
 
-#: acfm/ui/profile_words.py:138
+#: acfm/ui/profile_words.py:163
 msgid "Another person made this profile for another computer. It can make yours slower, hotter or louder, or shorten the time on battery. The program checks the values, but cannot know whether they suit your computer. The authors of the program are not liable for the results."
 msgstr "Цей профіль створила інша людина для іншого комп’ютера. На вашому він може сповільнити роботу, посилити нагрів або шум, скоротити час від батареї. Програма перевіряє значення, але не може знати, чи підходять вони вашому комп’ютеру. Автори програми не відповідають за наслідки."
 
-#: acfm/ui/profile_words.py:145
+#: acfm/ui/profile_words.py:170
 msgid "I have looked at the changes and take full responsibility for using this profile on my computer"
 msgstr "Я переглянув зміни й беру на себе повну відповідальність за використання цього профілю на моєму комп’ютері"
 
@@ -2931,7 +2993,7 @@ msgstr "Відкрити профіль"
 msgid "This file cannot be used"
 msgstr "Цей файл використати не можна"
 
-#: acfm/ui/profiles.py:176 acfm/ui/profiles.py:456 acfm/ui/window.py:231
+#: acfm/ui/profiles.py:176 acfm/ui/profiles.py:467 acfm/ui/window.py:231
 msgid "Close"
 msgstr "Закрити"
 
@@ -3014,30 +3076,30 @@ msgid "A configuration of auto-cpufreq"
 msgstr "Налаштування програми auto-cpufreq"
 
 #: acfm/ui/profiles.py:386
-msgid "Only what means the same in both programs is taken over."
-msgstr "Переноситься лише те, що в обох програмах означає одне й те саме."
+msgid "Translated into the settings of this program. Frequencies are recalculated for your processor."
+msgstr "Перекладено в налаштування цієї програми. Частоти перераховано для вашого процесора."
 
-#: acfm/ui/profiles.py:389
+#: acfm/ui/profiles.py:390
 msgid "unknown computer"
 msgstr "невідомий комп’ютер"
 
-#: acfm/ui/profiles.py:423
+#: acfm/ui/profiles.py:426
 msgid "These settings are skipped."
 msgstr "Ці налаштування пропускаються."
 
-#: acfm/ui/profiles.py:436
+#: acfm/ui/profiles.py:447
 msgid "They have no effect."
 msgstr "Вони ні на що не впливають."
 
-#: acfm/ui/profiles.py:444
+#: acfm/ui/profiles.py:455
 msgid "You use it at your own risk"
 msgstr "Ви використовуєте його на свій ризик"
 
-#: acfm/ui/profiles.py:460
+#: acfm/ui/profiles.py:472
 msgid "Only add to the list"
 msgstr "Лише додати до списку"
 
-#: acfm/ui/profiles.py:464
+#: acfm/ui/profiles.py:476
 msgid "Use the profile"
 msgstr "Увімкнути профіль"
 
@@ -3590,6 +3652,15 @@ msgstr "Керування живленням процесора"
 #: data/io.github.VanSerhii.AutoCpufreqMod.desktop.in:7
 msgid "cpu;processor;frequency;power;battery;temperature;governor;"
 msgstr "cpu;процесор;частота;живлення;батарея;температура;"
+
+#~ msgid "“Open a file” reads such profiles, and also auto-cpufreq.conf of the program auto-cpufreq. Frequencies in kHz from there are left out, because they belong to one processor."
+#~ msgstr "«Відкрити файл» читає такі профілі, а також auto-cpufreq.conf програми auto-cpufreq. Частоти в кГц звідти не переносяться: вони підходять лише одному процесору."
+
+#~ msgid "Saves the battery: speed up to 70 %, Power Saver without mains."
+#~ msgstr "Береже батарею: швидкість до 70 %, без мережі режим Економія."
+
+#~ msgid "Only what means the same in both programs is taken over."
+#~ msgstr "Переноситься лише те, що в обох програмах означає одне й те саме."
 
 #~ msgid "On the left are three parts: the processor, the battery, and the fan with all sensors."
 #~ msgstr "Ліворуч три розділи: процесор, батарея та вентилятор з усіма датчиками."

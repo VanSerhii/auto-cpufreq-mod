@@ -161,7 +161,7 @@ class ProfilesSection(Gtk.Box):
             data = stream.read_bytes(profiles.LARGEST + 1, None).get_data()
             stream.close(None)
             name = Path(file.get_basename()).stem
-            profile = profiles.parse(data, name)
+            profile = profiles.adapt(profiles.parse(data, name), self.facts)
         except GLib.Error as error:
             self.client.emit("failed", error.message)
             return
@@ -383,7 +383,8 @@ class CompareDialog(Adw.Dialog):
             title = _("A configuration of auto-cpufreq")
         lines = [profile.note] if profile.note else []
         if profile.foreign_format:
-            lines.append(_("Only what means the same in both programs is taken over."))
+            lines.append(_("Translated into the settings of this program. Frequencies are "
+                           "recalculated for your processor."))
         else:
             lines.append(_("Made on: {computer}").format(computer=", ".join(filter(None, (
                 profile.computer, profile.processor))) or _("unknown computer")))
@@ -407,6 +408,8 @@ class CompareDialog(Adw.Dialog):
                 inside = column(8, 16, hexpand=True)
                 inside.append(wrapped(profile_words.title(change.key), "heading"))
                 inside.append(ChangePicture(change))
+                if change.khz:
+                    inside.append(wrapped(profile_words.recalculated(change)))
                 inside.append(wrapped(profile_words.explain(change.key), "dim-label"))
                 card.append(inside)
                 table.append(card)
@@ -429,7 +432,15 @@ class CompareDialog(Adw.Dialog):
                         title=GLib.markup_escape_text(profile_words.title(change.key)),
                         subtitle=GLib.markup_escape_text(words(change))))
                 group.add(more)
-        ignored = self.entry.profile.ignored
+        handled, ignored = self.entry.profile.handled, self.entry.profile.ignored
+        if handled:
+            more = Adw.ExpanderRow(
+                title=_("The program does this itself: {count}").format(count=len(handled)))
+            for line, reason in handled:
+                more.add_row(Adw.ActionRow(
+                    title=GLib.markup_escape_text(line),
+                    subtitle=GLib.markup_escape_text(profile_words.handled(reason))))
+            group.add(more)
         if ignored:
             more = Adw.ExpanderRow(
                 title=_("Unknown lines of the file: {count}").format(count=len(ignored)),
@@ -437,7 +448,7 @@ class CompareDialog(Adw.Dialog):
             for line in ignored:
                 more.add_row(Adw.ActionRow(title=GLib.markup_escape_text(line)))
             group.add(more)
-        if same or skipped or ignored:
+        if same or skipped or handled or ignored:
             body.append(group)
 
     def _consent(self):

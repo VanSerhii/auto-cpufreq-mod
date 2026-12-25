@@ -62,7 +62,7 @@ sudo apt install ./auto-cpufreq-mod_*_all.deb
 - Разгон, снижение напряжения и фиксированная частота в профиль не попадают.
 - Прежние настройки можно вернуть кнопкой.
 - Файл `.acfm` текстовый, с пояснениями на английском.
-- Подходят и профили оригинальной программы: файл `auto-cpufreq.conf` из [auto-cpufreq](https://github.com/AdnanHodzic/auto-cpufreq) Аднана Ходжича. Переносятся режимы, турбо и предел зарядки, частоты в кГц пропускаются.
+- Подходят и профили оригинальной программы: файл `auto-cpufreq.conf` из [auto-cpufreq](https://github.com/AdnanHodzic/auto-cpufreq) Аднана Ходжича. Частоты в кГц программа пересчитывает для вашего процессора.
 
 В терминале:
 
@@ -82,6 +82,7 @@ sudo auto-cpufreq-mod --import чужой.acfm  # включить после п
 - Вентилятор и все датчики компьютера.
 - Предупреждения: перегрев, остановка вентилятора, быстрый расход батареи.
 - Виджет GNOME: верхняя панель и плитка в быстрых настройках.
+- Предел частоты, отдельно для батареи.
 - Стресс-тест, отчёт, показания в CSV.
 - Раздел «Профи»: фиксированная частота, разгон, снижение напряжения.
 - 11 языков, 5 палитр, светлая и тёмная темы, справка (F1).
@@ -220,7 +221,7 @@ Before a profile is used, the program shows how it is now and how it will be, an
 - Overclocking, undervolting and fixed frequencies are never part of a profile.
 - One button brings the settings before back.
 - The `.acfm` file is plain text with comments.
-- Profiles of the original program work, too: the file `auto-cpufreq.conf` of [auto-cpufreq](https://github.com/AdnanHodzic/auto-cpufreq) by Adnan Hodzic. The modes, turbo and the charge limit are taken over, frequencies in kHz are left out.
+- Profiles of the original program work, too: the file `auto-cpufreq.conf` of [auto-cpufreq](https://github.com/AdnanHodzic/auto-cpufreq) by Adnan Hodzic. Frequencies in kHz are recalculated for your processor.
 
 ```bash
 auto-cpufreq-mod --export mine.acfm          # save the settings
@@ -238,6 +239,7 @@ sudo auto-cpufreq-mod --import theirs.acfm   # use it, after your consent
 - Fan and all sensors. On some laptops the fan speed is read from the controller; for 439 model names only as a percentage. Nothing is written to the controller.
 - Warnings: overheating, a stopped fan, fast battery drain.
 - GNOME widget: readings, charts and modes in the top bar, and a “Processor” tile with the modes in the quick settings.
+- A frequency limit, with its own value on battery.
 - Stress test, report, CSV.
 - Expert section: fixed frequency, overclocking, undervolting. These can make the computer unstable; use the BIOS instead if it has such settings.
 - 11 languages, 5 palettes, light and dark, help (F1).

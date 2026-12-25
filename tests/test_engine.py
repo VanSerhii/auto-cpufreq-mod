@@ -45,6 +45,11 @@ def test_guard_beats_performance_and_forced_turbo():
 
 def test_user_limit_stays_when_it_is_lower_than_the_guard():
     assert decide(settings(max_percent=40), True, False, 80).max_percent == 40
+    apart = settings(max_percent=90, battery_percent=60)
+    assert decide(apart, True, False).max_percent == 90
+    assert decide(apart, False, False).max_percent == 60
+    assert decide(apart, False, False, 50).max_percent == 50
+    assert decide(settings(max_percent=90), False, False).max_percent == 90
 
 
 def test_guard_ignores_short_peaks_and_steps_back():

@@ -180,6 +180,16 @@ class ProcessorPage(Page):
         self.maximum.connect("notify::value", lambda *_a: self.save_later(
             "max_percent", lambda: int(self.maximum.get_value())))
         self.limits.add(self.maximum)
+        self.on_battery = Adw.ExpanderRow(
+            title=_("Own limit on battery"), show_enable_switch=True, visible=False,
+            subtitle=_("Otherwise the same as above"))
+        self.on_battery.connect("notify::enable-expansion", self._on_battery_changed)
+        self.battery_maximum = Adw.SpinRow.new_with_range(20, 100, 5)
+        self.battery_maximum.set_title(_("Highest frequency on battery"))
+        self.battery_maximum.set_subtitle(_("Percent of what the processor can do"))
+        self.battery_maximum.connect("notify::value", self._on_battery_changed)
+        self.on_battery.add_row(self.battery_maximum)
+        self.limits.add(self.on_battery)
         self.quick = Adw.SwitchRow(title=_("Quick reaction"), subtitle=_(
             "Speeds up at once after waiting for a disk or the network. Only on mains "
             "power."))
@@ -209,8 +219,13 @@ class ProcessorPage(Page):
         self.strips = self.add(CoreStrips())
         self.split(self.limits, facts)
 
+    def _on_battery_changed(self, *_args):
+        self.save_later("battery_percent", lambda: int(self.battery_maximum.get_value())
+                        if self.on_battery.get_enable_expansion() else 0)
+
     def on_capabilities(self, facts):
         self.ruler.facts = facts
+        self.on_battery.set_visible(facts["laptop"])
         self.strips.kinds = facts["kinds"]
         self.held.set_names(facts["reasons"])
         self.ruler.set_visible(facts["control"] != "none")
@@ -232,6 +247,10 @@ class ProcessorPage(Page):
         self.turbo.show_value(settings["turbo"])
         self.quick.set_active(settings["quick"])
         self.maximum.set_value(settings["max_percent"])
+        if "battery_percent" in self._timers:
+            return  # A newer choice of the user is on its way.
+        self.on_battery.set_enable_expansion(settings["battery_percent"] != 0)
+        self.battery_maximum.set_value(settings["battery_percent"] or settings["max_percent"])
 
     def on_snapshot(self, snapshot):
         state = snapshot["cpu"]

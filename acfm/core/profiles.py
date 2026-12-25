@@ -17,12 +17,14 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from .. import VERSION
+from ..hw.platform import NAMES as PLATFORM_NAMES
 from .settings import DEFAULTS, InvalidSetting, validate
 
 FORMAT = 1
 SUFFIX = ".acfm"
 LARGEST = 64 * 1024
 NAME_LENGTH, NOTE_LENGTH = 60, 400
+SLOW = 50  # Percent. Below this people notice it everywhere.
 DAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
 
 # (section, name in the file, setting, comment). Also the order of the comparison.
@@ -32,6 +34,8 @@ LINES = (
     ("modes", "on_battery", "battery_profile", ""),
     ("speed", "turbo", "turbo", "auto, on or off"),
     ("speed", "highest_percent", "max_percent", "Highest frequency, 20 to 100 percent"),
+    ("speed", "highest_percent_on_battery", "battery_percent",
+     "The same on battery, 20 to 100; 0 = as above"),
     ("speed", "turbo_control", "method",
      "Who decides about turbo: kernel (the processor) or watch (the program)"),
     ("speed", "maker_mode", "platform",
@@ -47,7 +51,7 @@ PORTABLE = (*(line[2] for line in LINES), "schedule", "alerts")
 # What a person can leave out when saving a profile.
 PARTS = {
     "modes": ("mode", "ac_profile", "battery_profile"),
-    "speed": ("turbo", "max_percent", "method", "platform", "quick"),
+    "speed": ("turbo", "max_percent", "battery_percent", "method", "platform", "quick"),
     "guard": ("guard", "guard_limit"),
     "programs": ("app_rules", "apps"),
     "schedule": ("schedule",),
@@ -76,6 +80,11 @@ class Profile:
     program: str = ""
     ignored: list = field(default_factory=list)  # Lines that mean nothing here.
     foreign_format: bool = False  # Made from a file of auto-cpufreq.
+    # Only from there: (line, why the program does this itself), and limits in kHz
+    # {"charger" or "battery": kHz}, which adapt() turns into percent.
+    handled: list = field(default_factory=list)
+    khz: dict = field(default_factory=dict)
+    from_khz: dict = field(default_factory=dict)  # {setting: kHz of the file}
 
 
 def plain(text, longest):
@@ -220,8 +229,22 @@ GOVERNOR = {"performance": "performance", "schedutil": "balanced", "ondemand": "
             "powersave": "balanced", "conservative": "power-saver"}
 
 
+# Lines that need no setting here, and why.
+HANDLED = {"scaling_min_freq": "minimum", "start_threshold": "automatic",
+           "battery_device": "automatic", "energy_perf_bias": "by-mode",
+           "hwp_dynamic_boost": "mains-only", "enforce_platform_profile": "fn-key"}
+YES, NO = ("true", "yes", "on", "1"), ("false", "no", "off", "0")
+
+
+def _bias(text):
+    """The mode for an EPB value: a word, or 0 (fast) to 15 (frugal)."""
+    if text and text.isdigit() and int(text) <= 15:
+        return "performance" if int(text) < 4 else "balanced" if int(text) < 8 else "power-saver"
+    return ENERGY.get(text)
+
+
 def _auto_cpufreq(text, name):
-    """The settings of auto-cpufreq.conf that mean the same here, or None."""
+    """The settings of auto-cpufreq.conf in our words, or None if it is no such file."""
     reader = configparser.ConfigParser(interpolation=None, strict=False,
                                        inline_comment_prefixes=("#", ";"))
     try:
@@ -233,52 +256,79 @@ def _auto_cpufreq(text, name):
     if not any(key in part for part in parts.values() for key in (
             "governor", "turbo", "energy_performance_preference", "scaling_max_freq")):
         return None
-    values, used = {}, set()
+    values, khz, used = {}, {}, set()
 
-    def take(title, key):
-        value = parts.get(title, {}).get(key)
-        if value is not None:
-            used.add((title, key))
+    def take(title, key, known=lambda _value: True):
+        """The value, if it is one that means something."""
+        value = parts.get(title, {}).get(key, "").strip().lower()
+        if not value or not known(value):
+            return None
+        used.add((title, key))
         return value
 
     for title, key in (("charger", "ac_profile"), ("battery", "battery_profile")):
-        energy, governor = (take(title, k) for k in ("energy_performance_preference",
-                                                     "governor"))
-        found = ENERGY.get(energy) or GOVERNOR.get(governor)
+        energy = take(title, "energy_performance_preference", ENERGY.__contains__)
+        governor = take(title, "governor", GOVERNOR.__contains__)
+        bias = None if energy or governor else take(title, "energy_perf_bias", _bias)
+        found = ENERGY.get(energy) or GOVERNOR.get(governor) or _bias(bias)
         if governor == "performance":  # The kernel then ignores the preference.
             found = "performance"
         if found:
             values["mode"], values[key] = "auto", found
-    turbo = {title: take(title, "turbo") for title in parts}
-    kinds = set(turbo.values()) - {None}
-    if kinds == {"never"}:
-        values["turbo"] = "off"
-    elif kinds == {"always"}:
-        values["turbo"] = "on"
-    elif kinds:
-        values["turbo"] = "auto"
+        limit = take(title, "scaling_max_freq", lambda v: v.isdigit() and 0 < int(v) < 10**8)
+        if limit:
+            khz[title] = int(limit)
+    kinds = {take(title, "turbo", ("always", "auto", "never").__contains__)
+             for title in parts} - {None}
+    if kinds:
+        values["turbo"] = {("never",): "off", ("always",): "on"}.get(tuple(kinds), "auto")
         if "auto" in kinds:
             values["method"] = "watch"
-    if (take("battery", "enable_thresholds") or "").lower() == "true":
-        stop = take("battery", "stop_threshold") or ""
-        if stop.isdigit() and 50 <= int(stop) <= 95:
-            values["charge_limit"] = int(stop)
-        else:
-            used.discard(("battery", "stop_threshold"))
-    maker = {take(title, "platform_profile") for title in parts} - {None}
-    if len(maker) == 1:
-        try:
-            values.update(validate({"platform": maker.pop()}))
-        except InvalidSetting:
-            maker = {""}
-    if len(maker):
-        used -= {(title, "platform_profile") for title in parts}
-    if not values:
+    if take("battery", "enable_thresholds", (*YES, *NO).__contains__) in YES:
+        stop = take("battery", "stop_threshold", lambda v: v.isdigit() and (
+            50 <= int(v) <= 95 or int(v) == 100))
+        if stop:
+            values["charge_limit"] = int(stop) % 100
+    boost = take("charger", "hwp_dynamic_boost", (*YES, *NO).__contains__)
+    if boost:
+        values["quick"] = boost in YES
+    maker = [take(title, "platform_profile", PLATFORM_NAMES.__contains__) for title in parts]
+    if any(maker):  # One for both, or it follows the mode, as it does there.
+        values["platform"] = maker[0] if len(set(maker)) == 1 and len(parts) == 2 else "auto"
+    left = [(title, key) for title, part in parts.items() for key in part
+            if (title, key) not in used]
+    handled = [(f"{title}.{key}", HANDLED[key]) for title, key in left if key in HANDLED]
+    if reader.has_section("power_supply_ignore_list"):
+        handled.append(("power_supply_ignore_list", "automatic"))
+    if not values and not khz:
         raise ProfileError("empty")
-    left = sorted({f"{title}.{key}" for title, part in parts.items() for key in part}
-                  - {f"{title}.{key}" for title, key in used})
-    return Profile(plain(name or "auto-cpufreq", NAME_LENGTH), validate(values),
-                   ignored=[plain(line, 60) for line in left][:40], foreign_format=True)
+    return Profile(
+        plain(name or "auto-cpufreq", NAME_LENGTH), validate(values), foreign_format=True,
+        ignored=sorted(plain(f"{title}.{key}", 60) for title, key in left
+                       if key not in HANDLED)[:40], handled=sorted(handled), khz=khz)
+
+
+def adapt(profile, facts):
+    """Turns limits in kHz into percent of this processor. A lower limit can only
+    slow the processor down and cool it, so this is safe on any computer."""
+    if not profile.khz:
+        return profile
+    highest = facts.get("max_khz")
+    if not highest or facts.get("control") == "none":
+        profile.handled += [(f"{title}.scaling_max_freq", "no-limits") for title in profile.khz]
+        profile.khz = {}
+        return profile
+    percent = {title: max(20, min(100, round(100 * khz / highest)))
+               for title, khz in profile.khz.items()}
+    mains, battery = percent.get("charger", 100), percent.get("battery", 100)
+    profile.values = {**profile.values, "max_percent": mains,
+                      "battery_percent": 0 if battery == mains else battery}
+    if "charger" in percent:
+        profile.from_khz["max_percent"] = profile.khz["charger"]
+    if "battery" in percent and battery != mains:
+        profile.from_khz["battery_percent"] = profile.khz["battery"]
+    profile.khz = {}
+    return profile
 
 
 # ---- comparing --------------------------------------------------------
@@ -291,12 +341,16 @@ class Change:
     state: str = "change"  # or "same", or "skip"
     reason: str = ""       # Why it is skipped.
     risk: str = ""
+    khz: int = 0           # The value of the file that this one was made from.
 
 
 def compare(settings, profile, facts, snapshot=None):
     """What would happen to each setting of the profile on this computer."""
-    return [_compare(key, settings[key], profile.values[key], facts, snapshot or {})
-            for key in PORTABLE if key in profile.values]
+    found = [_compare(key, settings[key], profile.values[key], facts, snapshot or {})
+             for key in PORTABLE if key in profile.values]
+    for change in found:
+        change.khz = profile.from_khz.get(change.key, 0)
+    return found
 
 
 def _compare(key, before, after, facts, snapshot):
@@ -304,6 +358,8 @@ def _compare(key, before, after, facts, snapshot):
     critical = facts.get("temp_critical")
     if key == "charge_limit" and not facts.get("charge"):
         change.reason = "no-charge-limit"
+    elif key == "battery_percent" and not facts.get("laptop"):
+        change.reason = "no-battery"
     elif key in ("turbo", "method") and not facts.get("has_turbo"):
         change.reason = "no-turbo"
     elif key == "platform" and after not in ("auto", "keep", *facts.get("platform", ())):
@@ -322,6 +378,9 @@ def _compare(key, before, after, facts, snapshot):
             change.risk = "guard-later"
         elif key == "alerts" and before["hot"] and not after["hot"]:
             change.risk = "no-warning"
+        elif key in ("max_percent", "battery_percent") and 0 < after < SLOW and (
+                after < (before or 100)):
+            change.risk = "slow"
     return change
 
 
@@ -354,7 +413,7 @@ def ready_made():
         "games": {"mode": "auto", "ac_profile": "performance", "battery_profile": "balanced",
                   "turbo": "auto", "max_percent": 100, "platform": "auto", "quick": True},
         "road": {"mode": "auto", "ac_profile": "balanced", "battery_profile": "power-saver",
-                 "turbo": "auto", "max_percent": 70, "platform": "auto"},
+                 "turbo": "auto", "max_percent": 100, "battery_percent": 70, "platform": "auto"},
     }
 
 

@@ -115,13 +115,93 @@ def test_a_file_of_auto_cpufreq():
     assert found.foreign_format and found.name == "auto-cpufreq"
     assert found.values == {
         "mode": "auto", "ac_profile": "performance", "battery_profile": "power-saver",
-        "turbo": "auto", "method": "watch", "charge_limit": 80, "platform": "quiet"}
-    assert found.ignored == ["battery.start_threshold", "charger.scaling_max_freq"]
+        "turbo": "auto", "method": "watch", "charge_limit": 80, "platform": "auto"}
+    assert found.ignored == [] and found.khz == {"charger": 3_000_000}
+    assert found.handled == [("battery.start_threshold", "automatic")]
     assert parse(b"[charger]\nturbo = never\n[battery]\nturbo = never\n").values == {
         "turbo": "off"}
-    assert parse(b"[battery]\ngovernor=powersave\nstop_threshold=5\nenable_thresholds=true\n"
-                 ).ignored == ["battery.stop_threshold"]
-    assert refused("[battery]\nscaling_max_freq = 1\n") == "empty"
+    odd = parse(b"[battery]\ngovernor=powersave\nstop_threshold=5\nenable_thresholds=true\n"
+                b"scaling_max_freq=fast\nturbo=maybe\nplatform_profile=../x\n")
+    assert odd.ignored == ["battery.platform_profile", "battery.scaling_max_freq",
+                           "battery.stop_threshold", "battery.turbo"]
+    assert odd.values == {"mode": "auto", "battery_profile": "balanced"} and not odd.khz
+    assert refused("[battery]\ngovernor = magic\n") == "empty"
+
+
+def test_every_line_of_the_original_has_an_answer():
+    """All settings that its example file offers."""
+    both = """governor = powersave
+energy_performance_preference = balance_performance
+hwp_dynamic_boost = true
+energy_perf_bias = 6
+platform_profile = quiet
+enforce_platform_profile = true
+scaling_min_freq = 800000
+scaling_max_freq = 2000000
+turbo = auto
+"""
+    found = parse(f"""[charger]
+{both}
+[power_supply_ignore_list]
+name1 = mouse
+[battery]
+battery_device = BAT1
+{both}
+enable_thresholds = true
+start_threshold = 0
+stop_threshold = 100
+""".encode())
+    assert not found.ignored
+    assert found.values["platform"] == "quiet" and found.values["quick"] is True
+    assert found.values["charge_limit"] == 0
+    assert {line.split(".")[-1] for line, _why in found.handled} == {
+        "battery_device", "start_threshold", "scaling_min_freq", "enforce_platform_profile",
+        "energy_perf_bias", "hwp_dynamic_boost", "power_supply_ignore_list"}
+    from acfm.ui import profile_words
+    for reason in {*profiles.HANDLED.values(), "no-limits"}:
+        assert profile_words.handled(reason)
+
+
+@pytest.mark.parametrize("bias, mode", [("0", "performance"), ("4", "balanced"),
+                                        ("15", "power-saver"), ("power", "power-saver")])
+def test_the_older_energy_setting(bias, mode):
+    found = parse(f"[charger]\nturbo=auto\nenergy_perf_bias={bias}".encode())
+    assert found.values["ac_profile"] == mode and not found.handled
+
+
+@pytest.mark.parametrize("mains, battery, wanted, kept", [
+    (3_000_000, 2_000_000, (75, 50), {"max_percent": 3_000_000, "battery_percent": 2_000_000}),
+    (3_000_000, 3_000_000, (75, 0), {"max_percent": 3_000_000}),
+    (None, 2_000_000, (100, 50), {"battery_percent": 2_000_000}),
+    (3_000_000, None, (75, 100), {"max_percent": 3_000_000}),
+    (9_000_000, 400_000, (100, 20), {"max_percent": 9_000_000, "battery_percent": 400_000})])
+def test_frequencies_become_a_share_of_this_processor(mains, battery, wanted, kept):
+    text = "".join(f"[{name}]\nscaling_max_freq = {khz}\n" for name, khz in (
+        ("charger", mains), ("battery", battery)) if khz)
+    found = profiles.adapt(parse(text.encode()), {"max_khz": 4_000_000, "control": "x"})
+    assert (found.values["max_percent"], found.values["battery_percent"]) == wanted
+    assert found.from_khz == kept and not found.khz
+    again = profiles.adapt(found, {"max_khz": 1})  # Only once.
+    assert again.values["max_percent"] == wanted[0]
+    assert parse(dump(found).encode()).values == found.values
+    changed = compare(DEFAULTS, found, {**LAPTOP, "laptop": True})
+    assert {c.key: c.khz for c in changed if c.khz} == kept
+
+
+def test_without_a_frequency_driver_the_line_is_explained():
+    found = profiles.adapt(parse(b"[charger]\nscaling_max_freq = 3000000\nturbo = auto"),
+                           {"max_khz": None, "control": "none"})
+    assert found.handled == [("charger.scaling_max_freq", "no-limits")]
+    assert "max_percent" not in found.values
+
+
+def test_a_very_low_limit_is_pointed_out():
+    risky = lambda now, new, key="max_percent": compare(
+        {**DEFAULTS, key: now}, parse((HEAD + f"[speed]\nhighest_percent"
+                                       f"{'_on_battery' if key != 'max_percent' else ''}={new}"
+                                       ).encode()), {**LAPTOP, "laptop": True})[0].risk
+    assert risky(100, 40) == "slow" and risky(100, 60) == "" and risky(30, 40) == ""
+    assert risky(0, 40, "battery_percent") == "slow" and risky(40, 0, "battery_percent") == ""
 
 
 def test_the_comparison():
@@ -194,9 +274,9 @@ def test_every_setting_has_words():
     for name in profiles.ready_made():
         assert all(profile_words.ready_made(name))
     source = (ROOT / "acfm/core/profiles.py").read_text()
-    for reason in ("no-charge-limit", "no-turbo", "no-maker-mode", "above-critical"):
+    for reason in ("no-battery", "no-charge-limit", "no-turbo", "no-maker-mode", "above-critical"):
         assert reason in source and profile_words.skipped(reason)
-    for risk in ("guard-off", "guard-later", "no-warning"):
+    for risk in ("slow", "guard-off", "guard-later", "no-warning"):
         assert risk in source and profile_words.risk(risk)
     for kind in ("large", "text", "unknown", "newer", "empty", "value"):
         assert profile_words.error(ProfileError(kind, "d"))

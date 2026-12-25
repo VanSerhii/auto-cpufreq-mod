@@ -10,8 +10,7 @@ English below.
 
 **Файлы настроек оригинальной программы [auto-cpufreq](https://github.com/AdnanHodzic/auto-cpufreq) Аднана Ходжича работают и здесь.** Откройте свой `auto-cpufreq.conf`: «Автоматизация» → «Профили» → «Открыть файл».
 
-- **Переносятся:** режимы для сети и батареи, турбо, предел зарядки, режим охлаждения производителя, если он одинаковый для сети и батареи.
-- **Не переносятся:** частоты в кГц, они подходят только одному процессору, и настройки, которых здесь нет. Программа перечислит их перед включением.
+Переносятся режимы для сети и батареи, турбо, пределы частоты, предел зарядки и режим охлаждения. Частоты в кГц программа пересчитывает для вашего процессора, поэтому подойдёт и файл с другого компьютера.
 
 ## Как сейчас и как будет
 
@@ -27,6 +26,7 @@ English below.
 
 ## Ещё
 
+- Свой предел частоты при работе от батареи, на странице «Процессор»
 - Готовые профили: «Тихо», «Игры», «В дороге»
 - Раздел «Профили» в справке
 - Команды терминала: `--show`, `--export`, `--import`
@@ -53,8 +53,7 @@ The settings can now be saved to a file, used on another computer and shared.
 
 **Configuration files of the original program [auto-cpufreq](https://github.com/AdnanHodzic/auto-cpufreq) by Adnan Hodzic can be used here.** Open your `auto-cpufreq.conf`: Automation → Profiles → Open a file.
 
-- **Taken over:** the modes for mains and battery, turbo, the charge limit, and the maker's cooling mode if it is the same for mains and battery.
-- **Left out:** frequencies in kHz, which belong to one processor, and settings that do not exist here. The program lists them before you use the profile.
+The modes for mains and battery, turbo, frequency limits, the charge limit and the cooling mode are taken over. Frequencies in kHz are recalculated for your processor, so a file from another computer fits, too.
 
 ## Now and then
 
@@ -70,6 +69,7 @@ Before a profile is used you see each change as a picture with an explanation. O
 
 ## Also
 
+- A frequency limit of its own on battery, on the Processor page
 - Ready-made profiles: Quiet, Games, On the road
 - A section about profiles in the help
 - Terminal commands: `--show`, `--export`, `--import`

@@ -70,6 +70,8 @@ def describe(profile, found):
             lines += [f"  {profile_words.title(change.key)}:",
                       f"      {profile_words.value(change.key, change.before)}  →  "
                       f"{profile_words.value(change.key, change.after)}"]
+            if change.khz:
+                lines.append(f"      {profile_words.recalculated(change)}")
             if change.risk:
                 lines.append(f"      ! {profile_words.risk(change.risk)}")
     if same:
@@ -78,6 +80,11 @@ def describe(profile, found):
         lines.append(_("Does not fit this computer: {count}").format(count=len(skipped)))
         lines += [f"  {profile_words.title(c.key)}: {profile_words.skipped(c.reason)}"
                   for c in skipped]
+    if profile.handled:
+        lines.append(_("The program does this itself: {count}").format(
+            count=len(profile.handled)))
+        lines += [f"  {line}: {profile_words.handled(reason)}"
+                  for line, reason in profile.handled]
     if profile.ignored:
         lines.append(_("Unknown lines of the file: {count}").format(count=len(profile.ignored)))
         lines += [f"  {line}" for line in profile.ignored]
@@ -86,9 +93,9 @@ def describe(profile, found):
 
 def compare(path):
     profile = read(path)
-    settings = ask("GetSettings")
-    return profile, settings, profiles.compare(
-        settings, profile, ask("GetCapabilities"), ask("GetSnapshot"))
+    settings, facts = ask("GetSettings"), ask("GetCapabilities")
+    profiles.adapt(profile, facts)
+    return profile, settings, profiles.compare(settings, profile, facts, ask("GetSnapshot"))
 
 
 def show(path):

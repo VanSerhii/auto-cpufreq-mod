@@ -9,6 +9,7 @@ def title(key):
         "mode": _("Mode"), "ac_profile": _("On mains power"),
         "battery_profile": _("On battery"), "turbo": _("Turbo boost"),
         "max_percent": _("Highest frequency"), "method": _("Who controls the speed"),
+        "battery_percent": _("Highest frequency on battery"),
         "platform": _("Cooling mode of the maker"), "quick": _("Quick reaction"),
         "guard": _("Thermal guard"), "guard_limit": _("Own temperature limit"),
         "app_rules": _("Watch for programs"), "apps": _("Programs"),
@@ -28,6 +29,7 @@ def explain(key):
                    "Without it the computer is cooler and quieter, but slower in heavy work."),
         "max_percent": _("The processor never runs faster than this share of its highest "
                          "frequency. Lower means cooler and slower, in every mode."),
+        "battery_percent": _("The same limit while the computer runs on its battery."),
         "method": _("Whether the processor itself or the program decides when turbo goes "
                     "on."),
         "platform": _("How the maker's own control handles fans and power. Quiet modes let "
@@ -68,6 +70,8 @@ def value(key, what):
         return {"auto": _("By mode"), "on": _("Always on"), "off": _("Always off")}[what]
     if key == "max_percent":
         return labels.percent(what)
+    if key == "battery_percent":
+        return labels.percent(what) if what else _("As on mains")
     if key == "method":
         return {"kernel": _("The processor"), "watch": _("The program")}[what]
     if key == "platform":
@@ -94,6 +98,7 @@ def value(key, what):
 def skipped(reason):
     return {
         "no-charge-limit": _("This computer does not allow a charge limit."),
+        "no-battery": _("This computer has no battery."),
         "no-turbo": _("This processor has no turbo that can be switched."),
         "no-maker-mode": _("This computer has no cooling mode of that name."),
         "above-critical": _("Above the critical temperature of this processor. The present "
@@ -107,8 +112,29 @@ def risk(name):
                        "protects itself only at its critical temperature."),
         "guard-later": _("The thermal guard would begin later than now, so the processor may "
                          "get hotter."),
+        "slow": _("The processor would be limited to less than half of its speed. The computer "
+                  "may feel slow."),
         "no-warning": _("You would no longer be warned about overheating."),
     }[name]
+
+
+def handled(reason):
+    """Why a line of auto-cpufreq needs no setting here."""
+    return {
+        "automatic": _("The program finds this by itself."),
+        "by-mode": _("Set by the mode."),
+        "mains-only": _("Used only on mains, to save the battery."),
+        "fn-key": _("The program keeps the cooling mode that you choose with the Fn key."),
+        "minimum": _("The processor chooses its lowest frequency itself. A higher one would "
+                     "only heat it."),
+        "no-limits": _("This computer does not let programs limit the frequency."),
+    }[reason]
+
+
+def recalculated(change):
+    """For a limit that was in kHz in the file."""
+    return _("In the file: {frequency}. For your processor this is {percent}.").format(
+        frequency=labels.ghz(change.khz), percent=labels.percent(change.after or 100))
 
 
 def error(problem):
@@ -129,8 +155,7 @@ def ready_made(name):
         "quiet": (_("Quiet"), _("No turbo and little heat, so the fan rests. For reading and "
                                 "for the night.")),
         "games": (_("Games"), _("Full speed on mains. The fan may get loud.")),
-        "road": (_("On the road"), _("Saves the battery: speed up to 70 %, Power Saver "
-                                     "without mains.")),
+        "road": (_("On the road"), _("On battery: Power Saver and speed up to 70 %.")),
     }[name]
 
 

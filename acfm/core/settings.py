@@ -17,6 +17,7 @@ DEFAULTS = {
     "battery_profile": "power-saver",
     "turbo": "auto",
     "max_percent": 100,
+    "battery_percent": 0,  # The same on battery; 0 = no own limit there
     "guard": True,
     "guard_limit": 0,  # 0 = choose from the CPU's own critical temperature
     "app_rules": False,
@@ -139,6 +140,7 @@ CHECKS = {
     "battery_profile": _choice(SOURCE_PROFILES),
     "turbo": _choice(TURBO),
     "max_percent": _number(20, 100),
+    "battery_percent": _number(20, 100, also=(0,)),
     "guard": _flag,
     "guard_limit": _number(60, 105, also=(0,)),
     "app_rules": _flag,

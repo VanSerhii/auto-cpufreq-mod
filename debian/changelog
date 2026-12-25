@@ -4,7 +4,9 @@ auto-cpufreq-mod (1:1.1) resolute; urgency=medium
     them. Before a profile is used, pictures show how it is and how it will be.
   * A profile of someone else needs the consent of the user, again if its file
     has changed. Overclocking, undervolting and fixed frequencies are never in it.
-  * Reads auto-cpufreq.conf of auto-cpufreq.
+  * Reads auto-cpufreq.conf of auto-cpufreq. Frequencies in kHz are turned into
+    percent of the processor at hand.
+  * A highest frequency of its own on battery.
   * In the terminal: --show, --export and --import.
 
  -- VanSerhii <VanSerhii@users.noreply.github.com>  Fri, 25 Dec 2026 22:45:00 +0100
