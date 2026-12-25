@@ -99,7 +99,8 @@ sudo apt install ./auto-cpufreq-mod_1.0_all.deb
 <details>
 <summary><b>Что меняется в системе при установке</b></summary>
 
-- Отключаются `power-profiles-daemon` и `tuned`, потому что они управляют теми же настройками. Переключатель режима питания в меню GNOME при этом пропадёт.
+- В быстрых настройках GNOME вместо переключателя «Режим питания» появляется плитка «Процессор»: в ней те же режимы и ещё автоматический.
+- Службы `power-profiles-daemon` и `tuned` отключаются: они управляют теми же настройками, и две программы мешали бы друг другу.
 - Старая версия 3.2 заменяется.
 - `sudo apt remove auto-cpufreq-mod` удаляет программу и включает эти службы обратно.
 
@@ -162,7 +163,7 @@ The widget in the top bar and the “Processor” tile in the quick settings app
 
 Tested on real computers: HP Laptop 15-dw2xxx (Core i3-1005G1), Dell OptiPlex 3050 (Core i5-7500T), Gigabyte H77M-D3H (Core i5-3450). Tested only on simulated computers: AMD, turbo overclocking, undervolting, the fans of other laptops.
 
-The package switches off `power-profiles-daemon` and `tuned`, which control the same settings. Removing it brings them back.
+In the quick settings of GNOME the “Processor” tile takes the place of “Power Mode”: the same modes, and Automatic. The package switches off `power-profiles-daemon` and `tuned`, which control the same settings. Removing it brings them back.
 
 ---
 
