@@ -21,12 +21,32 @@ sudo apt install ./auto-cpufreq-mod_1.0_all.deb
 
 ## Режимы
 
+Переключаются в окне программы на странице «Обзор», а также в виджете.
+
+![Переключатель режимов: автоматический, экономия, баланс, производительность](docs/modes-ru.webp)
+
 | Режим | Что делает |
 | --- | --- |
 | Автоматический | Выбирает режим по питанию (сеть или батарея), запущенной программе или расписанию |
 | Экономия | Без турбо, меньше нагрев и расход |
 | Баланс | Турбо при нагрузке |
 | Производительность | Наибольшая частота |
+
+## Кто управляет скоростью
+
+На странице «Управление» выбирается, кто решает, когда включать турбо: сам процессор или программа.
+
+![Страница «Управление»: процессор решает сам или программа следит за турбо](docs/control-ru.webp)
+
+| | Процессор решает сам | Программа следит за турбо |
+| --- | --- | --- |
+| Как работает | Скорость выбирают процессор и ядро Linux, программа задаёт режим и ограничения | Программа каждые две секунды смотрит на загрузку и температуру и включает или выключает турбо |
+| Откуда | Стандартный способ Ubuntu, включён сразу | Идея auto-cpufreq Аднана Ходжича |
+| Плюсы | Реагирует за тысячные доли секунды | Нет турбо без настоящей работы, пауза до перегрева |
+| Минусы | Включает турбо даже для мелочей | Турбо запаздывает до двух секунд |
+| Кому подходит | Большинству компьютеров, особенно новым | Может помочь старым ноутбукам |
+
+Кнопка «Сравнить на этом компьютере» даёт обоим способам одинаковую работу и измеряет скорость, мощность и нагрев. Это занимает две минуты.
 
 ## Возможности
 
@@ -71,13 +91,12 @@ sudo apt install ./auto-cpufreq-mod_1.0_all.deb
 - **Верхняя панель** (слева): показания, графики и режимы.
 - **Быстрые настройки** (справа): плитка «Процессор». Нажатие на неё переключает между автоматическим режимом и последним выбранным, стрелка открывает список режимов.
 
-### Автоматизация, управление, «Профи»
+### Автоматизация и «Профи»
 
 <details>
 <summary>Показать</summary>
 
 ![Автоматизация](docs/automation.webp)
-![Управление](docs/control.webp)
 ![Профи](docs/expert.webp)
 
 Разгон и снижение напряжения могут привести к сбоям. Раздел открывается после согласия с рисками. Если такие настройки есть в BIOS, лучше менять их там.
@@ -146,9 +165,25 @@ sudo apt install ./auto-cpufreq-mod_1.0_all.deb
 
 The widget in the top bar and the “Processor” tile in the quick settings appear after you log out and in.
 
+## Modes
+
+Switched in the window on the Overview page, and in the widget. Automatic chooses by power source, running program or schedule.
+
+![The mode switch: Automatic, Power Saver, Balanced, Performance](docs/modes-en.webp)
+
+## Who controls the speed
+
+The Control page chooses who decides when turbo goes on.
+
+![The Control page](docs/control-en.webp)
+
+- **The processor decides itself:** the standard way of Ubuntu and the default. It reacts within thousandths of a second, but uses turbo even for tiny tasks. Best for most computers.
+- **The program watches turbo:** the idea of auto-cpufreq by Adnan Hodzic. Every two seconds the program looks at load and temperature and switches turbo on or off. Cooler at rest, but turbo comes up to two seconds late. Can help older laptops.
+
+“Compare on this computer” gives both the same work and measures speed, power and heat. It takes two minutes.
+
 ## Features
 
-- Modes: Automatic (by power source, running program or schedule), Power Saver, Balanced, Performance.
 - Frequency, temperature, power and load of each core. No sensor, no reading.
 - Thermal guard: lowers the frequency when too hot, also while the window is closed.
 - Battery: cells, wear, time left. A charge limit if the laptop supports one.
