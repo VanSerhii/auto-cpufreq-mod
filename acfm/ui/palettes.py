@@ -27,6 +27,14 @@ levelbar.share block.filled { background: @accent_color; }
 .about-banner .dim-label { opacity: 0.8; }
 .help-tip { padding: 14px 16px; border-radius: 12px; border-left: 4px solid @accent_color;
   background: alpha(@accent_color, 0.12); }
+.acfm-badge { padding: 2px 8px; border-radius: 99px; }
+.acfm-own { background: alpha(currentColor, 0.1); }
+.acfm-foreign { background: alpha(#e5a50a, 0.28); }
+.acfm-active { color: @accent_color; font-weight: 700; }
+.acfm-note { padding: 14px 16px; border-radius: 12px; }
+.acfm-info { background: alpha(@accent_color, 0.12); }
+.acfm-warn { background: alpha(#e5a50a, 0.16); }
+.acfm-warn image { color: #e5a50a; }
 .acfm-day { padding: 4px 7px; min-height: 22px; }
 .acfm-day:checked { background: alpha(@accent_color, 0.3); }
 .acfm-rail { padding: 10px 18px 10px 14px; border-radius: 12px; }

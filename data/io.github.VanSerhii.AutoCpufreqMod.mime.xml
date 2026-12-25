@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-acfm-profile">
+    <comment>auto-cpufreq mod profile</comment>
+    <comment xml:lang="ru">Профиль auto-cpufreq mod</comment>
+    <comment xml:lang="uk">Профіль auto-cpufreq mod</comment>
+    <comment xml:lang="de">Profil von auto-cpufreq mod</comment>
+    <comment xml:lang="es">Perfil de auto-cpufreq mod</comment>
+    <comment xml:lang="fr">Profil auto-cpufreq mod</comment>
+    <comment xml:lang="it">Profilo di auto-cpufreq mod</comment>
+    <comment xml:lang="pl">Profil auto-cpufreq mod</comment>
+    <comment xml:lang="pt">Perfil do auto-cpufreq mod</comment>
+    <comment xml:lang="ja">auto-cpufreq mod プロファイル</comment>
+    <comment xml:lang="zh_CN">auto-cpufreq mod 配置文件</comment>
+    <sub-class-of type="text/plain"/>
+    <icon name="io.github.VanSerhii.AutoCpufreqMod"/>
+    <glob pattern="*.acfm"/>
+  </mime-type>
+</mime-info>

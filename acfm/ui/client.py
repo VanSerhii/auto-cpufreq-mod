@@ -134,6 +134,11 @@ class Client(GObject.Object):
         self._call("UpdateSettings", GLib.Variant("(s)", (json.dumps(changes),)),
                    None, self._change_failed)
 
+    def apply_profile(self, changes, done):
+        """All at once or nothing. done() only if the service has accepted it."""
+        self._call("UpdateSettings", GLib.Variant("(s)", (json.dumps(changes),)),
+                   lambda _v: done(), self._change_failed)
+
     def try_overclock(self, values, seconds, done, failed):
         """In force only for these seconds, unless kept with update()."""
         def refused(error):

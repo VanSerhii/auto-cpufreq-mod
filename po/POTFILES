@@ -1,3 +1,4 @@
+acfm/cli.py
 acfm/ui/about.py
 acfm/ui/battery.py
 acfm/ui/chip.py
@@ -8,6 +9,9 @@ acfm/ui/journal.py
 acfm/ui/labels.py
 acfm/ui/pages.py
 acfm/ui/power.py
+acfm/ui/profile_art.py
+acfm/ui/profile_words.py
+acfm/ui/profiles.py
 acfm/ui/report.py
 acfm/ui/scenes.py
 acfm/ui/schedule.py

@@ -63,6 +63,53 @@ def steps():
     yield lambda: saved("schedule") == [] and not plan.rows
     pages["automation"].alerts["hot"].set_active(False)
     yield lambda: saved("alerts") == {{"hot": False, "fan": True, "drain": True}}
+    window.stack.set_visible_child_name("automation")
+    section = pages["automation"].profiles
+    from acfm.ui.profiles import SaveDialog
+    from gi.repository import Gio
+    from pathlib import Path
+    keep = SaveDialog(section)
+    keep.present(window)
+    assert not keep.button.get_sensitive()
+    keep.name.set_text("Mine <b>")
+    assert keep.button.get_sensitive()
+    keep.save()
+    yield lambda: [c.entry.origin for c in section.cards] == ["own"] + 3 * ["ready"]
+    yield lambda: "acfm-active" in section.cards[0].use.get_css_classes()
+    folder = Path(settings).parent
+    section.write(section.cards[0].entry, folder / "out.acfm")
+    assert "Mine <b>" in (folder / "out.acfm").read_text()
+    (folder / "bad.acfm").write_text("x")
+    section.open_file(Gio.File.new_for_path(str(folder / "bad.acfm")))
+    section.problem.force_close()
+    lines = ['[profile]', 'format=1', 'name="Theirs"', 'note="a & <b"', '[guard]',
+             'enabled=false', '[battery]', 'charge_limit=80', '[programs]',
+             'names=["x & y", "<z"]', '[speed]', 'maker_mode="cool"', '["<>"]', 'k=1']
+    (folder / "their.acfm").write_text(chr(10).join(lines))
+    guard, listed = saved("guard"), saved("apps")
+    window.open_profile(Gio.File.new_for_path(str(folder / "their.acfm")))
+    yield lambda: getattr(section, "dialog", None)
+    dialog = section.dialog
+    assert dialog.foreign and not dialog.apply.get_sensitive()
+    dialog._use()  # Not without the consent, whatever way it is called.
+    assert saved("guard") is guard and saved("apps") == listed
+    dialog.agree.set_active(True)
+    assert dialog.apply.get_sensitive()
+    yield lambda: True
+    dialog.apply.emit("clicked")
+    yield lambda: saved("guard") is False and saved("apps") == ["x & y", "<z"]
+    yield lambda: section.settings["guard"] is False and section.back.get_visible()
+    theirs = next(c for c in section.cards if c.entry.origin == "foreign")
+    assert next(e for e in section.library.entries() if e.origin == "foreign").accepted
+    section.go_back()
+    dialog = section.dialog
+    assert dialog.agree is None and dialog.apply.get_sensitive()
+    dialog.apply.emit("clicked")
+    yield lambda: saved("guard") is guard and saved("apps") == listed
+    yield lambda: section.settings["guard"] is guard
+    section.library.remove(theirs.entry)
+    section.reload()
+    assert len(section.cards) == 4
     tools = pages["tools"]
     assert {model!r} in tools.report()
     if {hot!r}:

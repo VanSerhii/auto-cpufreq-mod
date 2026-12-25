@@ -429,6 +429,16 @@ class Window(Adw.ApplicationWindow):
     def _show_report(self, *_args):
         ReportDialog(self).present(self)
 
+    def open_profile(self, file):
+        """Shows the comparison, as soon as the service has answered."""
+        page = self.pages["automation"].profiles
+        if page.settings and page.facts:
+            self.stack.set_visible_child_name("automation")
+            page.open_file(file)
+        else:
+            GLib.timeout_add(200, lambda: self.get_application() and (
+                self.open_profile(file)) and False)
+
     def offer_update(self, release):
         self.release = release
         self.update.set_title(_("Version {version} is available.").format(

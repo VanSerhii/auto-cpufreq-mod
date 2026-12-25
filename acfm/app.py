@@ -15,7 +15,7 @@ PROGRAM = "/usr/bin/auto-cpufreq-mod"
 class Application(Adw.Application):
     def __init__(self):
         super().__init__(application_id=APP_ID,
-                         flags=Gio.ApplicationFlags.DEFAULT_FLAGS)
+                         flags=Gio.ApplicationFlags.HANDLES_OPEN)
         self.window = None
         self.again = False
         self.set_version(VERSION)
@@ -45,6 +45,11 @@ class Application(Adw.Application):
             self._open_window()
             self.window.maximize()
         self.window.present()
+
+    def do_open(self, files, _count, _hint):
+        """A profile that was opened in the file manager."""
+        self.activate()
+        self.window.open_profile(files[0])
 
     def _open_window(self):
         from .ui.client import Client
@@ -79,6 +84,9 @@ class Application(Adw.Application):
 
 
 def main():
+    from . import cli
+    if any(arg.split("=")[0] in cli.OPTIONS for arg in sys.argv[1:]):
+        return cli.main(sys.argv[1:])
     from .core.report import remember_errors
     remember_errors()
     app = Application()

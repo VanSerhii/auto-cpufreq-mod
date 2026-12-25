@@ -1,3 +1,14 @@
+auto-cpufreq-mod (1:1.1) resolute; urgency=medium
+
+  * Profiles: save the settings to a file, use them on another computer and share
+    them. Before a profile is used, pictures show how it is and how it will be.
+  * A profile of someone else needs the consent of the user, again if its file
+    has changed. Overclocking, undervolting and fixed frequencies are never in it.
+  * Reads auto-cpufreq.conf of auto-cpufreq.
+  * In the terminal: --show, --export and --import.
+
+ -- VanSerhii <VanSerhii@users.noreply.github.com>  Fri, 25 Dec 2026 22:45:00 +0100
+
 auto-cpufreq-mod (1:1.0) resolute; urgency=medium
 
   * First release. Processor modes by hand, by power source, by running program

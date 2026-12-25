@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: auto-cpufreq-mod\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 17:30+0100\n"
+"POT-Creation-Date: 2026-12-25 22:35+0100\n"
 "PO-Revision-Date: 2026-12-23 17:30+0100\n"
 "Last-Translator: VanSerhii\n"
 "Language-Team: Polish\n"
@@ -11,6 +11,85 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: acfm/cli.py:37
+msgid "Not allowed. Run the command with sudo."
+msgstr "Brak uprawnień. Uruchom polecenie przez sudo."
+
+#: acfm/cli.py:61 acfm/ui/profiles.py:388
+#, python-brace-format
+msgid "Made on: {computer}"
+msgstr "Utworzono na: {computer}"
+
+#: acfm/cli.py:66 acfm/ui/profiles.py:416
+msgid "Nothing changes: these settings are in force already."
+msgstr "Nic się nie zmieni: te ustawienia już obowiązują."
+
+#: acfm/cli.py:68 acfm/ui/profiles.py:398
+#, python-brace-format
+msgid "What changes: {count}"
+msgstr "Co się zmieni: {count}"
+
+#: acfm/cli.py:76 acfm/ui/profiles.py:420
+#, python-brace-format
+msgid "Stays as it is: {count}"
+msgstr "Pozostanie bez zmian: {count}"
+
+#: acfm/cli.py:78 acfm/ui/profiles.py:422
+#, python-brace-format
+msgid "Does not fit this computer: {count}"
+msgstr "Nie pasuje do tego komputera: {count}"
+
+#: acfm/cli.py:82 acfm/ui/profiles.py:435
+#, python-brace-format
+msgid "Unknown lines of the file: {count}"
+msgstr "Nieznane wiersze pliku: {count}"
+
+#: acfm/cli.py:107 acfm/ui/profiles.py:203 acfm/ui/report.py:93
+#: acfm/ui/tools.py:268
+msgid "Saved"
+msgstr "Zapisano"
+
+#: acfm/cli.py:119
+msgid "Nothing was changed. Without a terminal add --accept-risk."
+msgstr "Niczego nie zmieniono. Bez terminala dodaj --accept-risk."
+
+#: acfm/cli.py:121
+msgid "Type yes to agree:"
+msgstr "Wpisz yes, aby się zgodzić:"
+
+#: acfm/cli.py:122
+msgid "Nothing was changed."
+msgstr "Niczego nie zmieniono."
+
+#: acfm/cli.py:128
+#, python-brace-format
+msgid "Done. The settings before are here: {path}"
+msgstr "Gotowe. Poprzednie ustawienia są tutaj: {path}"
+
+#: acfm/cli.py:134
+msgid "Without options the window opens."
+msgstr "Bez opcji otworzy się okno."
+
+#: acfm/cli.py:137
+msgid "take the responsibility for a profile without being asked"
+msgstr "przyjąć odpowiedzialność za profil bez pytania"
+
+#: acfm/cli.py:139 acfm/cli.py:141 acfm/cli.py:143
+msgid "FILE"
+msgstr "PLIK"
+
+#: acfm/cli.py:140
+msgid "show what a profile would change, and change nothing"
+msgstr "pokazać, co zmieniłby profil, i niczego nie zmieniać"
+
+#: acfm/cli.py:142
+msgid "save the present settings as a profile"
+msgstr "zapisać obecne ustawienia jako profil"
+
+#: acfm/cli.py:144
+msgid "use a profile, after a comparison and your consent"
+msgstr "użyć profilu po porównaniu i za twoją zgodą"
 
 #: acfm/ui/about.py:38
 msgid "Updates"
@@ -51,7 +130,7 @@ msgstr "Nie udało się sprawdzić: {reason}"
 msgid "This is the newest version."
 msgstr "Masz najnowszą wersję."
 
-#: acfm/ui/about.py:84 acfm/ui/window.py:434
+#: acfm/ui/about.py:84 acfm/ui/window.py:444
 #, python-brace-format
 msgid "Version {version} is available."
 msgstr "Dostępna jest wersja {version}."
@@ -107,7 +186,7 @@ msgstr "Wersja {version}, autor {author}"
 msgid "Help and feedback"
 msgstr "Pomoc i opinie"
 
-#: acfm/ui/about.py:163 acfm/ui/help.py:405 acfm/ui/help.py:428
+#: acfm/ui/about.py:163 acfm/ui/help.py:453 acfm/ui/help.py:476
 #: acfm/ui/window.py:49 acfm/ui/window.py:85
 msgid "Help"
 msgstr "Pomoc"
@@ -172,6 +251,7 @@ msgid "Reset all settings?"
 msgstr "Zresetować wszystkie ustawienia?"
 
 #: acfm/ui/about.py:214 acfm/ui/expert.py:159 acfm/ui/journal.py:417
+#: acfm/ui/profiles.py:215 acfm/ui/profiles.py:296 acfm/ui/profiles.py:456
 #: acfm/ui/tools.py:219
 msgid "Cancel"
 msgstr "Anuluj"
@@ -223,7 +303,8 @@ msgstr "Zużycie"
 msgid "The last day and the forecast"
 msgstr "Ostatnia doba i prognoza"
 
-#: acfm/ui/battery.py:445 acfm/ui/power.py:36
+#: acfm/ui/battery.py:445 acfm/ui/power.py:36 acfm/ui/profile_art.py:165
+#: acfm/ui/profiles.py:401
 msgid "Now"
 msgstr "Teraz"
 
@@ -267,7 +348,7 @@ msgstr "Do rozładowania"
 msgid "From empty to full"
 msgstr "Od zera do pełna"
 
-#: acfm/ui/battery.py:450 acfm/ui/battery.py:544 acfm/ui/help.py:197
+#: acfm/ui/battery.py:450 acfm/ui/battery.py:544 acfm/ui/help.py:199
 msgid "A full battery lasts"
 msgstr "Pełna bateria wystarcza na"
 
@@ -319,7 +400,7 @@ msgstr "Data produkcji"
 msgid "Maker"
 msgstr "Producent"
 
-#: acfm/ui/battery.py:456 acfm/ui/pages.py:191 acfm/ui/power.py:47
+#: acfm/ui/battery.py:456 acfm/ui/pages.py:192 acfm/ui/power.py:47
 msgid "Model"
 msgstr "Model"
 
@@ -339,7 +420,7 @@ msgstr "Rysunek"
 msgid "If the program has guessed wrong"
 msgstr "Jeśli program źle zgadł"
 
-#: acfm/ui/battery.py:461 acfm/ui/expert.py:246 acfm/ui/help.py:258
+#: acfm/ui/battery.py:461 acfm/ui/expert.py:246 acfm/ui/help.py:279
 #: acfm/ui/labels.py:9 extension/extension.js:35
 msgid "Automatic"
 msgstr "Automatyczny"
@@ -362,7 +443,7 @@ msgstr "Do {value}"
 msgid "about {time}, the last part is slower"
 msgstr "około {time}, pod koniec wolniej"
 
-#: acfm/ui/battery.py:540 acfm/ui/help.py:196
+#: acfm/ui/battery.py:540 acfm/ui/help.py:198
 msgid "Lasts for another"
 msgstr "Wystarczy jeszcze na"
 
@@ -495,7 +576,7 @@ msgstr "Procesor decyduje sam"
 msgid "The program watches turbo"
 msgstr "Program pilnuje turbo"
 
-#: acfm/ui/control.py:36
+#: acfm/ui/control.py:36 acfm/ui/profile_words.py:11
 msgid "Who controls the speed"
 msgstr "Kto steruje prędkością"
 
@@ -640,7 +721,7 @@ msgstr "Ustal stałą częstotliwość procesora albo podkręć go ręcznie lub 
 msgid "Read the risks and open"
 msgstr "Przeczytaj o ryzyku i otwórz"
 
-#: acfm/ui/expert.py:139 acfm/ui/help.py:362
+#: acfm/ui/expert.py:139 acfm/ui/help.py:410
 msgid "The BIOS is the better place for overclocking and a lower voltage. Use this section only when the BIOS has no such settings, as in many laptops."
 msgstr "Podkręcanie i obniżanie napięcia lepiej robić w BIOS-ie. Ta sekcja to ostateczność, gdy BIOS nie ma takich ustawień, jak w wielu laptopach."
 
@@ -789,12 +870,12 @@ msgstr "W"
 msgid "MHz"
 msgstr "MHz"
 
-#: acfm/ui/expert.py:328 acfm/ui/expert.py:549 acfm/ui/help.py:249
-#: acfm/ui/help.py:250 acfm/ui/help.py:251
+#: acfm/ui/expert.py:328 acfm/ui/expert.py:549 acfm/ui/help.py:270
+#: acfm/ui/help.py:271 acfm/ui/help.py:272
 msgid "mV"
 msgstr "mV"
 
-#: acfm/ui/expert.py:329 acfm/ui/help.py:248
+#: acfm/ui/expert.py:329 acfm/ui/help.py:269
 msgid "Stock"
 msgstr "Fabryczne"
 
@@ -958,399 +1039,462 @@ msgstr "Wymaga włączonej ochrony termicznej"
 msgid "The computer stopped while it was overclocked, so overclocking was switched off."
 msgstr "Komputer zatrzymał się podczas podkręcania, dlatego podkręcanie wyłączono."
 
-#: acfm/ui/help.py:232 acfm/ui/tools.py:67 extension/extension.js:354
+#: acfm/ui/help.py:253 acfm/ui/tools.py:67 extension/extension.js:354
 #, python-brace-format
 msgid "{time} left"
 msgstr "pozostało {time}"
 
-#: acfm/ui/help.py:258
+#: acfm/ui/help.py:279
 msgid "Chooses by itself. The best for every day."
 msgstr "Wybiera sam. Najlepszy na co dzień."
 
-#: acfm/ui/help.py:259 acfm/ui/labels.py:10 extension/extension.js:36
+#: acfm/ui/help.py:280 acfm/ui/labels.py:10 extension/extension.js:36
 msgid "Power Saver"
 msgstr "Oszczędny"
 
-#: acfm/ui/help.py:259
+#: acfm/ui/help.py:280
 msgid "No turbo, little heat, quiet fans."
 msgstr "Bez turbo, mało ciepła, ciche wentylatory."
 
-#: acfm/ui/help.py:260 acfm/ui/labels.py:11 acfm/ui/labels.py:12
-#: acfm/ui/labels.py:252 extension/extension.js:37
+#: acfm/ui/help.py:281 acfm/ui/labels.py:11 acfm/ui/labels.py:12
+#: acfm/ui/labels.py:252 acfm/ui/profile_words.py:59 extension/extension.js:37
 msgid "Balanced"
 msgstr "Zrównoważony"
 
-#: acfm/ui/help.py:260
+#: acfm/ui/help.py:281
 msgid "Full speed when it is needed, slower at rest."
 msgstr "Pełna prędkość, gdy trzeba, wolniej w spoczynku."
 
-#: acfm/ui/help.py:261 acfm/ui/labels.py:13 extension/extension.js:38
+#: acfm/ui/help.py:282 acfm/ui/labels.py:13 acfm/ui/profile_words.py:60
+#: extension/extension.js:38
 msgid "Performance"
 msgstr "Wydajny"
 
-#: acfm/ui/help.py:261
+#: acfm/ui/help.py:282
 msgid "The highest speed all the time, for games and long work."
 msgstr "Najwyższa prędkość przez cały czas, do gier i długiej pracy."
 
-#: acfm/ui/help.py:264 acfm/ui/window.py:36
+#: acfm/ui/help.py:285 acfm/ui/window.py:36
 msgid "Overview"
 msgstr "Przegląd"
 
-#: acfm/ui/help.py:265
+#: acfm/ui/help.py:286
 msgid "What the processor is doing right now."
 msgstr "Co procesor robi w tej chwili."
 
-#: acfm/ui/help.py:267
+#: acfm/ui/help.py:288
 msgid "Temperature. The mark on the scale is where the thermal guard starts."
 msgstr "Temperatura. Znacznik na skali pokazuje, gdzie włącza się ochrona termiczna."
 
-#: acfm/ui/help.py:268
+#: acfm/ui/help.py:289
 msgid "The real cores. The brighter one glows, the busier it is. Point at one to see its frequency and its threads."
 msgstr "Prawdziwe rdzenie. Im jaśniej świeci rdzeń, tym bardziej jest zajęty. Wskaż rdzeń, aby zobaczyć jego częstotliwość i wątki."
 
-#: acfm/ui/help.py:270
+#: acfm/ui/help.py:291
 msgid "Average speed of the cores. Power and load are read the same way."
 msgstr "Średnia prędkość rdzeni. Moc i obciążenie czyta się tak samo."
 
-#: acfm/ui/help.py:272
+#: acfm/ui/help.py:293
 msgid "The last minutes. Point at a chart to read all values of that moment."
 msgstr "Ostatnie minuty. Wskaż wykres, aby odczytać wszystkie wartości z tej chwili."
 
-#: acfm/ui/help.py:275
+#: acfm/ui/help.py:296
 msgid "The same four modes are in the top bar widget and in the quick settings."
 msgstr "Te same cztery tryby są w widżecie górnego paska i w szybkich ustawieniach."
 
-#: acfm/ui/help.py:276 acfm/ui/labels.py:86 acfm/ui/labels.py:87
+#: acfm/ui/help.py:297 acfm/ui/labels.py:86 acfm/ui/labels.py:87
 #: acfm/ui/labels.py:126 acfm/ui/power.py:508 acfm/ui/window.py:37
 #: extension/extension.js:364 extension/extension.js:367
 msgid "Processor"
 msgstr "Procesor"
 
-#: acfm/ui/help.py:277
+#: acfm/ui/help.py:298
 msgid "How fast the cores run, and why not faster."
 msgstr "Jak szybko działają rdzenie i dlaczego nie szybciej."
 
-#: acfm/ui/help.py:278
+#: acfm/ui/help.py:299
 msgid "Each dot is a core. The coloured area is turbo boost."
 msgstr "Każda kropka to rdzeń. Kolorowy obszar to tryb turbo."
 
-#: acfm/ui/help.py:280
+#: acfm/ui/help.py:301
 msgid "What holds the processor back at this moment."
 msgstr "Co ogranicza procesor w tej chwili."
 
-#: acfm/ui/help.py:281
+#: acfm/ui/help.py:302
 msgid "“Several busy cores” is normal: only one or two may reach the highest turbo."
 msgstr "„Zajętych kilka rdzeni” to norma: najwyższe turbo osiąga tylko jeden lub dwa."
 
-#: acfm/ui/help.py:283
+#: acfm/ui/help.py:304
 msgid "“Highest frequency” limits the speed in every mode, for example for a cooler laptop."
 msgstr "„Najwyższa częstotliwość” ogranicza prędkość w każdym trybie, na przykład by laptop mniej się grzał."
 
-#: acfm/ui/help.py:285 acfm/ui/window.py:38
+#: acfm/ui/help.py:306 acfm/ui/window.py:38
 msgid "Power"
 msgstr "Zasilanie"
 
-#: acfm/ui/help.py:286
+#: acfm/ui/help.py:307
 msgid "Where the electricity comes from and where it goes."
 msgstr "Skąd pochodzi prąd i dokąd trafia."
 
-#: acfm/ui/help.py:288
+#: acfm/ui/help.py:309
 msgid "The lid, or the copper plate of a laptop. The button below the picture takes it off and puts it back."
 msgstr "Pokrywa, a w laptopie miedziana płytka. Przycisk pod rysunkiem zdejmuje ją i zakłada z powrotem."
 
-#: acfm/ui/help.py:290
+#: acfm/ui/help.py:311
 msgid "The cores with their load. The picture is a scheme: the numbers are real, the places are not."
 msgstr "Rdzenie i ich obciążenie. Rysunek to schemat: liczby są prawdziwe, położenie umowne."
 
-#: acfm/ui/help.py:292
+#: acfm/ui/help.py:313
 msgid "Electricity on its way in: the more watts, the more light."
 msgstr "Prąd w drodze do środka: im więcej watów, tym więcej światła."
 
-#: acfm/ui/help.py:293
+#: acfm/ui/help.py:314
 msgid "The readings at this moment."
 msgstr "Odczyty w tej chwili."
 
-#: acfm/ui/help.py:294
+#: acfm/ui/help.py:315
 msgid "The source: mains or battery."
 msgstr "Źródło: sieć lub bateria."
 
-#: acfm/ui/help.py:295
+#: acfm/ui/help.py:316
 msgid "What the processor uses now, and how much it may use."
 msgstr "Ile procesor pobiera teraz i ile mu wolno."
 
-#: acfm/ui/help.py:297
+#: acfm/ui/help.py:318
 msgid "The fan of the processor. Where there is no sensor, there is no number."
 msgstr "Wentylator procesora. Gdy nie ma czujnika, nie ma też liczby."
 
-#: acfm/ui/help.py:298
+#: acfm/ui/help.py:319
 msgid "Modes of the maker, from quiet to fast. Your mode stands below the one it switches on."
 msgstr "Tryby producenta, od cichego do szybkiego. Twój tryb stoi pod tym, który włącza."
 
-#: acfm/ui/help.py:301
+#: acfm/ui/help.py:322
 msgid "The electronics of the battery. The light shows which way the energy runs."
 msgstr "Elektronika baterii. Światło pokazuje, dokąd płynie energia."
 
-#: acfm/ui/help.py:302
+#: acfm/ui/help.py:323
 msgid "The cells. Their number follows from the voltage. The dashed line is where charging stops, on laptops that allow it."
 msgstr "Ogniwa. Ich liczba wynika z napięcia. Linia przerywana pokazuje, gdzie kończy się ładowanie, jeśli laptop to potrafi."
 
-#: acfm/ui/help.py:304
+#: acfm/ui/help.py:325
 msgid "How long it lasts. Forecasts change with your work."
 msgstr "Na jak długo wystarczy. Prognoza zmienia się wraz z pracą."
 
-#: acfm/ui/help.py:306
+#: acfm/ui/help.py:327
 msgid "All that the computer uses now. On mains only the processor is measured."
 msgstr "Wszystko, co komputer teraz zużywa. Przy zasilaniu z sieci mierzony jest tylko procesor."
 
-#: acfm/ui/help.py:307
+#: acfm/ui/help.py:328
 msgid "The programs that work, by their share of the processor."
 msgstr "Pracujące programy, według ich udziału w procesorze."
 
-#: acfm/ui/help.py:308
+#: acfm/ui/help.py:329
 msgid "What stays without any program: the processor at rest, the screen, the radio."
 msgstr "To, co zostaje bez programów: procesor w spoczynku, ekran, łączność radiowa."
 
-#: acfm/ui/help.py:310
+#: acfm/ui/help.py:331
 msgid "No fan on a desktop computer? “Find the sensors of the board” looks for its driver."
 msgstr "Brak wentylatora na komputerze stacjonarnym? „Znajdź czujniki płyty głównej” dobierze do nich sterownik."
 
-#: acfm/ui/help.py:312
+#: acfm/ui/help.py:333
 msgid "Many laptops tell the speed of their fan only to their own controller. The program finds the place in the tables of the firmware and only reads there. A percentage means that this laptop does not tell the turns."
 msgstr "Wiele laptopów podaje prędkość wentylatora tylko własnemu kontrolerowi. Program znajduje to miejsce w tablicach oprogramowania układowego i tylko je odczytuje. Procent oznacza, że ten laptop nie podaje obrotów."
 
-#: acfm/ui/help.py:315
+#: acfm/ui/help.py:336
 msgid "On the left are the parts: processor, programs, battery, fan with all sensors, and history."
 msgstr "Po lewej są części: procesor, programy, bateria, wentylator ze wszystkimi czujnikami i historia."
 
-#: acfm/ui/help.py:317
+#: acfm/ui/help.py:338
 msgid "“History” shows a day, a week or a month, and how much longer the battery lasts in Power Saver. The service writes it also while the window is closed."
 msgstr "„Historia” pokazuje dzień, tydzień lub miesiąc oraz o ile dłużej działa bateria w trybie Oszczędny. Usługa zapisuje ją także przy zamkniętym oknie."
 
-#: acfm/ui/help.py:319
+#: acfm/ui/help.py:340
 msgid "If you change the cooling with the Fn key, the program leaves it so until your mode changes."
 msgstr "Jeśli zmienisz chłodzenie klawiszem Fn, program zostawi je tak do zmiany trybu."
 
-#: acfm/ui/help.py:321
+#: acfm/ui/help.py:342
 msgid "Below are the last day with a forecast, the wear, and all that Linux knows about the battery."
 msgstr "Poniżej są ostatnia doba z prognozą, zużycie i wszystko, co Linux wie o baterii."
 
-#: acfm/ui/help.py:323
+#: acfm/ui/help.py:344
 msgid "Only real sensors are shown. What a computer does not measure is left out."
 msgstr "Pokazywane są tylko prawdziwe czujniki. Tego, czego komputer nie mierzy, tu nie ma."
 
-#: acfm/ui/help.py:324 acfm/ui/window.py:39
+#: acfm/ui/help.py:345 acfm/ui/window.py:39
 msgid "Automation"
 msgstr "Automatyzacja"
 
-#: acfm/ui/help.py:325
+#: acfm/ui/help.py:346
 msgid "What Automatic does without you."
 msgstr "Co tryb automatyczny robi bez ciebie."
 
-#: acfm/ui/help.py:326
+#: acfm/ui/help.py:347
 msgid "The reasons, the strongest on top. The bright line is in force."
 msgstr "Powody, najsilniejszy u góry. Jasna linia działa teraz."
 
-#: acfm/ui/help.py:327
+#: acfm/ui/help.py:348
 msgid "The mode that follows."
 msgstr "Tryb, który z tego wynika."
 
-#: acfm/ui/help.py:328
+#: acfm/ui/help.py:349
 msgid "The schedule: at these times the mode is fixed, for example quiet at night."
 msgstr "Harmonogram: w tych godzinach tryb jest ustalony, na przykład cisza w nocy."
 
-#: acfm/ui/help.py:330
+#: acfm/ui/help.py:351
 msgid "Add the process name of a game or an editor, and its start switches to Performance."
 msgstr "Dodaj nazwę procesu gry lub edytora, a jego uruchomienie włączy tryb Wydajność."
 
-#: acfm/ui/help.py:332
+#: acfm/ui/help.py:353
 msgid "The thermal guard lowers the frequency step by step when it is too hot and gives it back later."
 msgstr "Ochrona termiczna przy przegrzaniu krok po kroku obniża częstotliwość, a potem ją przywraca."
 
-#: acfm/ui/help.py:334
+#: acfm/ui/help.py:355
 msgid "Warnings come as notifications: too hot, a fan that stopped, a battery that drains fast. Each can be switched off."
 msgstr "Ostrzeżenia przychodzą jako powiadomienia: przegrzanie, zatrzymany wentylator, szybko rozładowująca się bateria. Każde można wyłączyć."
 
-#: acfm/ui/help.py:336
+#: acfm/ui/help.py:357
 msgid "Keep the thermal guard on."
 msgstr "Nie wyłączaj ochrony termicznej."
 
-#: acfm/ui/help.py:337 acfm/ui/window.py:40
+#: acfm/ui/help.py:358 acfm/ui/pages.py:264 acfm/ui/profiles.py:136
+msgid "Profiles"
+msgstr "Profile"
+
+#: acfm/ui/help.py:359
+msgid "All settings in one file, and what a profile would change before you use it."
+msgstr "Wszystkie ustawienia w jednym pliku i porównanie, zanim profil zostanie użyty."
+
+#: acfm/ui/help.py:361
+msgid "A day as a ring: midnight on top, noon below. The colour is the mode at that time. Outside on mains."
+msgstr "Doba jako pierścień: północ na górze, południe na dole. Kolor to tryb o tej porze. Na zewnątrz praca z sieci."
+
+#: acfm/ui/help.py:363
+msgid "The inner ring is the same day on battery. In the middle is the mode you chose."
+msgstr "Wewnętrzny pierścień to ta sama doba na baterii. W środku jest tryb wybrany przez ciebie."
+
+#: acfm/ui/help.py:365
+msgid "What the rings cannot show: highest speed, turbo, thermal guard, charge limit. A coloured frame means that it changes."
+msgstr "To, czego nie widać na pierścieniach: najwyższa prędkość, turbo, ochrona termiczna, limit ładowania. Kolorowa ramka oznacza, że to się zmieni."
+
+#: acfm/ui/help.py:367
+msgid "Each change has its own line: now on the left, with the profile on the right. The mark is the present value."
+msgstr "Każda zmiana ma swój wiersz: po lewej teraz, po prawej z profilem. Kreska oznacza obecną wartość."
+
+#: acfm/ui/help.py:369
+msgid "“Save my settings as a profile” asks for a name and for the parts that go in. What you leave out stays unchanged when the profile is used."
+msgstr "„Zapisz moje ustawienia jako profil” pyta o nazwę i o części, które mają wejść. To, co pominiesz, nie zmieni się przy użyciu profilu."
+
+#: acfm/ui/help.py:371
+msgid "“Save as a file” makes a text file with the ending .acfm. Send it to others or take it to another computer. A double click opens the comparison."
+msgstr "„Zapisz do pliku” tworzy plik tekstowy z końcówką .acfm. Można go wysłać innym albo przenieść na inny komputer. Dwukrotne kliknięcie otwiera porównanie."
+
+#: acfm/ui/help.py:373
+msgid "“Open a file” reads such profiles, and also auto-cpufreq.conf of the program auto-cpufreq. Frequencies in kHz from there are left out, because they belong to one processor."
+msgstr "„Otwórz plik” czyta takie profile, a także auto-cpufreq.conf programu auto-cpufreq. Częstotliwości w kHz są pomijane, bo pasują tylko do jednego procesora."
+
+#: acfm/ui/help.py:376
+msgid "Before a profile of someone else is used for the first time, you confirm that you take the responsibility. If its file changes later, you are asked again."
+msgstr "Przed pierwszym użyciem cudzego profilu potwierdzasz, że bierzesz odpowiedzialność na siebie. Jeśli plik później się zmieni, program zapyta ponownie."
+
+#: acfm/ui/help.py:378
+msgid "Settings that this computer does not have are skipped, and the reason is shown."
+msgstr "Ustawienia, których ten komputer nie ma, są pomijane, a program podaje powód."
+
+#: acfm/ui/help.py:379
+msgid "Overclocking, undervolting and fixed frequencies are never part of a profile."
+msgstr "Podkręcanie, obniżanie napięcia i stałe częstotliwości nigdy nie wchodzą do profilu."
+
+#: acfm/ui/help.py:380
+msgid "“Undo” in the message, or later “Back to the settings before”, brings your settings back."
+msgstr "„Cofnij” w komunikacie albo później „Wróć do poprzednich ustawień” przywraca twoje ustawienia."
+
+#: acfm/ui/help.py:382
+#, python-brace-format
+msgid "In the terminal: {commands}. The last one asks you to type yes."
+msgstr "W terminalu: {commands}. Ostatnie prosi o wpisanie yes."
+
+#: acfm/ui/help.py:384
+msgid "Read the comparison before you agree. Pay attention to the thermal guard."
+msgstr "Przeczytaj porównanie, zanim się zgodzisz. Zwróć uwagę na ochronę termiczną."
+
+#: acfm/ui/help.py:385 acfm/ui/window.py:40
 msgid "Control"
 msgstr "Sterowanie"
 
-#: acfm/ui/help.py:338
+#: acfm/ui/help.py:386
 msgid "Two ways to decide when turbo goes on, and a fair comparison."
 msgstr "Dwa sposoby decydowania o turbo i uczciwe porównanie."
 
-#: acfm/ui/help.py:340
+#: acfm/ui/help.py:388
 msgid "The processor decides itself: the speed follows the work at once."
 msgstr "Procesor decyduje sam: szybkość od razu podąża za pracą."
 
-#: acfm/ui/help.py:342
+#: acfm/ui/help.py:390
 msgid "The program watches turbo: it looks every two seconds. Short tasks run without turbo, long ones get it a little later."
 msgstr "Program pilnuje turbo: sprawdza co dwie sekundy. Krótkie zadania działają bez turbo, długie dostają je trochę później."
 
-#: acfm/ui/help.py:344
+#: acfm/ui/help.py:392
 msgid "“Compare on this computer” gives both ways the same work and measures speed, energy and heat."
 msgstr "„Porównaj na tym komputerze” daje obu sposobom tę samą pracę i mierzy prędkość, energię i temperaturę."
 
-#: acfm/ui/help.py:346
+#: acfm/ui/help.py:394
 msgid "If you are not sure, let the processor decide."
 msgstr "Jeśli nie masz pewności, niech decyduje procesor."
 
-#: acfm/ui/help.py:347 acfm/ui/window.py:41
+#: acfm/ui/help.py:395 acfm/ui/window.py:41
 msgid "Tools"
 msgstr "Narzędzia"
 
-#: acfm/ui/help.py:348
+#: acfm/ui/help.py:396
 msgid "Test the cooling, find what loads the processor, save the readings."
 msgstr "Sprawdź chłodzenie, znajdź, co obciąża procesor, zapisz odczyty."
 
-#: acfm/ui/help.py:349
+#: acfm/ui/help.py:397
 msgid "Temperature under full load. The test stops at the limit by itself."
 msgstr "Temperatura pod pełnym obciążeniem. Test sam zatrzyma się na limicie."
 
-#: acfm/ui/help.py:351
+#: acfm/ui/help.py:399
 msgid "If it gets hot within a minute, look for dust or old thermal paste."
 msgstr "Jeśli w minutę robi się gorąco, sprawdź kurz i starą pastę termiczną."
 
-#: acfm/ui/help.py:352
+#: acfm/ui/help.py:400
 msgid "“Busiest programs” can also end a program of yours."
 msgstr "„Najbardziej aktywne programy”: tu możesz też zakończyć swój program."
 
-#: acfm/ui/help.py:353 acfm/ui/window.py:42
+#: acfm/ui/help.py:401 acfm/ui/window.py:42
 msgid "Expert"
 msgstr "Ekspert"
 
-#: acfm/ui/help.py:354
+#: acfm/ui/help.py:402
 msgid "Fixed frequency, overclocking and a lower voltage. Closed until you accept the risk."
 msgstr "Stała częstotliwość, podkręcanie i niższe napięcie. Zamknięte, dopóki nie zaakceptujesz ryzyka."
 
-#: acfm/ui/help.py:356
+#: acfm/ui/help.py:404
 msgid "Click a bar to choose the frequency, then switch it on."
 msgstr "Kliknij słupek, aby wybrać częstotliwość, a potem ją włącz."
 
-#: acfm/ui/help.py:357
+#: acfm/ui/help.py:405
 msgid "The search goes step by step and compares speed, heat and power."
 msgstr "Szukanie idzie krok po kroku i porównuje prędkość, ciepło i moc."
 
-#: acfm/ui/help.py:359
+#: acfm/ui/help.py:407
 msgid "Every change is undone if you do not keep it, if it gets too hot, and after a crash."
 msgstr "Każda zmiana jest cofana, jeśli jej nie zachowasz, przy przegrzaniu i po awarii."
 
-#: acfm/ui/help.py:361
+#: acfm/ui/help.py:409
 msgid "Many computers do not allow all of it. The page tells what yours allows."
 msgstr "Wiele komputerów nie pozwala na wszystko. Strona pokazuje, na co pozwala twój."
 
-#: acfm/ui/help.py:365 acfm/ui/window.py:381
+#: acfm/ui/help.py:413 acfm/ui/window.py:381
 msgid "Top bar widget"
 msgstr "Widżet na górnym pasku"
 
-#: acfm/ui/help.py:366
+#: acfm/ui/help.py:414
 msgid "The processor at a glance, without opening the window."
 msgstr "Procesor na pierwszy rzut oka, bez otwierania okna."
 
-#: acfm/ui/help.py:369
+#: acfm/ui/help.py:417
 msgid "Load of the cores and the readings you chose."
 msgstr "Obciążenie rdzeni i wybrane przez ciebie odczyty."
 
-#: acfm/ui/help.py:370
+#: acfm/ui/help.py:418
 msgid "A click opens the readings, the charts and the modes."
 msgstr "Kliknięcie otwiera odczyty, wykresy i tryby."
 
-#: acfm/ui/help.py:371
+#: acfm/ui/help.py:419
 msgid "Place, opacity, readings and language are in Preferences."
 msgstr "Miejsce, przezroczystość, odczyty i język zmienisz w preferencjach."
 
-#: acfm/ui/help.py:372
+#: acfm/ui/help.py:420
 msgid "No widget after the installation? Log out and in once."
 msgstr "Nie ma widżetu po instalacji? Wyloguj się i zaloguj raz."
 
-#: acfm/ui/help.py:373
+#: acfm/ui/help.py:421
 msgid "Updates and privacy"
 msgstr "Aktualizacje i prywatność"
 
-#: acfm/ui/help.py:374
+#: acfm/ui/help.py:422
 msgid "What leaves your computer, and when."
 msgstr "Co i kiedy opuszcza twój komputer."
 
-#: acfm/ui/help.py:375
+#: acfm/ui/help.py:423
 msgid "The program asks GitHub for a new version when you press the button, or once a day if you allow it."
 msgstr "Program pyta GitHub o nową wersję, gdy naciśniesz przycisk, albo raz dziennie, jeśli na to pozwolisz."
 
-#: acfm/ui/help.py:377
+#: acfm/ui/help.py:425
 msgid "An update is installed only if its checksum is right, and after your password."
 msgstr "Aktualizacja jest instalowana tylko przy zgodnej sumie kontrolnej i po podaniu hasła."
 
-#: acfm/ui/help.py:379
+#: acfm/ui/help.py:427
 msgid "The history of the readings stays on this computer. Names of programs are not stored at all."
 msgstr "Historia odczytów zostaje na tym komputerze. Nazwy programów w ogóle nie są zapisywane."
 
-#: acfm/ui/help.py:381
+#: acfm/ui/help.py:429
 msgid "You read a problem report first and send it on GitHub yourself."
 msgstr "Raport o problemie najpierw czytasz, a potem sam wysyłasz na GitHubie."
 
-#: acfm/ui/help.py:382
+#: acfm/ui/help.py:430
 msgid "Nothing else is ever sent."
 msgstr "Nic więcej nigdy nie jest wysyłane."
 
-#: acfm/ui/help.py:388
+#: acfm/ui/help.py:436
 msgid "The processor does not reach its highest frequency"
 msgstr "Procesor nie osiąga najwyższej częstotliwości"
 
-#: acfm/ui/help.py:389
+#: acfm/ui/help.py:437
 msgid "Open the Processor page under load: it names the reason. With several busy cores this is normal."
 msgstr "Otwórz stronę Procesor pod obciążeniem: podaje ona powód. Przy kilku zajętych rdzeniach to norma."
 
-#: acfm/ui/help.py:391
+#: acfm/ui/help.py:439
 msgid "The frequency jumps all the time"
 msgstr "Częstotliwość ciągle skacze"
 
-#: acfm/ui/help.py:392
+#: acfm/ui/help.py:440
 msgid "This is right: between tasks the processor slows down and saves power."
 msgstr "Tak ma być: między zadaniami procesor zwalnia i oszczędza energię."
 
-#: acfm/ui/help.py:393
+#: acfm/ui/help.py:441
 msgid "Another program also controls the processor"
 msgstr "Procesorem steruje też inny program"
 
-#: acfm/ui/help.py:394
+#: acfm/ui/help.py:442
 msgid "Two such programs undo each other. Switch off the one that is named."
 msgstr "Dwa takie programy cofają sobie nawzajem ustawienia. Wyłącz ten, który jest podany."
 
-#: acfm/ui/help.py:395 acfm/ui/window.py:65
+#: acfm/ui/help.py:443 acfm/ui/window.py:65
 msgid "The service is not running"
 msgstr "Usługa nie działa"
 
-#: acfm/ui/help.py:396
+#: acfm/ui/help.py:444
 msgid "Press the button in the window. If it does not help, send a problem report: it holds the last messages of the service."
 msgstr "Naciśnij przycisk w oknie. Jeśli to nie pomoże, wyślij raport: zawiera ostatnie komunikaty usługi."
 
-#: acfm/ui/help.py:398
+#: acfm/ui/help.py:446
 msgid "How do I get back to the stock state?"
 msgstr "Jak wrócić do stanu fabrycznego?"
 
-#: acfm/ui/help.py:399
+#: acfm/ui/help.py:447
 msgid "About, then Reset. Removing the program also brings everything back."
 msgstr "„O programie”, potem „Reset”. Usunięcie programu też przywraca wszystko."
 
-#: acfm/ui/help.py:410
+#: acfm/ui/help.py:458
 msgid "Pages"
 msgstr "Strony"
 
-#: acfm/ui/help.py:421
+#: acfm/ui/help.py:469
 msgid "Questions and problems"
 msgstr "Pytania i problemy"
 
-#: acfm/ui/help.py:464
+#: acfm/ui/help.py:512
 msgid "Tip"
 msgstr "Wskazówka"
 
-#: acfm/ui/help.py:468
+#: acfm/ui/help.py:516
 msgid "Open this page"
 msgstr "Otwórz tę stronę"
 
-#: acfm/ui/journal.py:78 acfm/ui/labels.py:279 acfm/ui/schedule.py:155
+#: acfm/ui/journal.py:78 acfm/ui/labels.py:279 acfm/ui/profile_words.py:9
+#: acfm/ui/schedule.py:155
 msgid "Mode"
 msgstr "Tryb"
 
@@ -1887,7 +2031,8 @@ msgstr "Zajętych kilka rdzeni"
 msgid "Normal: the top turbo is for one or two"
 msgstr "Norma: najwyższe turbo tylko dla jednego lub dwóch"
 
-#: acfm/ui/labels.py:233 acfm/ui/pages.py:273 acfm/ui/tools.py:70
+#: acfm/ui/labels.py:233 acfm/ui/pages.py:278 acfm/ui/profile_words.py:13
+#: acfm/ui/profile_words.py:52 acfm/ui/tools.py:70
 msgid "Thermal guard"
 msgstr "Ochrona termiczna"
 
@@ -1907,11 +2052,12 @@ msgstr "Tryb, turbo lub częstotliwość"
 msgid "Saving"
 msgstr "Oszczędnie"
 
-#: acfm/ui/labels.py:250
+#: acfm/ui/labels.py:250 acfm/ui/profile_words.py:58
 msgid "Cool"
 msgstr "Chłodno"
 
-#: acfm/ui/labels.py:251
+#: acfm/ui/labels.py:251 acfm/ui/profile_words.py:58
+#: acfm/ui/profile_words.py:129
 msgid "Quiet"
 msgstr "Cicho"
 
@@ -1953,223 +2099,230 @@ msgstr "Obecny pułap"
 msgid "Frequency range"
 msgstr "Zakres częstotliwości"
 
-#: acfm/ui/pages.py:153
+#: acfm/ui/pages.py:154
 #, python-brace-format
 msgid "Limiting to {value} of top speed"
 msgstr "Ogranicza do {value} maksimum"
 
-#: acfm/ui/pages.py:158
+#: acfm/ui/pages.py:159
 msgid "Turbo: the program decides"
 msgstr "Turbo: decyduje program"
 
-#: acfm/ui/pages.py:159
+#: acfm/ui/pages.py:160
 msgid "Turbo: the processor decides"
 msgstr "Turbo: decyduje procesor"
 
-#: acfm/ui/pages.py:160
+#: acfm/ui/pages.py:161
 msgid "Turbo is off"
 msgstr "Turbo jest wyłączone"
 
-#: acfm/ui/pages.py:167
+#: acfm/ui/pages.py:168
 msgid "Core speed"
 msgstr "Szybkość rdzeni"
 
-#: acfm/ui/pages.py:167
+#: acfm/ui/pages.py:168
 msgid "Each dot is a core. It moves along the scale as the core speeds up."
 msgstr "Każdy punkt to rdzeń. Im szybciej działa, tym dalej w prawo."
 
-#: acfm/ui/pages.py:172
+#: acfm/ui/pages.py:173
 msgid "Limits"
 msgstr "Ograniczenia"
 
-#: acfm/ui/pages.py:172
+#: acfm/ui/pages.py:173
 msgid "They apply in every mode. The thermal guard can go lower."
 msgstr "Działają w każdym trybie. Ochrona termiczna może obniżyć częstotliwość jeszcze bardziej."
 
-#: acfm/ui/pages.py:173 acfm/ui/pages.py:196 acfm/ui/power.py:42
-#: acfm/ui/scenes.py:531 acfm/ui/scenes.py:1093
+#: acfm/ui/pages.py:174 acfm/ui/pages.py:197 acfm/ui/power.py:42
+#: acfm/ui/profile_words.py:10 acfm/ui/scenes.py:531 acfm/ui/scenes.py:1093
 msgid "Turbo boost"
 msgstr "Tryb turbo"
 
-#: acfm/ui/pages.py:174
+#: acfm/ui/pages.py:175 acfm/ui/profile_words.py:68
 msgid "By mode"
 msgstr "Według trybu"
 
-#: acfm/ui/pages.py:174
+#: acfm/ui/pages.py:175 acfm/ui/profile_words.py:68
 msgid "Always on"
 msgstr "Zawsze włączony"
 
-#: acfm/ui/pages.py:174
+#: acfm/ui/pages.py:175 acfm/ui/profile_words.py:68
 msgid "Always off"
 msgstr "Zawsze wyłączony"
 
-#: acfm/ui/pages.py:177
+#: acfm/ui/pages.py:178 acfm/ui/profile_words.py:11
 msgid "Highest frequency"
 msgstr "Najwyższa częstotliwość"
 
-#: acfm/ui/pages.py:178
+#: acfm/ui/pages.py:179
 msgid "Percent of what the processor can do"
 msgstr "Procent maksimum procesora"
 
-#: acfm/ui/pages.py:182
+#: acfm/ui/pages.py:183 acfm/ui/profile_words.py:12
 msgid "Quick reaction"
 msgstr "Szybka reakcja"
 
-#: acfm/ui/pages.py:183
+#: acfm/ui/pages.py:184
 msgid "Speeds up at once after waiting for a disk or the network. Only on mains power."
 msgstr "Od razu przyspiesza po czekaniu na dysk lub sieć. Tylko przy zasilaniu z sieci."
 
-#: acfm/ui/pages.py:189 acfm/ui/window.py:53 acfm/ui/window.py:55
+#: acfm/ui/pages.py:190 acfm/ui/window.py:53 acfm/ui/window.py:55
 #: acfm/ui/window.py:59 acfm/ui/window.py:248
 msgid "Details"
 msgstr "Szczegóły"
 
-#: acfm/ui/pages.py:192 acfm/ui/power.py:49
+#: acfm/ui/pages.py:193 acfm/ui/power.py:49
 msgid "Cores and threads"
 msgstr "Rdzenie i wątki"
 
-#: acfm/ui/pages.py:193
+#: acfm/ui/pages.py:194
 msgid "Kernel driver"
 msgstr "Sterownik jądra"
 
-#: acfm/ui/pages.py:194 acfm/ui/power.py:43
+#: acfm/ui/pages.py:195 acfm/ui/power.py:43
 msgid "Governor"
 msgstr "Regulator częstotliwości"
 
-#: acfm/ui/pages.py:195
+#: acfm/ui/pages.py:196
 msgid "Energy preference"
 msgstr "Preferencja energetyczna (EPP)"
 
-#: acfm/ui/pages.py:197 acfm/ui/power.py:52
+#: acfm/ui/pages.py:198 acfm/ui/power.py:52
 msgid "Critical temperature"
 msgstr "Temperatura krytyczna"
 
-#: acfm/ui/pages.py:202
+#: acfm/ui/pages.py:203
 msgid "What holds the processor back"
 msgstr "Co ogranicza procesor"
 
-#: acfm/ui/pages.py:203
+#: acfm/ui/pages.py:204
 msgid "Why it does not run at its top speed under load. The strips show when, the percent how much of the busy time."
 msgstr "Dlaczego pod obciążeniem nie działa z najwyższą częstotliwością. Paski pokazują kiedy, procent – jaką część czasu pod obciążeniem."
 
-#: acfm/ui/pages.py:207
+#: acfm/ui/pages.py:208
 msgid "Load by core"
 msgstr "Obciążenie rdzeni"
 
-#: acfm/ui/pages.py:207
+#: acfm/ui/pages.py:208
 msgid "The last minutes, from cold to hot."
 msgstr "Ostatnie minuty: im jaśniej, tym większe obciążenie."
 
-#: acfm/ui/pages.py:221
+#: acfm/ui/pages.py:222 acfm/ui/profile_art.py:309 acfm/ui/profile_words.py:80
+#: acfm/ui/profile_words.py:90
 msgid "None"
 msgstr "Brak"
 
-#: acfm/ui/pages.py:248
+#: acfm/ui/pages.py:249
 msgid "What decides the mode"
 msgstr "Od czego zależy tryb"
 
-#: acfm/ui/pages.py:249
+#: acfm/ui/pages.py:250
 msgid "The bright line is in force now. A listed program comes first."
 msgstr "Jasna linia działa teraz. Program z listy ma pierwszeństwo."
 
-#: acfm/ui/pages.py:252
+#: acfm/ui/pages.py:253
 msgid "These rules are waiting"
 msgstr "Te reguły czekają"
 
-#: acfm/ui/pages.py:253
+#: acfm/ui/pages.py:254
 msgid "You chose a mode yourself, so it stays the same on mains and on battery."
 msgstr "Tryb został wybrany ręcznie, więc jest taki sam na zasilaniu i na baterii."
 
-#: acfm/ui/pages.py:255
+#: acfm/ui/pages.py:256
 msgid "Switch to Automatic"
 msgstr "Włącz tryb automatyczny"
 
-#: acfm/ui/pages.py:266
+#: acfm/ui/pages.py:265
+msgid "All these settings in one file: for another computer, for later, or for others. You always see what would change before a profile is used."
+msgstr "Wszystkie te ustawienia w jednym pliku: na inny komputer, na później albo dla innych. Przed użyciem profilu zawsze widzisz, co się zmieni."
+
+#: acfm/ui/pages.py:271
 msgid "Automatic mode"
 msgstr "Tryb automatyczny"
 
-#: acfm/ui/pages.py:266
+#: acfm/ui/pages.py:271
 msgid "Used when the mode is set to Automatic."
 msgstr "Działa, gdy wybrano tryb „Automatyczny”."
 
-#: acfm/ui/pages.py:267 acfm/ui/scenes.py:826 extension/extension.js:352
+#: acfm/ui/pages.py:272 acfm/ui/profile_words.py:9 acfm/ui/scenes.py:826
+#: extension/extension.js:352
 msgid "On mains power"
 msgstr "Na zasilaniu sieciowym"
 
-#: acfm/ui/pages.py:268 acfm/ui/scenes.py:827
+#: acfm/ui/pages.py:273 acfm/ui/profile_words.py:10 acfm/ui/scenes.py:827
 msgid "On battery"
 msgstr "Na baterii"
 
-#: acfm/ui/pages.py:274
+#: acfm/ui/pages.py:279
 msgid "Lowers the frequency step by step while the processor stays too hot. Works even when this window is closed."
 msgstr "Stopniowo obniża częstotliwość, dopóki procesor jest zbyt gorący. Działa także przy zamkniętym oknie."
 
-#: acfm/ui/pages.py:276
+#: acfm/ui/pages.py:281
 msgid "Protect from overheating"
 msgstr "Chroń przed przegrzaniem"
 
-#: acfm/ui/pages.py:281
+#: acfm/ui/pages.py:286 acfm/ui/profile_words.py:13
 msgid "Own temperature limit"
 msgstr "Własny próg temperatury"
 
-#: acfm/ui/pages.py:284
+#: acfm/ui/pages.py:289
 msgid "Limit, °C"
 msgstr "Próg, °C"
 
-#: acfm/ui/pages.py:290 acfm/ui/power.py:509
+#: acfm/ui/pages.py:295 acfm/ui/power.py:509 acfm/ui/profile_words.py:14
+#: acfm/ui/profile_words.py:52
 msgid "Programs"
 msgstr "Programy"
 
-#: acfm/ui/pages.py:291
+#: acfm/ui/pages.py:296
 msgid "Automatic mode switches to Performance while one of them is running."
 msgstr "Gdy działa jeden z nich, tryb automatyczny włącza „Wydajny”."
 
-#: acfm/ui/pages.py:292
+#: acfm/ui/pages.py:297 acfm/ui/profile_words.py:14
 msgid "Watch for programs"
 msgstr "Obserwuj programy"
 
-#: acfm/ui/pages.py:296
+#: acfm/ui/pages.py:301
 msgid "Add a process name"
 msgstr "Dodaj nazwę procesu"
 
-#: acfm/ui/pages.py:302
+#: acfm/ui/pages.py:307 acfm/ui/profile_words.py:16 acfm/ui/profile_words.py:53
 msgid "Warnings"
 msgstr "Ostrzeżenia"
 
-#: acfm/ui/pages.py:303
+#: acfm/ui/pages.py:308
 msgid "As a notification of the desktop, also when this window is closed."
 msgstr "Jako powiadomienie na pulpicie, także gdy to okno jest zamknięte."
 
-#: acfm/ui/pages.py:306
+#: acfm/ui/pages.py:311 acfm/ui/profile_words.py:88
 msgid "Too hot"
 msgstr "Przegrzanie"
 
-#: acfm/ui/pages.py:306
+#: acfm/ui/pages.py:311
 msgid "Just below the critical temperature"
 msgstr "Tuż poniżej temperatury krytycznej"
 
-#: acfm/ui/pages.py:307
+#: acfm/ui/pages.py:312 acfm/ui/profile_words.py:88
 msgid "Fan has stopped"
 msgstr "Zatrzymany wentylator"
 
-#: acfm/ui/pages.py:307
+#: acfm/ui/pages.py:312
 msgid "Although the processor is warm"
 msgstr "Chociaż procesor jest ciepły"
 
-#: acfm/ui/pages.py:308
+#: acfm/ui/pages.py:313 acfm/ui/profile_words.py:89
 msgid "Battery drains fast"
 msgstr "Szybkie rozładowanie baterii"
 
-#: acfm/ui/pages.py:309
+#: acfm/ui/pages.py:314
 msgid "Much more than usual on this computer, for five minutes"
 msgstr "Znacznie więcej niż zwykle na tym komputerze, przez pięć minut"
 
-#: acfm/ui/pages.py:357
+#: acfm/ui/pages.py:367
 #, python-brace-format
 msgid "Starts at {value}"
 msgstr "Uruchamia się przy {value}"
 
-#: acfm/ui/pages.py:371
+#: acfm/ui/pages.py:381
 #, python-brace-format
 msgid "Remove {name}"
 msgstr "Usuń {name}"
@@ -2438,7 +2591,7 @@ msgstr "W niektórych laptopach pojawia się, gdy wentylator choć raz się zakr
 msgid "Mode of the maker"
 msgstr "Tryb producenta"
 
-#: acfm/ui/power.py:370
+#: acfm/ui/power.py:370 acfm/ui/profile_words.py:57
 msgid "Follows the mode"
 msgstr "Idzie za trybem"
 
@@ -2498,6 +2651,396 @@ msgstr "kto zużywa energię"
 msgid "day, week, month"
 msgstr "dzień, tydzień, miesiąc"
 
+#: acfm/ui/profile_art.py:46
+msgid "off"
+msgstr "wyłączona"
+
+#: acfm/ui/profile_art.py:47
+msgid "on"
+msgstr "włączona"
+
+#: acfm/ui/profile_art.py:49 acfm/ui/profile_words.py:78
+#, python-brace-format
+msgid "up to {value} %"
+msgstr "do {value} %"
+
+#: acfm/ui/profile_art.py:58
+#, python-brace-format
+msgid "{count} programs"
+msgstr "programy: {count}"
+
+#: acfm/ui/profile_art.py:59
+msgid "no programs"
+msgstr "bez programów"
+
+#: acfm/ui/profile_art.py:165 acfm/ui/profiles.py:401
+msgid "With the profile"
+msgstr "Z profilem"
+
+#: acfm/ui/profile_words.py:12
+msgid "Cooling mode of the maker"
+msgstr "Tryb chłodzenia producenta"
+
+#: acfm/ui/profile_words.py:15 acfm/ui/profile_words.py:53
+msgid "Charge limit"
+msgstr "Limit ładowania"
+
+#: acfm/ui/profile_words.py:15 acfm/ui/profile_words.py:52
+#: acfm/ui/schedule.py:81
+msgid "Schedule"
+msgstr "Harmonogram"
+
+#: acfm/ui/profile_words.py:22
+msgid "Automatic follows the rules below. Any other mode stays on until you change it."
+msgstr "Automatyczny kieruje się zasadami poniżej. Każdy inny tryb pozostaje, dopóki go nie zmienisz."
+
+#: acfm/ui/profile_words.py:24
+msgid "The mode that Automatic takes while the computer is plugged in."
+msgstr "Tryb, który Automatyczny wybiera przy zasilaniu z sieci."
+
+#: acfm/ui/profile_words.py:25
+msgid "The mode that Automatic takes while the computer runs on its battery."
+msgstr "Tryb, który Automatyczny wybiera na baterii."
+
+#: acfm/ui/profile_words.py:27
+msgid "With turbo the processor runs above its normal speed for a while. Without it the computer is cooler and quieter, but slower in heavy work."
+msgstr "Z turbo procesor przez pewien czas działa szybciej niż zwykle. Bez niego komputer jest chłodniejszy i cichszy, ale wolniejszy przy ciężkiej pracy."
+
+#: acfm/ui/profile_words.py:29
+msgid "The processor never runs faster than this share of its highest frequency. Lower means cooler and slower, in every mode."
+msgstr "Procesor nigdy nie działa szybciej niż ta część jego najwyższej częstotliwości. Mniej znaczy chłodniej i wolniej, w każdym trybie."
+
+#: acfm/ui/profile_words.py:31
+msgid "Whether the processor itself or the program decides when turbo goes on."
+msgstr "Czy o włączeniu turbo decyduje sam procesor, czy program."
+
+#: acfm/ui/profile_words.py:33
+msgid "How the maker's own control handles fans and power. Quiet modes let the computer get warmer."
+msgstr "Jak sterowanie producenta obchodzi się z wentylatorami i mocą. W cichych trybach komputer bardziej się nagrzewa."
+
+#: acfm/ui/profile_words.py:35
+msgid "After waiting for a disk or the network the processor speeds up sooner. Uses a little more power, only on mains."
+msgstr "Po oczekiwaniu na dysk lub sieć procesor szybciej przyspiesza. Zużywa trochę więcej, tylko przy zasilaniu z sieci."
+
+#: acfm/ui/profile_words.py:37
+msgid "Lowers the frequency step by step when the processor gets too hot."
+msgstr "Krok po kroku obniża częstotliwość, gdy procesor jest zbyt gorący."
+
+#: acfm/ui/profile_words.py:38
+msgid "The temperature at which the thermal guard begins to work."
+msgstr "Temperatura, przy której zaczyna działać ochrona termiczna."
+
+#: acfm/ui/profile_words.py:39
+msgid "Automatic switches to Performance while a program of the list runs."
+msgstr "Automatyczny przechodzi w Wydajny, dopóki działa program z listy."
+
+#: acfm/ui/profile_words.py:40
+msgid "The list of programs for which Automatic switches to Performance."
+msgstr "Lista programów, przy których Automatyczny przechodzi w Wydajny."
+
+#: acfm/ui/profile_words.py:41
+msgid "Charging stops here, so that the battery lasts for more years. One charge then lasts for less time."
+msgstr "Ładowanie kończy się tutaj, żeby bateria służyła więcej lat. Jedno ładowanie starcza wtedy na krócej."
+
+#: acfm/ui/profile_words.py:43
+msgid "Times of the day at which Automatic takes a mode of its own."
+msgstr "Pory dnia, w których Automatyczny ma własny tryb."
+
+#: acfm/ui/profile_words.py:44
+msgid "Notifications about heat, a stopped fan and a battery that drains fast."
+msgstr "Powiadomienia o przegrzaniu, zatrzymanym wentylatorze i szybko rozładowującej się baterii."
+
+#: acfm/ui/profile_words.py:51
+msgid "Modes on mains and on battery"
+msgstr "Tryby na sieci i na baterii"
+
+#: acfm/ui/profile_words.py:51
+msgid "Speed, turbo and cooling mode"
+msgstr "Prędkość, turbo i chłodzenie"
+
+#: acfm/ui/profile_words.py:57
+msgid "Not touched"
+msgstr "Bez zmian"
+
+#: acfm/ui/profile_words.py:58
+msgid "Low power"
+msgstr "Mała moc"
+
+#: acfm/ui/profile_words.py:59
+msgid "Balanced, faster"
+msgstr "Zrównoważony, szybszy"
+
+#: acfm/ui/profile_words.py:60
+msgid "Most power"
+msgstr "Największa moc"
+
+#: acfm/ui/profile_words.py:72
+msgid "The processor"
+msgstr "Procesor"
+
+#: acfm/ui/profile_words.py:72
+msgid "The program"
+msgstr "Program"
+
+#: acfm/ui/profile_words.py:76
+msgid "Chosen by the program"
+msgstr "Wybiera program"
+
+#: acfm/ui/profile_words.py:78
+msgid "Full charge"
+msgstr "Pełne ładowanie"
+
+#: acfm/ui/profile_words.py:86
+msgid "Empty"
+msgstr "Pusto"
+
+#: acfm/ui/profile_words.py:96
+msgid "This computer does not allow a charge limit."
+msgstr "Ten komputer nie pozwala na limit ładowania."
+
+#: acfm/ui/profile_words.py:97
+msgid "This processor has no turbo that can be switched."
+msgstr "Ten procesor nie ma turbo, które można przełączać."
+
+#: acfm/ui/profile_words.py:98
+msgid "This computer has no cooling mode of that name."
+msgstr "Ten komputer nie ma trybu chłodzenia o tej nazwie."
+
+#: acfm/ui/profile_words.py:99
+msgid "Above the critical temperature of this processor. The present limit stays."
+msgstr "Powyżej temperatury krytycznej tego procesora. Obecny limit pozostaje."
+
+#: acfm/ui/profile_words.py:106
+msgid "The profile switches the thermal guard off. The processor then protects itself only at its critical temperature."
+msgstr "Profil wyłącza ochronę termiczną. Procesor chroni się wtedy sam dopiero przy temperaturze krytycznej."
+
+#: acfm/ui/profile_words.py:108
+msgid "The thermal guard would begin later than now, so the processor may get hotter."
+msgstr "Ochrona termiczna zaczęłaby działać później niż teraz, więc procesor może być gorętszy."
+
+#: acfm/ui/profile_words.py:110
+msgid "You would no longer be warned about overheating."
+msgstr "Nie będzie już ostrzeżeń o przegrzaniu."
+
+#: acfm/ui/profile_words.py:116
+msgid "The file is too large for a profile."
+msgstr "Plik jest za duży na profil."
+
+#: acfm/ui/profile_words.py:117
+msgid "The file is not a text file."
+msgstr "Plik nie jest plikiem tekstowym."
+
+#: acfm/ui/profile_words.py:118
+msgid "This is not a profile of auto-cpufreq mod or auto-cpufreq."
+msgstr "To nie jest profil auto-cpufreq mod ani auto-cpufreq."
+
+#: acfm/ui/profile_words.py:119
+msgid "The profile was made by a newer version. Update the program first."
+msgstr "Profil pochodzi z nowszej wersji. Najpierw zaktualizuj program."
+
+#: acfm/ui/profile_words.py:120
+msgid "The profile has no setting that this program knows."
+msgstr "Profil nie ma żadnego ustawienia znanego temu programowi."
+
+#: acfm/ui/profile_words.py:121
+#, python-brace-format
+msgid "The profile has a value that is not allowed: {detail}"
+msgstr "Profil zawiera niedozwoloną wartość: {detail}"
+
+#: acfm/ui/profile_words.py:129
+msgid "No turbo and little heat, so the fan rests. For reading and for the night."
+msgstr "Bez turbo i prawie bez ciepła, wentylator odpoczywa. Do czytania i na noc."
+
+#: acfm/ui/profile_words.py:131
+msgid "Games"
+msgstr "Gry"
+
+#: acfm/ui/profile_words.py:131
+msgid "Full speed on mains. The fan may get loud."
+msgstr "Pełna prędkość na sieci. Wentylator może być głośny."
+
+#: acfm/ui/profile_words.py:132
+msgid "On the road"
+msgstr "W drodze"
+
+#: acfm/ui/profile_words.py:132
+msgid "Saves the battery: speed up to 70 %, Power Saver without mains."
+msgstr "Oszczędza baterię: prędkość do 70 %, bez sieci tryb oszczędny."
+
+#: acfm/ui/profile_words.py:138
+msgid "Another person made this profile for another computer. It can make yours slower, hotter or louder, or shorten the time on battery. The program checks the values, but cannot know whether they suit your computer. The authors of the program are not liable for the results."
+msgstr "Ten profil utworzyła inna osoba dla innego komputera. Twój może działać wolniej, goręcej lub głośniej albo krócej na baterii. Program sprawdza wartości, ale nie może wiedzieć, czy pasują do twojego komputera. Autorzy programu nie odpowiadają za skutki."
+
+#: acfm/ui/profile_words.py:145
+msgid "I have looked at the changes and take full responsibility for using this profile on my computer"
+msgstr "Obejrzałem zmiany i biorę pełną odpowiedzialność za użycie tego profilu na moim komputerze"
+
+#: acfm/ui/profiles.py:46
+msgid "From someone else"
+msgstr "Cudzy"
+
+#: acfm/ui/profiles.py:46
+msgid "Changed by hand"
+msgstr "Zmieniony ręcznie"
+
+#: acfm/ui/profiles.py:47
+msgid "Ready-made"
+msgstr "Gotowy"
+
+#: acfm/ui/profiles.py:47
+msgid "Yours"
+msgstr "Twój"
+
+#: acfm/ui/profiles.py:63 acfm/ui/profiles.py:182
+msgid "Save as a file"
+msgstr "Zapisz do pliku"
+
+#: acfm/ui/profiles.py:65
+msgid "Remove this profile"
+msgstr "Usuń ten profil"
+
+#: acfm/ui/profiles.py:76
+msgid "In use now"
+msgstr "Używany teraz"
+
+#: acfm/ui/profiles.py:76
+msgid "Compare and use…"
+msgstr "Porównaj i użyj…"
+
+#: acfm/ui/profiles.py:90
+msgid "Save my settings as a profile…"
+msgstr "Zapisz moje ustawienia jako profil…"
+
+#: acfm/ui/profiles.py:93
+msgid "Open a file…"
+msgstr "Otwórz plik…"
+
+#: acfm/ui/profiles.py:95
+msgid "Back to the settings before…"
+msgstr "Wróć do poprzednich ustawień…"
+
+#: acfm/ui/profiles.py:139
+msgid "All files"
+msgstr "Wszystkie pliki"
+
+#: acfm/ui/profiles.py:155
+msgid "Open a profile"
+msgstr "Otwórz profil"
+
+#: acfm/ui/profiles.py:174
+msgid "This file cannot be used"
+msgstr "Tego pliku nie można użyć"
+
+#: acfm/ui/profiles.py:176 acfm/ui/profiles.py:456 acfm/ui/window.py:231
+msgid "Close"
+msgstr "Zamknij"
+
+#: acfm/ui/profiles.py:213
+#, python-brace-format
+msgid "Remove “{name}”?"
+msgstr "Usunąć „{name}”?"
+
+#: acfm/ui/profiles.py:214
+msgid "The present settings stay as they are."
+msgstr "Obecne ustawienia pozostaną bez zmian."
+
+#: acfm/ui/profiles.py:216
+msgid "Remove"
+msgstr "Usuń"
+
+#: acfm/ui/profiles.py:234
+msgid "Settings before the last profile"
+msgstr "Ustawienia sprzed ostatniego profilu"
+
+#: acfm/ui/profiles.py:248
+#, python-brace-format
+msgid "“{name}” is in use"
+msgstr "Używany jest profil „{name}”"
+
+#: acfm/ui/profiles.py:249
+msgid "Undo"
+msgstr "Cofnij"
+
+#: acfm/ui/profiles.py:262
+msgid "Save as a profile"
+msgstr "Zapisz jako profil"
+
+#: acfm/ui/profiles.py:271
+msgid "Name"
+msgstr "Nazwa"
+
+#: acfm/ui/profiles.py:272
+msgid "What is it for? (optional)"
+msgstr "Do czego służy? (opcjonalnie)"
+
+#: acfm/ui/profiles.py:277
+msgid "What goes in"
+msgstr "Co wejdzie do profilu"
+
+#: acfm/ui/profiles.py:278
+msgid "What you leave out stays unchanged when the profile is used."
+msgstr "To, co pominiesz, nie zmieni się przy użyciu profilu."
+
+#: acfm/ui/profiles.py:290
+msgid "The file also names the model of this computer and its processor, so that others know where the profile comes from. Overclocking, undervolting and fixed frequencies are never saved: they could harm another processor."
+msgstr "Plik podaje też model tego komputera i procesor, aby inni wiedzieli, skąd pochodzi profil. Podkręcanie, obniżanie napięcia i stałe częstotliwości nigdy nie są zapisywane: mogłyby zaszkodzić innemu procesorowi."
+
+#: acfm/ui/profiles.py:293 acfm/ui/tools.py:238
+msgid "Save"
+msgstr "Zapisywanie"
+
+#: acfm/ui/profiles.py:349
+msgid "The rings are today: midnight on top, noon below."
+msgstr "Pierścienie pokazują dzisiejszy dzień: północ na górze, południe na dole."
+
+#: acfm/ui/profiles.py:350
+msgid "Outside on mains, inside on battery."
+msgstr "Na zewnątrz z sieci, wewnątrz na baterii."
+
+#: acfm/ui/profiles.py:354
+msgid "Look at this first"
+msgstr "Najpierw spójrz na to"
+
+#: acfm/ui/profiles.py:379
+msgid "A profile of someone else"
+msgstr "Cudzy profil"
+
+#: acfm/ui/profiles.py:381
+msgid "This profile was changed outside of the program"
+msgstr "Ten profil zmieniono poza programem"
+
+#: acfm/ui/profiles.py:383
+msgid "A configuration of auto-cpufreq"
+msgstr "Konfiguracja auto-cpufreq"
+
+#: acfm/ui/profiles.py:386
+msgid "Only what means the same in both programs is taken over."
+msgstr "Przejmowane jest tylko to, co w obu programach znaczy to samo."
+
+#: acfm/ui/profiles.py:389
+msgid "unknown computer"
+msgstr "nieznany komputer"
+
+#: acfm/ui/profiles.py:423
+msgid "These settings are skipped."
+msgstr "Te ustawienia są pomijane."
+
+#: acfm/ui/profiles.py:436
+msgid "They have no effect."
+msgstr "Nie mają żadnego skutku."
+
+#: acfm/ui/profiles.py:444
+msgid "You use it at your own risk"
+msgstr "Używasz go na własne ryzyko"
+
+#: acfm/ui/profiles.py:460
+msgid "Only add to the list"
+msgstr "Tylko dodaj do listy"
+
+#: acfm/ui/profiles.py:464
+msgid "Use the profile"
+msgstr "Użyj profilu"
+
 #: acfm/ui/report.py:38
 msgid "The report holds only technical facts: versions, the processor, its limits and the last errors. Names, addresses and folders are replaced."
 msgstr "Raport zawiera tylko dane techniczne: wersje, procesor, jego limity i ostatnie błędy. Nazwy, adresy i foldery są zastąpione."
@@ -2529,10 +3072,6 @@ msgstr "Otwórz na GitHubie"
 #: acfm/ui/report.py:79
 msgid "Copied"
 msgstr "Skopiowano"
-
-#: acfm/ui/report.py:93 acfm/ui/tools.py:268
-msgid "Saved"
-msgstr "Zapisano"
 
 #: acfm/ui/report.py:101
 msgid "The page holds only the beginning. The whole report is copied: paste it there with Ctrl+V."
@@ -2704,10 +3243,6 @@ msgstr "w weekend"
 msgid "on no day"
 msgstr "w żaden dzień"
 
-#: acfm/ui/schedule.py:81
-msgid "Schedule"
-msgstr "Harmonogram"
-
 #: acfm/ui/schedule.py:82
 msgid "For Automatic: at these times this mode is on. A listed program still comes first."
 msgstr "Dla trybu Automatycznego: w tych godzinach działa ten tryb. Program z listy nadal ma pierwszeństwo."
@@ -2822,10 +3357,6 @@ msgid "End"
 msgstr "Zakończ"
 
 #: acfm/ui/tools.py:238
-msgid "Save"
-msgstr "Zapisywanie"
-
-#: acfm/ui/tools.py:238
 msgid "Readings since this window was opened."
 msgstr "Odczyty od otwarcia okna."
 
@@ -2931,10 +3462,6 @@ msgstr "Procesorem steruje też inny program: {names}"
 #: acfm/ui/window.py:194
 msgid "This system does not let programs control the processor frequency"
 msgstr "Ten system nie pozwala programom sterować częstotliwością procesora"
-
-#: acfm/ui/window.py:231
-msgid "Close"
-msgstr "Zamknij"
 
 #: acfm/ui/window.py:237
 msgid "Two programs at once"

@@ -10,11 +10,10 @@
 
 ## Установка
 
-Нужна Ubuntu 26.04 или новее.
+Нужна Ubuntu 26.04 или новее. Скачайте файл `.deb` со [страницы выпуска](https://github.com/VanSerhii/auto-cpufreq-mod/releases/latest) и в папке с ним выполните:
 
 ```bash
-wget https://github.com/VanSerhii/auto-cpufreq-mod/releases/download/v1.0/auto-cpufreq-mod_1.0_all.deb
-sudo apt install ./auto-cpufreq-mod_1.0_all.deb
+sudo apt install ./auto-cpufreq-mod_*_all.deb
 ```
 
 Виджет в верхней панели и плитка «Процессор» в быстрых настройках появятся после выхода из системы и входа.
@@ -47,6 +46,30 @@ sudo apt install ./auto-cpufreq-mod_1.0_all.deb
 | Кому подходит | Большинству компьютеров, особенно новым | Может помочь старым ноутбукам |
 
 Кнопка «Сравнить на этом компьютере» даёт обоим способам одинаковую работу и измеряет скорость, мощность и нагрев. Это занимает две минуты.
+
+## Профили
+
+Настройки можно сохранить в файл, перенести на другой компьютер или отправить другим. Раздел «Профили» находится на странице «Автоматизация».
+
+![Список профилей](docs/profiles-ru.webp)
+
+Перед включением профиля программа показывает, как сейчас и как будет, и объясняет каждую настройку.
+
+![Сравнение: сейчас и с профилем](docs/compare-ru.webp)
+
+- Чужой профиль включается только после подтверждения, что ответственность берёте вы. Если его файл потом изменится, программа спросит снова.
+- То, чего на этом компьютере нет, пропускается, и программа называет причину.
+- Разгон, снижение напряжения и фиксированная частота в профиль не попадают.
+- Прежние настройки можно вернуть кнопкой.
+- Файл `.acfm` текстовый, с пояснениями на английском. Читается и `auto-cpufreq.conf` из auto-cpufreq.
+
+В терминале:
+
+```bash
+auto-cpufreq-mod --export мой.acfm         # сохранить настройки
+auto-cpufreq-mod --show чужой.acfm         # только показать, что изменится
+sudo auto-cpufreq-mod --import чужой.acfm  # включить после подтверждения
+```
 
 ## Возможности
 
@@ -156,11 +179,10 @@ A program for Ubuntu that switches the modes of Intel and AMD processors, shows 
 
 ## Install
 
-Ubuntu 26.04 or newer is needed.
+Ubuntu 26.04 or newer is needed. Download the `.deb` file from the [release page](https://github.com/VanSerhii/auto-cpufreq-mod/releases/latest), and in its folder run:
 
 ```bash
-wget https://github.com/VanSerhii/auto-cpufreq-mod/releases/download/v1.0/auto-cpufreq-mod_1.0_all.deb
-sudo apt install ./auto-cpufreq-mod_1.0_all.deb
+sudo apt install ./auto-cpufreq-mod_*_all.deb
 ```
 
 The widget in the top bar and the “Processor” tile in the quick settings appear after you log out and in.
@@ -181,6 +203,28 @@ The Control page chooses who decides when turbo goes on.
 - **The program watches turbo:** the idea of auto-cpufreq by Adnan Hodzic. Every two seconds the program looks at load and temperature and switches turbo on or off. Cooler at rest, but turbo comes up to two seconds late. Can help older laptops.
 
 “Compare on this computer” gives both the same work and measures speed, power and heat. It takes two minutes.
+
+## Profiles
+
+Save the settings to a file, use them on another computer, or share them. The section is on the Automation page.
+
+![The list of profiles](docs/profiles-en.webp)
+
+Before a profile is used, the program shows how it is now and how it will be, and explains each setting.
+
+![Comparison: now and with the profile](docs/compare-en.webp)
+
+- A profile of someone else is used only after you confirm that you take the responsibility. If its file changes later, you are asked again.
+- What this computer does not have is skipped, with the reason.
+- Overclocking, undervolting and fixed frequencies are never part of a profile.
+- One button brings the settings before back.
+- The `.acfm` file is plain text with comments. `auto-cpufreq.conf` of auto-cpufreq can be read, too.
+
+```bash
+auto-cpufreq-mod --export mine.acfm          # save the settings
+auto-cpufreq-mod --show theirs.acfm          # only show what would change
+sudo auto-cpufreq-mod --import theirs.acfm   # use it, after your consent
+```
 
 ## Features
 
@@ -220,7 +264,7 @@ sudo apt build-dep . && dpkg-buildpackage -us -uc -b   # package
 | `tools` | Imports the tables of boards and laptops |
 | `tests/machines.py` | Simulated Intel and AMD computers |
 
-A new version: raise it in `acfm/__init__.py`, the metainfo file and `debian/changelog` (as `1:1.1`, the `1:` stays), and write `docs/release-notes.md`. Then press Actions → Build → Run workflow. GitHub builds the package, tests it and publishes the release, and the program finds it as an update.
+A new version: raise it in `acfm/__init__.py`, the metainfo file and `debian/changelog` (as `1:1.2`, the `1:` stays), and write `docs/release-notes.md`. Then press Actions → Build → Run workflow. GitHub builds the package, tests it and publishes the release, and the program finds it as an update.
 
 </details>
 

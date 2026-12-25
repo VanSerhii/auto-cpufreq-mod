@@ -4,6 +4,7 @@ from gettext import gettext as _
 
 from gi.repository import Adw, GLib, Gtk
 
+from ..core.profiles import Change
 from ..core.settings import DEFAULTS
 from ..core.tuner import Measured
 from . import labels
@@ -12,6 +13,7 @@ from .scenes import (CoolingPicture, FrequencyPicker, LimitStrips, Portrait, Pow
                      SpeedRuler, TestDial, Timeline, TuneChart, MethodPicture)
 from .battery import BatteryPack
 from .chip import ChipScene
+from .profile_art import BeforeAfter, ChangePicture
 from .schedule import NIGHT, WORK, WeekPlan
 from .usage import Streams
 
@@ -227,6 +229,25 @@ def _week():
     return scene, [lambda w, h: (w * 0.52, 12)]
 
 
+def _profile():
+    scene = BeforeAfter()
+    now = {**DEFAULTS, "ac_profile": "performance", "battery_profile": "balanced"}
+    then = {**DEFAULTS, "schedule": [NIGHT], "turbo": "off", "charge_limit": 80}
+    scene.update(now, then, {"charge": "percent", "laptop": True},
+                 ("ac_profile", "battery_profile", "turbo", "schedule", "charge_limit"))
+    side = lambda w: min((w - 96) / 2, 380)
+    return scene, [
+        lambda w, h: (w / 2 - 48 - side(w) / 2 + 58, 84) if w >= 620 else (w / 2 + 58, 84),
+        lambda w, h: (w / 2 - 48 - side(w) / 2 + 26, 124) if w >= 620 else (w / 2 + 26, 124),
+        lambda w, h: (w / 2 + 48 + side(w) - 14, 254) if w >= 620 else (
+            w / 2 + min(w - 8, 380) / 2 - 14, 620)]
+
+
+def _change():
+    scene = ChangePicture(Change("max_percent", 100, 70))
+    return scene, [lambda w, h: (w / 2 + 24 + ((w - 48) / 2 - 92) * 0.7, 8)]
+
+
 def _dial():
     scene = TestDial()
     scene.update(0.6, 61, 78, ("61 °C", _("{time} left").format(time="0:24"), ""), [1])
@@ -334,6 +355,33 @@ def topics():
           _("Warnings come as notifications: too hot, a fan that stopped, a battery that "
             "drains fast. Each can be switched off.")],
          _("Keep the thermal guard on.")),
+        (_("Profiles"), "acfm-profile-symbolic", "automation",
+         _("All settings in one file, and what a profile would change before you use it."),
+         [(_profile, [
+             _("A day as a ring: midnight on top, noon below. The colour is the mode at that "
+               "time. Outside on mains."),
+             _("The inner ring is the same day on battery. In the middle is the mode you "
+               "chose."),
+             _("What the rings cannot show: highest speed, turbo, thermal guard, charge "
+               "limit. A coloured frame means that it changes.")]),
+          (_change, [_("Each change has its own line: now on the left, with the profile on the "
+                       "right. The mark is the present value.")])],
+         [_("“Save my settings as a profile” asks for a name and for the parts that go in. "
+            "What you leave out stays unchanged when the profile is used."),
+          _("“Save as a file” makes a text file with the ending .acfm. Send it to others or "
+            "take it to another computer. A double click opens the comparison."),
+          _("“Open a file” reads such profiles, and also auto-cpufreq.conf of the program "
+            "auto-cpufreq. Frequencies in kHz from there are left out, because they belong to "
+            "one processor."),
+          _("Before a profile of someone else is used for the first time, you confirm that you "
+            "take the responsibility. If its file changes later, you are asked again."),
+          _("Settings that this computer does not have are skipped, and the reason is shown."),
+          _("Overclocking, undervolting and fixed frequencies are never part of a profile."),
+          _("“Undo” in the message, or later “Back to the settings before”, brings your settings "
+            "back."),
+          _("In the terminal: {commands}. The last one asks you to type yes.").format(
+              commands="auto-cpufreq-mod --export FILE, --show FILE, --import FILE")],
+         _("Read the comparison before you agree. Pay attention to the thermal guard.")),
         (_("Control"), "acfm-control-symbolic", "control",
          _("Two ways to decide when turbo goes on, and a fair comparison."),
          [(_method("kernel"), [

@@ -46,6 +46,7 @@ install: all
 	install -Dm644 build/$(ID).desktop $(SHARE)/applications/$(ID).desktop
 	install -Dm644 build/$(ID).policy $(SHARE)/polkit-1/actions/$(ID).policy
 	install -Dm644 data/$(ID).metainfo.xml $(SHARE)/metainfo/$(ID).metainfo.xml
+	install -Dm644 data/$(ID).mime.xml $(SHARE)/mime/packages/$(ID).xml
 	install -Dm644 data/$(ID).conf $(SHARE)/dbus-1/system.d/$(ID).conf
 	install -Dm644 data/$(ID).Daemon.service $(SHARE)/dbus-1/system-services/$(ID).Daemon.service
 	install -Dm644 data/icons/hicolor/256x256/apps/$(ID).png $(SHARE)/icons/hicolor/256x256/apps/$(ID).png

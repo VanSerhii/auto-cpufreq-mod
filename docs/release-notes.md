@@ -1,21 +1,17 @@
-Первый основной выпуск. Нужна Ubuntu 26.04 или новее.
-
 ```
-sudo apt install ./auto-cpufreq-mod_1.0_all.deb
+sudo apt install ./auto-cpufreq-mod_1.1_all.deb
 ```
 
-- Режимы процессора: автоматический, экономия, баланс, производительность
-- Датчики, термозащита, батарея, вентилятор, расход по программам, история
-- Виджет GNOME, 11 языков
-
-На процессорах AMD программа проверена только в тестах.
+- Профили: сохранение настроек в файл, перенос на другой компьютер, обмен с другими
+- Перед включением профиля видно, как сейчас и как будет, с объяснением каждой настройки
+- Чужой профиль включается только после подтверждения ответственности
+- Чтение файла auto-cpufreq.conf
+- Команды терминала: --show, --export, --import
 
 ---
 
-First main release. Ubuntu 26.04 or newer is needed.
-
-- Processor modes: Automatic, Power Saver, Balanced, Performance
-- Sensors, thermal guard, battery, fan, energy use by program, history
-- GNOME widget, 11 languages
-
-AMD processors were tested only in simulation.
+- Profiles: save the settings to a file, use them on another computer, share them
+- Before a profile is used you see how it is and how it will be, with an explanation of each setting
+- A profile of someone else needs your consent to take the responsibility
+- Reads auto-cpufreq.conf
+- Terminal commands: --show, --export, --import

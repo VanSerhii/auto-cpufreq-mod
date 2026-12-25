@@ -6,6 +6,7 @@ from gi.repository import Adw, GLib, Gtk, Pango
 from ..core.history import flatten
 from . import labels
 from .modebar import ModeBar
+from .profiles import ProfilesSection
 from .schedule import ScheduleGroup
 from .scenes import CoreStrips, LimitStrips, Portrait, RuleMap, SpeedRuler, Timeline
 
@@ -260,6 +261,10 @@ class AutomationPage(Page):
         waiting.add(self.waiting)
         self.waiting_group = self.add(waiting)
         self.map = self.add(RuleMap())
+        self.heading(_("Profiles"), _(
+            "All these settings in one file: for another computer, for later, or for others. "
+            "You always see what would change before a profile is used."))
+        self.profiles = self.add(ProfilesSection(client))
         profiles = [(p, labels.profile(p))
                     for p in ("power-saver", "balanced", "performance")]
         source = self.group(
@@ -332,8 +337,12 @@ class AutomationPage(Page):
         if name and name not in self.apps:
             self.save(apps=[*self.apps, name])
 
+    def on_capabilities(self, facts):
+        self.profiles.update(facts=facts)
+
     def on_settings(self, settings):
         self.map.update(settings=settings)
+        self.profiles.update(settings=settings)
         self.ac.show_value(settings["ac_profile"])
         self.battery.show_value(settings["battery_profile"])
         self.guard.set_active(settings["guard"])
@@ -350,6 +359,7 @@ class AutomationPage(Page):
 
     def on_snapshot(self, snapshot):
         self.map.update(snapshot=snapshot)
+        self.profiles.update(snapshot=snapshot)
         self.waiting_group.set_visible(snapshot["reason"] == "manual")
         self.alerts["fan"].set_visible(snapshot["sample"]["fan"] is not None)
         self.alerts["drain"].set_visible(bool(snapshot["sample"]["batteries"]))
