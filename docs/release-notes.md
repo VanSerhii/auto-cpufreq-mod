@@ -1,6 +1,8 @@
-![Настройки Ubuntu и виджет](https://raw.githubusercontent.com/VanSerhii/auto-cpufreq-mod/v1.2/docs/desktop-ru.webp)
+![Что нового](https://raw.githubusercontent.com/VanSerhii/auto-cpufreq-mod/4cc4baf65d3cd90e3511131061f0aaea89ab407a/docs/new-1.2-ru.webp)
 
 English below.
+
+![Настройки Ubuntu и виджет](https://raw.githubusercontent.com/VanSerhii/auto-cpufreq-mod/v1.2/docs/desktop-ru.webp)
 
 ## Режим питания в настройках Ubuntu
 
@@ -14,7 +16,7 @@ English below.
 
 ## Новые версии вместе с обновлениями Ubuntu
 
-«О программе» → «Обновления» → «Вместе с обновлениями Ubuntu». Переключатель выключен, пока вы его не включите. Каждый выпуск подписан, изменённый пакет Ubuntu не примет.
+«Настройки» → «Обновления» → «Вместе с обновлениями Ubuntu». Переключатель выключен, пока вы его не включите. Каждый выпуск подписан, изменённый пакет Ubuntu не примет.
 
 ## Новое окно «Настройки»
 
@@ -41,6 +43,8 @@ sudo apt install ./auto-cpufreq-mod_1.2_all.deb
 
 # English
 
+![What is new](https://raw.githubusercontent.com/VanSerhii/auto-cpufreq-mod/4cc4baf65d3cd90e3511131061f0aaea89ab407a/docs/new-1.2-en.webp)
+
 ![Ubuntu Settings and the widget](https://raw.githubusercontent.com/VanSerhii/auto-cpufreq-mod/v1.2/docs/desktop-en.webp)
 
 ## The power mode in the settings of Ubuntu
@@ -55,7 +59,7 @@ At a charge of 20 % or less Power Saver goes on. Change the limit or switch it o
 
 ## New versions together with the updates of Ubuntu
 
-About → Updates → Together with the updates of Ubuntu. It is off until you switch it on. Each release is signed, and Ubuntu refuses a changed package.
+Preferences → Updates → Together with the updates of Ubuntu. It is off until you switch it on. Each release is signed, and Ubuntu refuses a changed package.
 
 ## New Preferences
 
