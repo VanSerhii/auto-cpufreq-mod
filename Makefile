@@ -30,7 +30,7 @@ pot:
 	xgettext -j -L JavaScript -k_ --from-code=UTF-8 -o po/$(NAME).pot extension/extension.js extension/art.js
 	xgettext -j -L Desktop --from-code=UTF-8 -o po/$(NAME).pot data/$(ID).desktop.in
 	# "80 %" in a text is no format of Python.
-	sed -i 's/, python-format$$//; s/^#$$//' po/$(NAME).pot
+	sed -i 's/, python-format\b//; s/^#$$//' po/$(NAME).pot
 	for lang in $(LANGS); do msgmerge -q -U --no-fuzzy-matching --backup=none po/$$lang.po po/$(NAME).pot; done
 
 install: all
@@ -43,6 +43,11 @@ install: all
 	install -Dm755 data/$(NAME) $(DESTDIR)$(PREFIX)/bin/$(NAME)
 	install -Dm755 data/$(NAME)-daemon $(DESTDIR)$(PREFIX)/libexec/$(NAME)-daemon
 	install -Dm755 data/$(NAME)-update $(DESTDIR)$(PREFIX)/libexec/$(NAME)-update
+	install -Dm755 data/$(NAME)-source $(DESTDIR)$(PREFIX)/libexec/$(NAME)-source
+	install -Dm644 data/$(NAME).sources $(SHARE)/$(NAME)/$(NAME).sources
+	# The public key is there only in a release; see tools/release-key.sh.
+	if [ -s data/$(NAME).asc ]; then \
+	  install -Dm644 data/$(NAME).asc $(SHARE)/keyrings/$(NAME).asc; fi
 	install -Dm644 build/$(ID).desktop $(SHARE)/applications/$(ID).desktop
 	install -Dm644 build/$(ID).policy $(SHARE)/polkit-1/actions/$(ID).policy
 	install -Dm644 data/$(ID).metainfo.xml $(SHARE)/metainfo/$(ID).metainfo.xml

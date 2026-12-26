@@ -39,6 +39,11 @@ function modeName(mode) {
     }[mode] ?? mode;
 }
 
+/** The mode in words, or what is in force instead of it. */
+function modeText(mode, asked) {
+    return !asked ? modeName(mode) : asked.low ? _('Battery is low') : modeName(asked.mode);
+}
+
 function readings(snapshot) {
     const {sample} = snapshot;
     const speeds = Object.values(sample.core_khz);
@@ -298,8 +303,8 @@ class AcfmPanelButton extends PanelMenu.Button {
             color.blue}, ${alpha.toFixed(2)});`);
     }
 
-    showMode(mode) {
-        this._mode.text = modeName(mode);
+    showMode(mode, asked) {
+        this._mode.text = modeText(mode, asked);
         this._bar.show_mode(mode);
     }
 
@@ -373,21 +378,80 @@ class AcfmModeToggle extends QuickSettings.QuickMenuToggle {
             this._mode === 'auto' ? this._last : 'auto'));
     }
 
-    showMode(mode) {
+    showMode(mode, asked) {
         this._mode = mode;
         if (mode !== 'auto')
             this._last = mode;
         this.checked = mode !== 'auto';
-        this.subtitle = modeName(mode);
-        this.iconName = ICONS[mode] ?? ICONS.auto;
+        this.subtitle = modeText(mode, asked);
+        this.iconName = ICONS[asked?.mode ?? mode] ?? ICONS.auto;
         this._modes.show(mode);
     }
 });
+
+/** The tile of GNOME for the same modes. It would stand there twice, because our service
+ *  also answers for the power mode in the settings of the desktop. */
+class DoubleTile {
+    constructor() {
+        this._parts = null;
+        this._watches = [];
+        this._hidden = false;
+        this._wait = null;
+    }
+
+    /** Not at once: GNOME builds its tiles a little later than the extensions start. */
+    _find() {
+        const indicator = Main.panel.statusArea.quickSettings._powerProfiles;
+        if (this._parts || !indicator)
+            return;
+        this._parts = [indicator, ...indicator.quickSettingsItems];
+        // GNOME shows them again with every change of the mode.
+        this._watches = this._parts.map(part => [part, part.connect('notify::visible', () => {
+            if (this._hidden && part.visible)
+                part.visible = false;
+        })]);
+    }
+
+    hide(wanted) {
+        this._hidden = wanted;
+        this._find();
+        if (!this._parts) {
+            this._wait ??= GLib.timeout_add_seconds(GLib.PRIORITY_LOW, 1, () => {
+                this._find();
+                if (!this._parts)
+                    return GLib.SOURCE_CONTINUE;
+                this._wait = null;
+                this.hide(this._hidden);
+                return GLib.SOURCE_REMOVE;
+            });
+        } else if (wanted) {
+            this._parts.forEach(part => (part.visible = false));
+        } else {
+            this._show();
+        }
+    }
+
+    _show() {
+        const [indicator, ...tiles] = this._parts ?? [];
+        tiles.forEach(tile => tile._sync?.());
+        indicator?._syncIndicatorsVisible?.();
+    }
+
+    destroy() {
+        if (this._wait)
+            GLib.source_remove(this._wait);
+        this._wait = null;
+        this._watches.forEach(([part, id]) => part.disconnect(id));
+        this._show();
+        this._parts = null;
+    }
+}
 
 export default class AutoCpufreqExtension extends Extension {
     enable() {
         this._prefs = {...DEFAULTS};
         this._service = new Service(() => this._update(), warn);
+        this._double = new DoubleTile();
         this._build();
         this._icon = new LiveIcon(() => this._button?.sample);
 
@@ -461,10 +525,11 @@ export default class AutoCpufreqExtension extends Extension {
             this._button.setOpacity(this._prefs.widget_opacity);
         this._button.visible = settings !== null && this._prefs.panel;
         this._toggle.visible = settings !== null;
+        this._double.hide(settings !== null);
         if (settings) {
             this._button.setFacts(this._service.facts, this._service.takeHistory());
-            this._button.showMode(settings.mode);
-            this._toggle.showMode(settings.mode);
+            this._button.showMode(settings.mode, this._service.asked);
+            this._toggle.showMode(settings.mode, this._service.asked);
         }
         this._setTimer(this._button.visible);
         if (this._button.visible)
@@ -499,6 +564,8 @@ export default class AutoCpufreqExtension extends Extension {
         this._file = null;
         this._service.destroy();
         this._service = null;
+        this._double.destroy();
+        this._double = null;
         this._clear();
         this._prefs = null;
     }

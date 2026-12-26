@@ -13,6 +13,9 @@ if [ "$1" = remove ] && [ -f "$LIST" ]; then
     fi
     rm -f "$LIST"
 fi
+if [ "$1" = remove ] || [ "$1" = purge ]; then
+    rm -f /etc/apt/sources.list.d/auto-cpufreq-mod.sources
+fi
 if [ "$1" = purge ]; then
     rm -rf "$STATE"
 fi

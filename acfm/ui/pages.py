@@ -3,8 +3,11 @@ from gettext import gettext as _
 
 from gi.repository import Adw, GLib, Gtk, Pango
 
+from ..core.engine import charge_level
 from ..core.history import flatten
+from ..core.settings import DEFAULTS
 from . import labels
+from .desktop_art import LowBattery
 from .modebar import ModeBar
 from .profiles import ProfilesSection
 from .schedule import ScheduleGroup
@@ -266,7 +269,7 @@ class AutomationPage(Page):
     def __init__(self, client):
         super().__init__(client)
         self.heading(_("What decides the mode"),
-                     _("The bright line is in force now. A listed program comes first."))
+                     _("The bright line is in force now. The higher a reason stands, the more it counts."))
         # Without this, a mode chosen by hand looks as if the rules were broken.
         self.waiting = Adw.ActionRow(
             title=_("These rules are waiting"),
@@ -292,6 +295,21 @@ class AutomationPage(Page):
         self.battery = self.choice_row(_("On battery"), "battery_profile", profiles)
         source.add(self.ac)
         source.add(self.battery)
+        self.low = Adw.ExpanderRow(
+            title=_("Power Saver at a low battery"), show_enable_switch=True, visible=False,
+            subtitle=_("In every mode. A mode that you choose after that stays."))
+        self.low.set_subtitle_lines(0)
+        self.low.connect("notify::enable-expansion", self._on_low_changed)
+        self.low_level = Adw.SpinRow.new_with_range(5, 50, 1)
+        self.low_level.set_title(_("At this charge or less, %"))
+        self.low_level.connect("notify::value", self._on_low_changed)
+        self.low.add_row(self.low_level)
+        self.low_picture = LowBattery()
+        for side in ("top", "bottom", "start", "end"):
+            getattr(self.low_picture, f"set_margin_{side}")(14)
+        self.low.add_row(Gtk.ListBoxRow(child=self.low_picture, activatable=False,
+                                        focusable=False))
+        source.add(self.low)
 
         guard = self.group(
             _("Thermal guard"),
@@ -343,12 +361,17 @@ class AutomationPage(Page):
         for group in (self.schedule, apps):
             right.append(group)
         self.split(left, right)
+        self.battery_mode = "balanced"
         self.app_rows = []
         self.apps = []
 
     def _on_limit_changed(self, *_args):
         self.save_later("guard_limit", lambda: int(self.limit.get_value())
                         if self.custom.get_enable_expansion() else 0)
+
+    def _on_low_changed(self, *_args):
+        self.save_later("low_percent", lambda: int(self.low_level.get_value())
+                        if self.low.get_enable_expansion() else 0)
 
     def _on_add(self, row):
         name = row.get_text().strip()
@@ -364,11 +387,16 @@ class AutomationPage(Page):
         self.profiles.update(settings=settings)
         self.ac.show_value(settings["ac_profile"])
         self.battery.show_value(settings["battery_profile"])
+        self.battery_mode = settings["battery_profile"] if settings["mode"] == "auto" else (
+            settings["mode"])
         self.guard.set_active(settings["guard"])
         self.custom.set_sensitive(settings["guard"])
         self.custom.set_enable_expansion(settings["guard_limit"] != 0)
         if settings["guard_limit"]:
             self.limit.set_value(settings["guard_limit"])
+        if "low_percent" not in self._timers:
+            self.low.set_enable_expansion(settings["low_percent"] != 0)
+            self.low_level.set_value(settings["low_percent"] or DEFAULTS["low_percent"])
         self.rules.set_active(settings["app_rules"])
         self.schedule.show_schedule(settings["schedule"])
         for name, row in self.alerts.items():
@@ -379,6 +407,10 @@ class AutomationPage(Page):
     def on_snapshot(self, snapshot):
         self.map.update(snapshot=snapshot)
         self.profiles.update(snapshot=snapshot)
+        batteries = snapshot["sample"]["batteries"]
+        self.low.set_visible(bool(batteries))
+        self.low_picture.update(int(self.low_level.get_value()), charge_level(batteries),
+                                self.battery_mode)
         self.waiting_group.set_visible(snapshot["reason"] == "manual")
         self.alerts["fan"].set_visible(snapshot["sample"]["fan"] is not None)
         self.alerts["drain"].set_visible(bool(snapshot["sample"]["batteries"]))

@@ -7,13 +7,15 @@ from gi.repository import Adw, GLib, Gtk
 from ..core.profiles import Change
 from ..core.settings import DEFAULTS
 from ..core.tuner import Measured
-from . import labels
+from . import labels, prefs
 from .art import Canvas, fade, heat, rgba, rounded
 from .scenes import (CoolingPicture, FrequencyPicker, LimitStrips, Portrait, PowerFlow, RuleMap,
                      SpeedRuler, TestDial, Timeline, TuneChart, MethodPicture)
 from .battery import BatteryPack
 from .chip import ChipScene
+from .desktop_art import DesktopLink, LowBattery, UpdateWay
 from .profile_art import BeforeAfter, ChangePicture
+from .settings_art import WidgetPicture
 from .schedule import NIGHT, WORK, WeekPlan
 from .usage import Streams
 
@@ -209,8 +211,26 @@ def _method(name):
 
 def _rules():
     scene = RuleMap()
-    scene.update({**DEFAULTS, "app_rules": True}, SNAPSHOT)
+    scene.update({**DEFAULTS, "app_rules": True},
+                 {**SNAPSHOT, "sample": {**SAMPLE, "batteries": [{"percent": 64}]}})
     return scene, [lambda w, h: (66, 22), lambda w, h: (w - 66, 22)]
+
+
+def _low():
+    scene = LowBattery()
+    scene.update(20, 64, "balanced")
+    return scene, [lambda w, h: (w - 18 - (w - 26) * 0.2, 14)]
+
+
+def _desktop():
+    scene = DesktopLink()
+    side = lambda w: min(280, (w - 60) / 2)
+    return scene, [lambda w, h: (w / 2 - 30 - side(w) + 2, 114),
+                   lambda w, h: (w / 2 + 30 + side(w) - 8, 98)]
+
+
+def _way():
+    return UpdateWay(), [lambda w, h: (w / 2 + 28, 18)]
 
 
 def _streams():
@@ -271,6 +291,12 @@ def _search():
                   ("−30 " + _("mV"), Measured(3.08e6, 57, 21.8), 1),
                   ("−40 " + _("mV"), None, 0.4)], 73)
     return scene, [lambda w, h: (min(210, w * 0.34) - 6, 50)]
+
+
+def _preferences():
+    scene = WidgetPicture()
+    scene.update({**prefs.DEFAULTS, "widget_opacity": 80}, SNAPSHOT)
+    return scene, [lambda w, h: (w - 22, 34)]
 
 
 def topics():
@@ -347,14 +373,36 @@ def topics():
          [(_rules, [_("The reasons, the strongest on top. The bright line is in force."),
                     _("The mode that follows.")]),
           (_week, [_("The schedule: at these times the mode is fixed, for example quiet at "
-                     "night.")])],
-         [_("Add the process name of a game or an editor, and its start switches to "
+                     "night.")]),
+          (_low, [_("The mark is the charge at which Power Saver begins, 20 % at first. Set "
+                    "another one, or switch it off, under “Automatic mode”.")])],
+         [_("A low battery comes before every other mode. If you choose a mode after that, it "
+            "stays until the computer is plugged in."),
+          _("Add the process name of a game or an editor, and its start switches to "
             "Performance."),
           _("The thermal guard lowers the frequency step by step when it is too hot and "
             "gives it back later."),
           _("Warnings come as notifications: too hot, a fan that stopped, a battery that "
             "drains fast. Each can be switched off.")],
          _("Keep the thermal guard on.")),
+        (_("Power mode in Ubuntu"), "preferences-system-symbolic", "",
+         _("Settings of Ubuntu, page Power: the same modes, one control."),
+         [(_desktop, [
+             _("The power mode that you choose in the settings of Ubuntu."),
+             _("This program takes it over at once, as if you had pressed its own button. The "
+               "other way round, Ubuntu shows the mode that is in force here.")])],
+         [_("Ubuntu knows no Automatic. A mode from there stays on; to return, choose Automatic "
+            "in this program, in the widget or in the quick settings."),
+          _("While Automatic works, Ubuntu shows the mode that it has chosen."),
+          _("“Automatic Power Saver” of Ubuntu works, too: at a low battery it asks this "
+            "program. To switch saving off completely, switch it off in both places."),
+          _("Programs may ask for a mode while they work, for example a game or an update. The "
+            "page Automation shows who has asked. A mode that you choose after that comes "
+            "first."),
+          _("The tile of GNOME for the power mode is hidden while the tile “Processor” is there, "
+            "because both do the same. Without the widget it comes back.")],
+         _("The thermal guard and your limits stay in force, whichever way you choose the "
+           "mode.")),
         (_("Profiles"), "acfm-profile-symbolic", "automation",
          _("All settings in one file, and what a profile would change before you use it."),
          [(_profile, [
@@ -410,6 +458,16 @@ def topics():
          _("The BIOS is the better place for overclocking and a lower voltage. "
            "Use this section only when the BIOS has no such settings, as in many "
            "laptops.")),
+        (_("Preferences"), "emblem-system-symbolic", "",
+         _("The gear on the right of the title bar, or Ctrl + comma."),
+         [(_preferences, [_("Pictures show at once what you change: here the place and the "
+                            "readings of the widget, with your real numbers.")])],
+         [_("On the left are the topics: Appearance, Readings, Top bar widget, Processor and "
+            "battery, Updates."),
+          _("The search finds a setting by its name or its description and leads to it."),
+          _("“Processor and battery” shows what is set now. A click on a line opens the page "
+            "on which it is changed.")],
+         _("Everything is saved at once. About, then Reset brings back the first state.")),
         (_("Top bar widget"), "acfm-widget-symbolic", "",
          _("The processor at a glance, without opening the window."),
          [(lambda: (PanelPicture(), [lambda w, h: (w / 2 + 190, 17),
@@ -419,8 +477,13 @@ def topics():
          [_("Place, opacity, readings and language are in Preferences.")],
          _("No widget after the installation? Log out and in once.")),
         (_("Updates and privacy"), "acfm-link-symbolic", "",
-         _("What leaves your computer, and when."), [],
-         [_("The program asks GitHub for a new version when you press the button, or once "
+         _("What leaves your computer, and when."),
+         [(_way, [_("Each release is signed. Ubuntu refuses a package that somebody has "
+                    "changed.")])],
+         [_("“Together with the updates of Ubuntu” (About, Updates) adds the page on GitHub to "
+            "the sources of Ubuntu. New versions then come with all other updates. The same "
+            "switch removes it again."),
+          _("The program asks GitHub for a new version when you press the button, or once "
             "a day if you allow it."),
           _("An update is installed only if its checksum is right, and after your "
             "password."),
@@ -440,6 +503,11 @@ def questions():
          _("This is right: between tasks the processor slows down and saves power.")),
         (_("Another program also controls the processor"),
          _("Two such programs undo each other. Switch off the one that is named.")),
+        (_("There is no “Power Mode” in the quick settings"),
+         _("Its place has been taken by the tile “Processor” with the same modes.")),
+        (_("Power Saver is on, but I did not choose it"),
+         _("The battery is low, or a program has asked for it. The page Automation shows the "
+           "reason. Choose another mode, and it stays.")),
         (_("The service is not running"),
          _("Press the button in the window. If it does not help, send a problem report: "
            "it holds the last messages of the service.")),

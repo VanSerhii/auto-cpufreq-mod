@@ -251,7 +251,29 @@ def steps():
         assert not any(os.path.exists(f"/proc/{{pid}}") for pid in pids)
         yield lambda: not expert.snapshot["expert"]["trial_left"]
         assert saved("overclock") == kept
+    import acfm.ui.settings as options
+    from acfm.ui.profile_words import value as words
+    real, options.has_widget = options.has_widget, lambda: True
     window._show_preferences()
+    dialog = window.get_visible_dialog()
+    names = lambda: [r for r in dialog.names if getattr(r, "topic", None)]
+    assert [r.topic for r in names()] == ["look", "readings", "widget", "computer", "updates"]
+    for row in names():
+        dialog._on_row(None, row)
+        yield lambda: True
+        assert dialog.stack.get_visible_child_name() == row.topic
+    row, shown = dialog.ways["guard"]
+    yield lambda: shown.get_label() == words("guard", saved("guard"))
+    assert dialog.ways["charge_limit"][0].get_visible() == bool(window.facts["charge"])
+    dialog.search.set_text("qqq")
+    yield lambda: not names()
+    dialog.search.set_text("highest FREQUENCY")
+    yield lambda: names() and all(r.target for r in names())
+    dialog._on_row(None, names()[0])
+    dialog.ways["guard"][0].emit("activated")
+    yield lambda: window.get_visible_dialog() is not dialog
+    assert window.stack.get_visible_child_name() == "automation"
+    options.has_widget = real
     window._show_about()
     window.get_visible_dialog().force_close()
     from acfm.ui.help import HelpDialog, topics

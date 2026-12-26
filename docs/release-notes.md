@@ -1,83 +1,79 @@
-![Профили](https://raw.githubusercontent.com/VanSerhii/auto-cpufreq-mod/v1.1/docs/profiles-ru.webp)
+![Настройки Ubuntu и виджет](https://raw.githubusercontent.com/VanSerhii/auto-cpufreq-mod/v1.2/docs/desktop-ru.webp)
 
 English below.
 
-## Профили
+## Режим питания в настройках Ubuntu
 
-Настройки программы теперь можно сохранить в файл, перенести на другой компьютер и отправить другим.
+Режимы на странице «Питание» в настройках Ubuntu теперь управляют программой. Что выбрано в одном месте, видно и в другом. Программы, которые просят режим у Ubuntu, например игры, тоже получают ответ.
 
-## Подходят профили из auto-cpufreq
+## Экономия при низком заряде
 
-**Файлы настроек оригинальной программы [auto-cpufreq](https://github.com/AdnanHodzic/auto-cpufreq) Аднана Ходжича работают и здесь.** Откройте свой `auto-cpufreq.conf`: «Автоматизация» → «Профили» → «Открыть файл».
+При заряде 20 % и ниже включается «Экономия». Порог меняется или выключается на странице «Автоматизация». Если после этого выбрать другой режим, он останется.
 
-Переносятся режимы для сети и батареи, турбо, пределы частоты, предел зарядки и режим охлаждения. Частоты в кГц программа пересчитывает для вашего процессора, поэтому подойдёт и файл с другого компьютера.
+![Порог заряда](https://raw.githubusercontent.com/VanSerhii/auto-cpufreq-mod/v1.2/docs/low-ru.webp)
 
-## Как сейчас и как будет
+## Новые версии вместе с обновлениями Ubuntu
 
-Перед включением видно каждое изменение: рисунок «было → станет» и объяснение. Прежние настройки возвращаются одной кнопкой.
+«О программе» → «Обновления» → «Вместе с обновлениями Ubuntu». Переключатель выключен, пока вы его не включите. Каждый выпуск подписан, изменённый пакет Ubuntu не примет.
 
-![Сравнение](https://raw.githubusercontent.com/VanSerhii/auto-cpufreq-mod/v1.1/docs/compare-ru.webp)
+## Новое окно «Настройки»
 
-## Чужие профили
+Открывается шестерёнкой в заголовке. Слева темы и поиск, на каждой странице картинка сразу показывает, что вы меняете. «Процессор и батарея» показывает всё, что задано сейчас, и ведёт на нужную страницу.
 
-- Включаются только после подтверждения, что ответственность берёте вы.
-- Разгон, снижение напряжения и фиксированная частота в профиль не попадают.
-- Чего нет на вашем компьютере, то пропускается.
+![Настройки](https://raw.githubusercontent.com/VanSerhii/auto-cpufreq-mod/v1.2/docs/settings-ru.webp)
 
 ## Ещё
 
-- Свой предел частоты при работе от батареи, на странице «Процессор»
-- Готовые профили: «Тихо», «Игры», «В дороге»
-- Раздел «Профили» в справке
-- Команды терминала: `--show`, `--export`, `--import`
+- Виджет и плитка «Процессор» показывают, что включена экономия из-за низкого заряда
+- Справка: новые разделы «Режим питания в Ubuntu» и «Настройки», дополнены «Автоматизация» и «Обновления»
 
 ## Установка
 
 Ubuntu 26.04 или новее. Скачайте файл `.deb` ниже и выполните в папке с ним:
 
 ```
-sudo apt install ./auto-cpufreq-mod_1.1_all.deb
+sudo apt install ./auto-cpufreq-mod_1.2_all.deb
 ```
+
+После установки выйдите из системы и войдите, чтобы обновился виджет. Файлы `InRelease` и `Packages` нужны только для обновлений через Ubuntu.
 
 ---
 
 # English
 
-![Profiles](https://raw.githubusercontent.com/VanSerhii/auto-cpufreq-mod/v1.1/docs/profiles-en.webp)
+![Ubuntu Settings and the widget](https://raw.githubusercontent.com/VanSerhii/auto-cpufreq-mod/v1.2/docs/desktop-en.webp)
 
-## Profiles
+## The power mode in the settings of Ubuntu
 
-The settings can now be saved to a file, used on another computer and shared.
+The modes on the Power page of the Ubuntu settings now control the program. What you choose in one place shows in the other. Programs that ask Ubuntu for a mode, such as games, get an answer, too.
 
-## Profiles of auto-cpufreq work, too
+## Power Saver at a low battery
 
-**Configuration files of the original program [auto-cpufreq](https://github.com/AdnanHodzic/auto-cpufreq) by Adnan Hodzic can be used here.** Open your `auto-cpufreq.conf`: Automation → Profiles → Open a file.
+At a charge of 20 % or less Power Saver goes on. Change the limit or switch it off on the Automation page. A mode that you choose after that stays.
 
-The modes for mains and battery, turbo, frequency limits, the charge limit and the cooling mode are taken over. Frequencies in kHz are recalculated for your processor, so a file from another computer fits, too.
+![The limit of the charge](https://raw.githubusercontent.com/VanSerhii/auto-cpufreq-mod/v1.2/docs/low-en.webp)
 
-## Now and then
+## New versions together with the updates of Ubuntu
 
-Before a profile is used you see each change as a picture with an explanation. One button brings the settings before back.
+About → Updates → Together with the updates of Ubuntu. It is off until you switch it on. Each release is signed, and Ubuntu refuses a changed package.
 
-![Comparison](https://raw.githubusercontent.com/VanSerhii/auto-cpufreq-mod/v1.1/docs/compare-en.webp)
+## New Preferences
 
-## Profiles of others
+The gear in the title bar opens them. Topics and a search are on the left, and on each page a picture shows at once what you change. “Processor and battery” lists all that is set now and leads to the right page.
 
-- They are used only after you confirm that you take the responsibility.
-- Overclocking, undervolting and fixed frequencies are never part of a profile.
-- What your computer does not have is skipped.
+![Preferences](https://raw.githubusercontent.com/VanSerhii/auto-cpufreq-mod/v1.2/docs/settings-en.webp)
 
 ## Also
 
-- A frequency limit of its own on battery, on the Processor page
-- Ready-made profiles: Quiet, Games, On the road
-- A section about profiles in the help
-- Terminal commands: `--show`, `--export`, `--import`
+- The widget and the Processor tile tell when a low battery has switched to Power Saver
+- Help: new sections “Power mode in Ubuntu” and “Preferences”, more in Automation and Updates
 
 ## Install
 
 Ubuntu 26.04 or newer. Download the `.deb` file below, and in its folder run:
 
 ```
-sudo apt install ./auto-cpufreq-mod_1.1_all.deb
+sudo apt install ./auto-cpufreq-mod_1.2_all.deb
 ```
+
+Log out and in after the installation, so that the widget is new, too. The files `InRelease` and `Packages` are only for updates through Ubuntu.

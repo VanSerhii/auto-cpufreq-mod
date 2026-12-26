@@ -37,7 +37,7 @@ class Decision:
     profile: str
     turbo: bool
     max_percent: int
-    reason: str  # "manual", "app", "schedule", "ac", "battery" or "fixed"
+    reason: str  # "low", "hold", "manual", "app", "schedule", "ac", "battery" or "fixed"
     fixed: dict = field(default_factory=dict)
 
 
@@ -45,9 +45,32 @@ def highest_percent(settings, on_ac):
     return (not on_ac and settings["battery_percent"]) or settings["max_percent"]
 
 
-def decide(settings, on_ac, app_running, guard_percent=100, watched=None, moment=None):
+def charge_level(batteries):
+    """Percent of all batteries together, or None."""
+    full = [b.get("energy_full") for b in batteries]
+    if batteries and all(full) and all(b.get("energy") is not None for b in batteries):
+        return 100 * sum(b["energy"] for b in batteries) / sum(full)
+    known = [b["percent"] for b in batteries if b.get("percent") is not None]
+    return sum(known) / len(known) if known else None
+
+
+def asked_for(holds, low):
+    """(mode, reason, program) that goes before everything else, or None. Saving wins."""
+    if low:
+        return "power-saver", "low", ""
+    # The desktop itself asks at one time only: when the battery is low.
+    why = lambda app: "low" if app.startswith("org.gnome.SettingsDaemon") else "hold"
+    return next(((hold["profile"], why(hold["app"]), hold["app"])
+                 for profile in ("power-saver", "performance")
+                 for hold in holds if hold["profile"] == profile), None)
+
+
+def decide(settings, on_ac, app_running, guard_percent=100, watched=None, moment=None,
+           asked=None):
     rule = planned(settings["schedule"], on_ac, moment) if moment else None
-    if settings["mode"] != "auto":
+    if asked:
+        profile, reason = asked[:2]
+    elif settings["mode"] != "auto":
         profile, reason = settings["mode"], "manual"
     elif settings["app_rules"] and app_running:
         profile, reason = "performance", "app"
@@ -63,7 +86,7 @@ def decide(settings, on_ac, app_running, guard_percent=100, watched=None, moment
     fixed = settings["fixed"] if settings["expert"] else {}
     turbo = {"on": True, "off": False}.get(settings["turbo"], profile != "power-saver")
     if watched is not None and settings["turbo"] == "auto" and (
-            profile != "power-saver" and settings["mode"] != "performance"):
+            profile != "power-saver" and (asked or settings["mode"] != "performance")):
         turbo = watched
     if profile == "balanced" and not on_ac:
         profile = "balanced-battery"
@@ -104,6 +127,9 @@ class Engine:
         self.watcher = TurboWatcher()
         self.charge = ChargeLimit(self.fs)
         self.platform = Platform(self.fs)
+        self.holds = {}  # {cookie: {"profile", "reason", "app"}}, asked for over D-Bus
+        self.asked = None
+        self.low_refused = False  # The user chose another mode at a low battery.
         self.decision = None
         self.problems = []
         self.oc_pause = ""
@@ -173,9 +199,11 @@ class Engine:
             watched = self.watcher.update(
                 self.sample["load"], self.sample["core_load"].values(),
                 self.sample["temperature"], self.guard_limit, now)
+        self.asked = None if self.trial and now < self.trial[1] else asked_for(
+            self.holds.values(), self._battery_is_low() and not self.low_refused)
         self.decision = decide(
             settings, self.sample["on_ac"], bool(self.app), self.guard.max_percent, watched,
-            self._local_time())
+            self._local_time(), self.asked)
         # Applied on every tick. It costs only reads while nothing changed, and
         # it repairs values that the firmware or resume from sleep has reset.
         self.problems = self.cpu.apply(
@@ -197,6 +225,14 @@ class Engine:
             **flatten({"sample": self.sample})})
         self._remember(settings, now)
         return self.snapshot()
+
+    def _battery_is_low(self):
+        level = charge_level(self.sample["batteries"])
+        low = not self.sample["on_ac"] and level is not None and (
+            level <= self.store.values["low_percent"])
+        if not low:
+            self.low_refused = False  # Asked again the next time.
+        return low
 
     def _local_time(self):
         time.tzset()  # The user may have changed the time zone.
@@ -287,6 +323,8 @@ class Engine:
             self.trial = None
             self.overclock.recovered = False
         self.store.update(changes)
+        if "mode" in changes:
+            self.low_refused = self._battery_is_low()
         self._app_checked = None
         return self.tick()
 
@@ -308,6 +346,7 @@ class Engine:
             "profile": decision.profile if decision else "",
             "reason": decision.reason if decision else "",
             "app": self.app,
+            "asked_by": self.asked[2] if self.asked else "",
             "watcher": self.watcher.why if self.store.values["method"] == "watch" else "",
             "guard": {
                 "enabled": self.store.values["guard"],

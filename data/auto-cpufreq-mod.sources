@@ -1,0 +1,5 @@
+# Written by auto-cpufreq mod, when "Together with the updates of Ubuntu" is on.
+Types: deb
+URIs: https://github.com/VanSerhii/auto-cpufreq-mod/releases/latest/download/
+Suites: ./
+Signed-By: /usr/share/keyrings/auto-cpufreq-mod.asc

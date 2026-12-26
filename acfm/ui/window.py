@@ -3,20 +3,18 @@ from gettext import gettext as _
 
 from gi.repository import Adw, Gio, GLib, Gtk
 
-from . import labels, language
+from . import labels
 from .about import AboutDialog, check_daily
 from .control import ControlPage
 from .expert import ExpertPage
 from .help import HelpDialog
 from .pages import AutomationPage, OverviewPage, ProcessorPage
 from .power import PowerPage
-from .palettes import LOWEST_OPACITY, PALETTES
 from .report import ReportDialog
+from .settings import SettingsDialog, ask_shell
 from .tools import ToolsPage
 from .usage import describe
 
-WIDGET = "auto-cpufreq-mod@VanSerhii"
-WIDGET_DIR = f"/usr/share/gnome-shell/extensions/{WIDGET}"
 UNIT = "auto-cpufreq-mod.service"
 
 
@@ -28,6 +26,7 @@ class Window(Adw.ApplicationWindow):
         self.add_css_class("acfm-main")
         self.client, self.prefs, self.palettes = client, prefs, palettes
         self._timer = None
+        self.snapshot, self.facts = None, {}
         self.release = None  # A newer version, once one was found.
 
         self.pages = {}
@@ -83,6 +82,9 @@ class Window(Adw.ApplicationWindow):
             tooltip_text=_("Main menu")))
         header.pack_start(Gtk.Button(icon_name="acfm-help-symbolic", action_name="win.help",
                                      tooltip_text=_("Help")))
+        header.pack_end(Gtk.Button(icon_name="emblem-system-symbolic",
+                                   action_name="win.preferences",
+                                   tooltip_text=_("Preferences")))
         self.bottom = Adw.ViewSwitcherBar(stack=self.stack)
         view = Adw.ToolbarView(content=self.states)
         view.add_top_bar(header)
@@ -116,7 +118,7 @@ class Window(Adw.ApplicationWindow):
         app.set_accels_for_action("win.help", ["F1"])
 
         client.connect("available", self._on_available)
-        client.connect("capabilities", lambda _c, v: self._each("on_capabilities", v))
+        client.connect("capabilities", self._on_capabilities)
         client.connect("history", lambda _c, v: self._each("on_history", v))
         client.connect("settings", lambda _c, v: self._each("show_settings", v))
         client.connect("snapshot", self._on_snapshot)
@@ -181,7 +183,12 @@ class Window(Adw.ApplicationWindow):
             self.pages["control"].stop()
             self.states.set_visible_child_name("missing")
 
+    def _on_capabilities(self, _client, facts):
+        self.facts = facts
+        self._each("on_capabilities", facts)
+
     def _on_snapshot(self, _client, snapshot):
+        self.snapshot = snapshot
         self.states.set_visible_child_name("ready")
         self._each("on_snapshot", snapshot)
         self.conflicts, self.problems = snapshot["conflicts"], snapshot["problems"]
@@ -209,20 +216,7 @@ class Window(Adw.ApplicationWindow):
             self.get_application().send_notification(alert["kind"], note)
             self.last_warning = title
 
-        self._ask_shell("GetExtensionInfo", known)
-
-    @staticmethod
-    def _ask_shell(method, done):
-        """done(answer) of the extension manager of GNOME, or None elsewhere."""
-        def finished(bus, result):
-            try:
-                done(bus.call_finish(result).unpack()[0])
-            except GLib.Error:
-                done(None)  # Another desktop, not GNOME.
-        Gio.bus_get_sync(Gio.BusType.SESSION).call(
-            "org.gnome.Shell.Extensions", "/org/gnome/Shell/Extensions",
-            "org.gnome.Shell.Extensions", method, GLib.Variant("(s)", (WIDGET,)), None,
-            Gio.DBusCallFlags.NONE, 5000, None, finished)
+        ask_shell("GetExtensionInfo", known)
 
     # ---- dialogs -------------------------------------------------------
 
@@ -270,155 +264,12 @@ class Window(Adw.ApplicationWindow):
         process.wait_check_async(None, done)
 
     def _show_preferences(self, *_args):
-        dialog = Adw.PreferencesDialog(title=_("Preferences"))
-        page = Adw.PreferencesPage()
-        look = Adw.PreferencesGroup(title=_("Appearance"))
-        page.add(look)
+        SettingsDialog(self).present(self)
 
-        codes = ("system", *language.NAMES)
-        speech = Adw.ComboRow(title=_("Language"), model=Gtk.StringList.new(
-            [_("Same as the system"), *language.NAMES.values()]))
-        if self.prefs["language"] in codes:
-            speech.set_selected(codes.index(self.prefs["language"]))
-        # Later, because the list is still open while it reports the choice.
-        speech.connect("notify::selected", lambda chosen, _p: GLib.timeout_add(
-            200, self._change_language, codes[chosen.get_selected()]))
-        look.add(speech)
-
-        schemes = ("system", "light", "dark")
-        scheme = Adw.ComboRow(title=_("Style"), model=Gtk.StringList.new(
-            [_("Same as the system"), _("Light"), _("Dark")]))
-        scheme.set_selected(schemes.index(self.prefs["scheme"])
-                            if self.prefs["scheme"] in schemes else 0)
-
-        def scheme_changed(row, _param):
-            self.prefs["scheme"] = schemes[row.get_selected()]
-            self.palettes.set_scheme(self.prefs["scheme"])
-
-        scheme.connect("notify::selected", scheme_changed)
-        look.add(scheme)
-
-        names = {"system": _("System colour"), "aurora": _("Aurora"), "ruby": _("Ruby"),
-                 "emerald": _("Emerald"), "amber": _("Amber")}
-        row = Adw.ActionRow(title=_("Palette"), subtitle=names[self.palettes.name])
-        swatches = Gtk.Box(spacing=8, margin_top=8, margin_bottom=8)
-        first = None
-        for name in PALETTES:
-            swatch = Gtk.ToggleButton(
-                group=first, tooltip_text=names[name], valign=Gtk.Align.CENTER,
-                active=name == self.palettes.name,
-                css_classes=["swatch", f"swatch-{name}"])
-            swatch.update_property([Gtk.AccessibleProperty.LABEL], [names[name]])
-            first = first or swatch
-
-            def picked(button, chosen=name):
-                if button.get_active():
-                    self.prefs["palette"] = chosen
-                    self.palettes.set_palette(chosen)
-                    row.set_subtitle(names[chosen])
-
-            swatch.connect("toggled", picked)
-            swatches.append(swatch)
-        row.add_suffix(swatches)
-        look.add(row)
-
-        look.add(self._opacity_row(
-            _("Window opacity"), "window_opacity", self.palettes.set_opacity))
-
-        update = Adw.PreferencesGroup(title=_("Readings"))
-        page.add(update)
-        interval = Adw.SpinRow.new_with_range(1, 10, 1)
-        interval.set_title(_("Refresh every, seconds"))
-        interval.set_value(self.prefs["interval"])
-
-        def interval_changed(row, _param):
-            self.prefs["interval"] = int(row.get_value())
-            self.restart_timer()
-
-        interval.connect("notify::value", interval_changed)
-        update.add(interval)
-        page.add(self._widget_group())
-        dialog.add(page)
-        dialog.present(self)
-
-    def _change_language(self, name):
+    def change_language(self, name):
         if self.get_application():  # Not closed by an earlier choice.
             self.get_application().set_language(name)
         return False
-
-    def _opacity_row(self, title, key, apply=None):
-        row = Adw.ActionRow(title=title)
-        scale = Gtk.Scale.new_with_range(
-            Gtk.Orientation.HORIZONTAL, LOWEST_OPACITY, 100, 1)
-        scale.set_value(self.prefs[key])
-        scale.set_size_request(170, -1)
-        scale.set_valign(Gtk.Align.CENTER)
-        scale.update_property([Gtk.AccessibleProperty.LABEL], [title])
-        text = Gtk.Label(label=f"{self.prefs[key]} %", width_chars=6, xalign=1,
-                         css_classes=["numeric", "dim-label"])
-        waiting = [0]
-
-        def save():
-            waiting[0] = 0
-            self.prefs[key] = int(scale.get_value())
-            return False
-
-        def changed(_scale):
-            value = int(scale.get_value())
-            text.set_label(f"{value} %")
-            if apply:
-                apply(value)
-            if not waiting[0]:  # While dragging, write a few times a second.
-                waiting[0] = GLib.timeout_add(150, save)
-
-        scale.connect("value-changed", changed)
-        row.add_suffix(scale)
-        row.add_suffix(text)
-        return row
-
-    def _widget_group(self):
-        """What the GNOME widget shows. It reads these values from ui.json."""
-        group = Adw.PreferencesGroup(title=_("Top bar widget"))
-        if not GLib.file_test(WIDGET_DIR, GLib.FileTest.IS_DIR):
-            group.set_visible(False)
-            return group
-        main = Adw.ExpanderRow(title=_("Show in the top bar"), show_enable_switch=True,
-                               enable_expansion=self.prefs["panel"])
-        group.add(main)
-        places = ("left", "center", "right")
-        place = Adw.ComboRow(title=_("Position"), model=Gtk.StringList.new(
-            [_("Left"), _("Center"), _("Right")]))
-        if self.prefs["panel_position"] in places:
-            place.set_selected(places.index(self.prefs["panel_position"]))
-        place.connect("notify::selected", lambda row, _p: self.prefs.__setitem__(
-            "panel_position", places[row.get_selected()]))
-        group.add(place)
-        group.add(self._opacity_row(_("Menu opacity"), "widget_opacity"))
-        for key, title in (("panel_freq", _("Frequency")), ("panel_temp", _("Temperature")),
-                           ("panel_power", _("CPU power")), ("panel_load", _("CPU load")),
-                           ("panel_battery", _("Battery"))):
-            row = Adw.SwitchRow(title=title, active=self.prefs[key])
-            row.connect("notify::active", lambda r, _p, k=key: self.prefs.__setitem__(
-                k, r.get_active()))
-            main.add_row(row)
-
-        def enabled(ok):
-            if not ok:
-                self.toasts.add_toast(Adw.Toast(
-                    title=_("Log out and in again to see the widget")))
-
-        def changed(row, _param):
-            self.prefs["panel"] = row.get_enable_expansion()
-            if self.prefs["panel"]:
-                self._ask_shell("EnableExtension", enabled)
-
-        def known(info):
-            if info is not None and not info.get("enabled", False):
-                main.set_enable_expansion(False)  # Installed, but not switched on yet.
-            main.connect("notify::enable-expansion", changed)
-
-        self._ask_shell("GetExtensionInfo", known)
-        return group
 
     def _show_about(self, *_args):
         AboutDialog(self).present(self)

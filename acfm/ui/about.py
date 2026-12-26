@@ -7,7 +7,7 @@ from gettext import gettext as _
 
 from gi.repository import Adw, GLib, Gtk
 
-from .. import APP_ID, VERSION
+from .. import APP_ID, VERSION, source
 from ..core import updates
 from ..core.settings import DEFAULTS
 from ..hw.boards import BOARDS
@@ -55,6 +55,14 @@ class Updater(Adw.PreferencesGroup):
         daily.connect("notify::active", lambda row, _p: window.prefs.__setitem__(
             "check_updates", row.get_active()))
         self.add(daily)
+        self.daily = daily
+        # Only in packages of a release, because they hold the key.
+        self.system = Adw.SwitchRow(title=_("Together with the updates of Ubuntu"), active=(
+            source.is_on()), visible=source.offered())
+        self.system.set_subtitle_lines(0)
+        self._system_watch = self.system.connect("notify::active", self._on_system)
+        self.add(self.system)
+        self._show_system()
         self.add(self.bar)
         self._offer() if self.release else self._show(_("Check"), self.check)
 
@@ -64,6 +72,34 @@ class Updater(Adw.PreferencesGroup):
         self.action = action
         if text is not None:
             self.state.set_subtitle(GLib.markup_escape_text(text))
+
+    def _show_system(self, text=""):
+        on = source.is_on()
+        with self.system.handler_block(self._system_watch):
+            self.system.set_active(on)
+        self.system.set_sensitive(True)
+        self.system.set_subtitle(GLib.markup_escape_text(text or (
+            _("New versions appear in Software Updater, and “sudo apt upgrade” installs them, "
+              "too.") if on else
+            _("Adds the page on GitHub to the sources of Ubuntu. Asks for your password."))))
+        self.daily.set_visible(not on)  # Ubuntu looks for it then.
+
+    def _on_system(self, row, _property):
+        wanted = "on" if row.get_active() else "off"
+        row.set_sensitive(False)
+        row.set_subtitle(_("One moment…"))
+
+        def done(result, error):
+            text = ""
+            if error or result.returncode not in (0, 126, 127):  # Those: no password.
+                lines = [] if error else result.stdout.strip().splitlines()
+                text = _("Not changed: {reason}").format(
+                    reason=error or (lines[0] if lines else result.returncode))
+            self._show_system(text)
+
+        in_background(lambda: subprocess.run(
+            ["pkexec", source.HELPER, wanted], stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT, text=True, timeout=300), done)
 
     def check(self):
         self._show(_("Check"), self.check, _("Asking GitHub…"), busy=True)
@@ -228,6 +264,8 @@ class AboutDialog(Adw.Dialog):
 def check_daily(window):
     """Quietly, and only if the user has switched it on."""
     prefs = window.prefs
+    if source.is_on():
+        return  # Ubuntu tells about new versions.
     if not prefs["check_updates"] or time.time() - prefs["checked_at"] < DAY:
         return
 

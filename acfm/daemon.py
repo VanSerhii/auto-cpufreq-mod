@@ -20,6 +20,7 @@ from .core.settings import InvalidSetting, SettingsStore, validate
 from .hw.board import Board, load
 from .hw.charge import ChargeLimit
 from .hw.sysfs import Sysfs
+from .ppd import PowerModes
 
 log = logging.getLogger("auto-cpufreq-mod")
 
@@ -75,6 +76,7 @@ class Service:
         self.conflicts = []
         self._find_conflicts = conflicts or running_conflicts
         self._reported, self._warned = None, None
+        self.modes = None  # In place of power-profiles-daemon
         self._tester = None  # Who runs the present trial; asked only once.
         self.check_conflicts()
         self.tick()
@@ -97,7 +99,17 @@ class Service:
                     log.warning("Not applied: %s", problem)
         except Exception:
             log.exception("Update failed")  # The next tick tries again.
+        self._publish()
         return True
+
+    def _publish(self):
+        if self.modes:
+            self.modes.publish()
+
+    def _choose(self, sender, invocation, mode):
+        """The user has chosen a power mode in the settings of the desktop."""
+        self._authorize(sender, ACTION_MODE, invocation,
+                        lambda: self._change(invocation, {"mode": mode}))
 
     def _warn(self, alert):
         if alert and alert["id"] != self._warned and self.connection:
@@ -112,6 +124,10 @@ class Service:
         node = Gio.DBusNodeInfo.new_for_xml(XML)
         connection.register_object(
             OBJECT_PATH, node.interfaces[0], self._on_call, self._on_get, None)
+        self.modes = PowerModes(
+            self.engine, connection, self._choose,
+            lambda sender, invocation, run: self._authorize(
+                sender, ACTION_MODE, invocation, run), self.tick)
 
     def _on_get(self, _connection, _sender, _path, _interface, _name):
         return GLib.Variant("s", VERSION)
@@ -232,6 +248,8 @@ class Service:
 
     def _change(self, invocation, changes):
         try:
+            if "mode" in changes and self.modes:
+                self.modes.release_all()
             self.engine.update_settings(changes)
         except InvalidSetting as error:
             self._fail(invocation, "InvalidArgs", str(error))
@@ -248,6 +266,7 @@ class Service:
         self.connection.emit_signal(
             None, OBJECT_PATH, INTERFACE, "SettingsChanged",
             GLib.Variant("(s)", (text,)))
+        self._publish()
 
 
 def running_conflicts():

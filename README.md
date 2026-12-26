@@ -18,6 +18,8 @@ sudo apt install ./auto-cpufreq-mod_*_all.deb
 
 Виджет в верхней панели и плитка «Процессор» в быстрых настройках появятся после выхода из системы и входа.
 
+Чтобы новые версии приходили вместе с обновлениями Ubuntu, включите в программе «О программе» → «Обновления» → «Вместе с обновлениями Ubuntu».
+
 ## Режимы
 
 Переключаются в окне программы на странице «Обзор», а также в виджете.
@@ -30,6 +32,20 @@ sudo apt install ./auto-cpufreq-mod_*_all.deb
 | Экономия | Без турбо, меньше нагрев и расход |
 | Баланс | Турбо при нагрузке |
 | Производительность | Наибольшая частота |
+
+### Режим питания в настройках Ubuntu
+
+Режимы в настройках Ubuntu (страница «Питание») управляют этой же программой. Что выбрано в одном месте, видно и в другом.
+
+![Настройки Ubuntu и виджет показывают один и тот же режим](docs/desktop-ru.webp)
+
+Автоматического режима в Ubuntu нет. Чтобы вернуться к нему, выберите «Автоматический» в программе или в виджете.
+
+### Экономия при низком заряде
+
+При заряде 20 % и ниже включается «Экономия», какой бы режим ни был выбран. Порог можно изменить от 5 до 50 % или выключить на странице «Автоматизация». Если после этого выбрать другой режим, он останется.
+
+![Настройка порога заряда](docs/low-ru.webp)
 
 ## Кто управляет скоростью
 
@@ -116,6 +132,12 @@ sudo auto-cpufreq-mod --import чужой.acfm  # включить после п
 - **Верхняя панель** (слева): показания, графики и режимы.
 - **Быстрые настройки** (справа): плитка «Процессор». Нажатие на неё переключает между автоматическим режимом и последним выбранным, стрелка открывает список режимов.
 
+### Настройки
+
+![Окно настроек: темы слева, картинка и настройки справа](docs/settings-ru.webp)
+
+Открываются шестерёнкой в заголовке окна. Есть поиск по всем настройкам.
+
 ### Автоматизация и «Профи»
 
 <details>
@@ -143,9 +165,10 @@ sudo auto-cpufreq-mod --import чужой.acfm  # включить после п
 <details>
 <summary><b>Что меняется в системе при установке</b></summary>
 
-- В быстрых настройках GNOME вместо переключателя «Режим питания» появляется плитка «Процессор»: в ней те же режимы и ещё автоматический.
-- Службы `power-profiles-daemon` и `tuned` отключаются: они управляют теми же настройками, и две программы мешали бы друг другу.
+- В быстрых настройках GNOME вместо плитки «Питание» появляется плитка «Процессор»: в ней те же режимы и ещё автоматический.
+- Службы `power-profiles-daemon` и `tuned` отключаются: они управляют теми же настройками, и две программы мешали бы друг другу. На запросы Ubuntu и других программ о режиме питания отвечает auto-cpufreq mod.
 - Старая версия 3.2 заменяется.
+- Источник обновлений добавляется, только если вы включили его в программе. При удалении программы он тоже удаляется.
 - `sudo apt remove auto-cpufreq-mod` удаляет программу и включает эти службы обратно.
 
 </details>
@@ -189,11 +212,27 @@ sudo apt install ./auto-cpufreq-mod_*_all.deb
 
 The widget in the top bar and the “Processor” tile in the quick settings appear after you log out and in.
 
+To get new versions together with the updates of Ubuntu, switch on About → Updates → Together with the updates of Ubuntu.
+
 ## Modes
 
 Switched in the window on the Overview page, and in the widget. Automatic chooses by power source, running program or schedule.
 
 ![The mode switch: Automatic, Power Saver, Balanced, Performance](docs/modes-en.webp)
+
+### The power mode in the settings of Ubuntu
+
+The modes in the settings of Ubuntu (page Power) control this same program. What you choose in one place shows in the other.
+
+![The settings of Ubuntu and the widget show the same mode](docs/desktop-en.webp)
+
+Ubuntu has no automatic mode. To return to it, choose Automatic in the program or in the widget.
+
+### Power Saver at a low battery
+
+At a charge of 20 % or less Power Saver goes on, whichever mode is set. The Automation page changes the limit, from 5 to 50 %, or switches this off. A mode that you choose after that stays.
+
+![The limit of the charge](docs/low-en.webp)
 
 ## Who controls the speed
 
@@ -246,7 +285,7 @@ sudo auto-cpufreq-mod --import theirs.acfm   # use it, after your consent
 
 Tested on real computers: HP Laptop 15-dw2xxx (Core i3-1005G1), Dell OptiPlex 3050 (Core i5-7500T), Gigabyte H77M-D3H (Core i5-3450). Tested only on simulated computers: AMD, turbo overclocking, undervolting, the fans of other laptops.
 
-In the quick settings of GNOME the “Processor” tile takes the place of “Power Mode”: the same modes, and Automatic. The package switches off `power-profiles-daemon` and `tuned`, which control the same settings. Removing it brings them back.
+In the quick settings of GNOME the “Processor” tile takes the place of “Power Mode”: the same modes, and Automatic. The package switches off `power-profiles-daemon` and `tuned`, which control the same settings, and answers in their place when Ubuntu or a program asks for a power mode. Removing it brings them back.
 
 ---
 
@@ -268,7 +307,7 @@ sudo apt build-dep . && dpkg-buildpackage -us -uc -b   # package
 | `tools` | Imports the tables of boards and laptops |
 | `tests/machines.py` | Simulated Intel and AMD computers |
 
-A new version: raise it in `acfm/__init__.py`, the metainfo file and `debian/changelog` (as `1:1.2`, the `1:` stays), and write `docs/release-notes.md`. Then press Actions → Build → Run workflow. GitHub builds the package, tests it and publishes the release, and the program finds it as an update.
+A new version: raise it in `acfm/__init__.py`, the metainfo file and `debian/changelog` (as `1:1.3`, the `1:` stays), and write `docs/release-notes.md`. Then press Actions → Build → Run workflow. GitHub builds the package, tests it and publishes the release, and the program finds it as an update. The release is also a source for apt, signed with the key in the secret `APT_KEY`; `tools/release-key.sh` makes that key once.
 
 </details>
 

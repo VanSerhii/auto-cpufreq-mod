@@ -12,6 +12,7 @@ export class Service {
     constructor(onChange, onWarning) {
         this.settings = null;
         this.facts = {};
+        this.asked = null; // What goes before the chosen mode, for example a low battery
         this._history = null;
         this._busy = false;
         this._cancellable = new Gio.Cancellable();
@@ -24,6 +25,7 @@ export class Service {
                 this.facts = facts ?? {};
                 this._history = history;
                 this.settings = settings;
+                this._lookWhoAsks(onChange);
                 onChange();
             },
             () => {
@@ -36,6 +38,11 @@ export class Service {
                 this.settings = JSON.parse(params.deepUnpack()[0]);
                 onChange();
             });
+        // The service sends this whenever another mode comes into force.
+        this._modes = Gio.DBus.system.signal_subscribe(
+            NAME, 'org.freedesktop.DBus.Properties', 'PropertiesChanged',
+            '/org/freedesktop/UPower/PowerProfiles', null, Gio.DBusSignalFlags.NONE,
+            () => this._lookWhoAsks(onChange));
         this._warnings = Gio.DBus.system.signal_subscribe(
             NAME, INTERFACE, 'Warning', PATH, null, Gio.DBusSignalFlags.NONE,
             (_c, _s, _p, _i, _n, params) => onWarning(JSON.parse(params.deepUnpack()[0])));
@@ -48,6 +55,15 @@ export class Service {
         } catch {
             return null; // The service has just stopped, or we are closing.
         }
+    }
+
+    async _lookWhoAsks(onChange) {
+        const now = await this._get('GetSnapshot');
+        if (!now || this._cancellable.is_cancelled())
+            return;
+        this.asked = ['low', 'hold'].includes(now.reason)
+            ? {mode: now.profile, low: now.reason === 'low'} : null;
+        onChange();
     }
 
     takeHistory() {
@@ -95,6 +111,7 @@ export class Service {
         this._cancellable.cancel();
         Gio.DBus.system.unwatch_name(this._watch);
         Gio.DBus.system.signal_unsubscribe(this._signal);
+        Gio.DBus.system.signal_unsubscribe(this._modes);
         Gio.DBus.system.signal_unsubscribe(this._warnings);
     }
 }

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: auto-cpufreq-mod\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 23:17+0100\n"
+"POT-Creation-Date: 2026-12-26 11:32+0100\n"
 "PO-Revision-Date: 2026-12-23 20:30+0100\n"
 "Last-Translator: VanSerhii\n"
 "Language-Team: Japanese\n"
@@ -96,7 +96,7 @@ msgstr "現在の設定をプロファイルとして保存する"
 msgid "use a profile, after a comparison and your consent"
 msgstr "比較と同意のあとでプロファイルを使う"
 
-#: acfm/ui/about.py:38
+#: acfm/ui/about.py:38 acfm/ui/settings.py:50
 msgid "Updates"
 msgstr "アップデート"
 
@@ -117,153 +117,174 @@ msgstr "新機能"
 msgid "Look for a new version once a day"
 msgstr "1 日 1 回新しいバージョンを確認する"
 
-#: acfm/ui/about.py:59 acfm/ui/about.py:69 acfm/ui/about.py:73
-#: acfm/ui/about.py:76
+#: acfm/ui/about.py:60
+msgid "Together with the updates of Ubuntu"
+msgstr "Ubuntu のアップデートと一緒に更新"
+
+#: acfm/ui/about.py:67 acfm/ui/about.py:105 acfm/ui/about.py:109
+#: acfm/ui/about.py:112
 msgid "Check"
 msgstr "確認"
 
-#: acfm/ui/about.py:69
+#: acfm/ui/about.py:82
+msgid "New versions appear in Software Updater, and “sudo apt upgrade” installs them, too."
+msgstr "新しいバージョンは「ソフトウェアの更新」に表示されます。「sudo apt upgrade」でもインストールされます。"
+
+#: acfm/ui/about.py:84
+msgid "Adds the page on GitHub to the sources of Ubuntu. Asks for your password."
+msgstr "GitHub のページを Ubuntu のソフトウェアソースに追加します。パスワードが必要です。"
+
+#: acfm/ui/about.py:90
+msgid "One moment…"
+msgstr "お待ちください…"
+
+#: acfm/ui/about.py:96
+#, python-brace-format
+msgid "Not changed: {reason}"
+msgstr "変更されませんでした: {reason}"
+
+#: acfm/ui/about.py:105
 msgid "Asking GitHub…"
 msgstr "GitHub に問い合わせ中…"
 
-#: acfm/ui/about.py:73
+#: acfm/ui/about.py:109
 #, python-brace-format
 msgid "Could not check: {reason}"
 msgstr "確認できませんでした: {reason}"
 
-#: acfm/ui/about.py:76
+#: acfm/ui/about.py:112
 msgid "This is the newest version."
 msgstr "最新バージョンです。"
 
-#: acfm/ui/about.py:84 acfm/ui/window.py:444
+#: acfm/ui/about.py:120 acfm/ui/window.py:295
 #, python-brace-format
 msgid "Version {version} is available."
 msgstr "バージョン {version} を利用できます。"
 
-#: acfm/ui/about.py:89 acfm/ui/about.py:98 acfm/ui/about.py:105
-#: acfm/ui/about.py:130
+#: acfm/ui/about.py:125 acfm/ui/about.py:134 acfm/ui/about.py:141
+#: acfm/ui/about.py:166
 msgid "Install"
 msgstr "インストール"
 
-#: acfm/ui/about.py:91
+#: acfm/ui/about.py:127
 msgid "Open the page"
 msgstr "ページを開く"
 
-#: acfm/ui/about.py:98
+#: acfm/ui/about.py:134
 msgid "Downloading…"
 msgstr "ダウンロード中…"
 
-#: acfm/ui/about.py:105
+#: acfm/ui/about.py:141
 msgid "Installing…"
 msgstr "インストール中…"
 
-#: acfm/ui/about.py:116
+#: acfm/ui/about.py:152
 msgid "the file is damaged"
 msgstr "ファイルが壊れています"
 
-#: acfm/ui/about.py:120
+#: acfm/ui/about.py:156
 msgid "Open again"
 msgstr "開き直す"
 
-#: acfm/ui/about.py:121
+#: acfm/ui/about.py:157
 msgid "Installed. Open the program again. For a new widget, log out and in once."
 msgstr "インストールしました。プログラムを開き直してください。ウィジェットの更新には一度ログアウトしてログインしてください。"
 
-#: acfm/ui/about.py:131
+#: acfm/ui/about.py:167
 #, python-brace-format
 msgid "Not installed: {reason}"
 msgstr "インストールできませんでした: {reason}"
 
-#: acfm/ui/about.py:138 acfm/ui/window.py:51
+#: acfm/ui/about.py:174 acfm/ui/window.py:50
 msgid "About auto-cpufreq mod"
 msgstr "auto-cpufreq mod について"
 
-#: acfm/ui/about.py:150 data/io.github.VanSerhii.AutoCpufreqMod.desktop.in:6
+#: acfm/ui/about.py:186 data/io.github.VanSerhii.AutoCpufreqMod.desktop.in:6
 msgid "Processor modes, temperature and power for Intel and AMD"
 msgstr "Intel と AMD のプロセッサーのモード、温度、電力"
 
-#: acfm/ui/about.py:152
+#: acfm/ui/about.py:188
 #, python-brace-format
 msgid "Version {version}, by {author}"
 msgstr "バージョン {version}、作者 {author}"
 
-#: acfm/ui/about.py:161
+#: acfm/ui/about.py:197
 msgid "Help and feedback"
 msgstr "ヘルプとフィードバック"
 
-#: acfm/ui/about.py:163 acfm/ui/help.py:453 acfm/ui/help.py:476
-#: acfm/ui/window.py:49 acfm/ui/window.py:85
+#: acfm/ui/about.py:199 acfm/ui/help.py:521 acfm/ui/help.py:544
+#: acfm/ui/window.py:48 acfm/ui/window.py:84
 msgid "Help"
 msgstr "ヘルプ"
 
-#: acfm/ui/about.py:163
+#: acfm/ui/about.py:199
 msgid "Every page explained with pictures"
 msgstr "すべての画面を図で説明します"
 
-#: acfm/ui/about.py:165 acfm/ui/report.py:25 acfm/ui/window.py:50
+#: acfm/ui/about.py:201 acfm/ui/report.py:25 acfm/ui/window.py:49
 msgid "Report a problem"
 msgstr "問題を報告"
 
-#: acfm/ui/about.py:165
+#: acfm/ui/about.py:201
 msgid "You see the whole report before you send it"
 msgstr "送信前にレポート全体を確認できます"
 
-#: acfm/ui/about.py:167
+#: acfm/ui/about.py:203
 msgid "Page on GitHub"
 msgstr "GitHub のページ"
 
-#: acfm/ui/about.py:177 acfm/ui/about.py:215
+#: acfm/ui/about.py:213 acfm/ui/about.py:251
 msgid "Reset"
 msgstr "リセット"
 
-#: acfm/ui/about.py:178
+#: acfm/ui/about.py:214
 msgid "All settings as after the installation"
 msgstr "すべての設定をインストール直後の状態に戻す"
 
-#: acfm/ui/about.py:179 acfm/ui/about.py:213
+#: acfm/ui/about.py:215 acfm/ui/about.py:249
 msgid "Modes, limits, the expert section, the look and the widget."
 msgstr "モード、制限、上級者の画面、外観、ウィジェット。"
 
-#: acfm/ui/about.py:180
+#: acfm/ui/about.py:216
 msgid "Reset…"
 msgstr "リセット…"
 
-#: acfm/ui/about.py:187
+#: acfm/ui/about.py:223
 msgid "Origin and licence"
 msgstr "由来とライセンス"
 
-#: acfm/ui/about.py:190
+#: acfm/ui/about.py:226
 #, python-brace-format
 msgid "This program is written from scratch. The idea came from {link} by Adnan Hodzic."
 msgstr "このプログラムは一から書かれています。着想は Adnan Hodzic の {link} から得ました。"
 
-#: acfm/ui/about.py:193
+#: acfm/ui/about.py:229
 #, python-brace-format
 msgid "What the sensors of {count} boards measure is known from {link}, MPL-2.0."
 msgstr "{count} 種類のマザーボードのセンサー情報は {link}(MPL-2.0)に基づいています。"
 
-#: acfm/ui/about.py:198
+#: acfm/ui/about.py:234
 #, python-brace-format
 msgid "Where {count} laptops tell the speed of their fan is known from {link}, GPL-3.0."
 msgstr "{count} 機種のノートパソコンがファン速度を伝える場所は {link}（GPL-3.0）によります。"
 
-#: acfm/ui/about.py:203
+#: acfm/ui/about.py:239
 msgid "Free software without any warranty. The project is independent of Intel, AMD, Canonical and GNOME; the names belong to their owners."
 msgstr "無保証の自由ソフトウェアです。このプロジェクトは Intel、AMD、Canonical、GNOME とは無関係で、名称は各所有者に帰属します。"
 
-#: acfm/ui/about.py:212
+#: acfm/ui/about.py:248
 msgid "Reset all settings?"
 msgstr "すべての設定をリセットしますか？"
 
-#: acfm/ui/about.py:214 acfm/ui/expert.py:159 acfm/ui/journal.py:417
+#: acfm/ui/about.py:250 acfm/ui/expert.py:159 acfm/ui/journal.py:417
 #: acfm/ui/profiles.py:215 acfm/ui/profiles.py:296 acfm/ui/profiles.py:467
 #: acfm/ui/tools.py:219
 msgid "Cancel"
 msgstr "キャンセル"
 
 #: acfm/ui/battery.py:125 acfm/ui/battery.py:580 acfm/ui/chip.py:455
-#: acfm/ui/labels.py:114 acfm/ui/labels.py:115 acfm/ui/labels.py:138
-#: acfm/ui/labels.py:158 acfm/ui/power.py:136
+#: acfm/ui/labels.py:122 acfm/ui/labels.py:123 acfm/ui/labels.py:146
+#: acfm/ui/labels.py:166 acfm/ui/power.py:136
 msgid "V"
 msgstr "V"
 
@@ -317,16 +338,16 @@ msgstr "現在"
 msgid "Charge"
 msgstr "充電量"
 
-#: acfm/ui/battery.py:446 acfm/ui/journal.py:146 acfm/ui/labels.py:146
-#: extension/extension.js:217
+#: acfm/ui/battery.py:446 acfm/ui/journal.py:146 acfm/ui/labels.py:154
+#: extension/extension.js:222
 msgid "Power draw"
 msgstr "消費電力"
 
-#: acfm/ui/battery.py:446 acfm/ui/labels.py:145
+#: acfm/ui/battery.py:446 acfm/ui/labels.py:153
 msgid "Current"
 msgstr "電流"
 
-#: acfm/ui/battery.py:447 acfm/ui/expert.py:237 acfm/ui/labels.py:145
+#: acfm/ui/battery.py:447 acfm/ui/expert.py:237 acfm/ui/labels.py:153
 msgid "Voltage"
 msgstr "電圧"
 
@@ -335,9 +356,9 @@ msgid "Voltage of one cell"
 msgstr "1 セルの電圧"
 
 #: acfm/ui/battery.py:448 acfm/ui/chip.py:458 acfm/ui/journal.py:143
-#: acfm/ui/labels.py:145 acfm/ui/power.py:40 acfm/ui/scenes.py:170
-#: acfm/ui/scenes.py:367 acfm/ui/tools.py:291 acfm/ui/window.py:397
-#: extension/extension.js:215 extension/art.js:282
+#: acfm/ui/labels.py:153 acfm/ui/power.py:40 acfm/ui/scenes.py:170
+#: acfm/ui/scenes.py:367 acfm/ui/settings.py:342 acfm/ui/tools.py:291
+#: extension/extension.js:220 extension/art.js:282
 msgid "Temperature"
 msgstr "温度"
 
@@ -353,7 +374,7 @@ msgstr "空になるまで"
 msgid "From empty to full"
 msgstr "空から満充電まで"
 
-#: acfm/ui/battery.py:450 acfm/ui/battery.py:544 acfm/ui/help.py:199
+#: acfm/ui/battery.py:450 acfm/ui/battery.py:544 acfm/ui/help.py:201
 msgid "A full battery lasts"
 msgstr "満充電での持続時間"
 
@@ -405,7 +426,7 @@ msgstr "製造日"
 msgid "Maker"
 msgstr "製造元"
 
-#: acfm/ui/battery.py:456 acfm/ui/pages.py:202 acfm/ui/power.py:47
+#: acfm/ui/battery.py:456 acfm/ui/pages.py:205 acfm/ui/power.py:47
 msgid "Model"
 msgstr "モデル"
 
@@ -425,7 +446,7 @@ msgstr "図"
 msgid "If the program has guessed wrong"
 msgstr "プログラムの推測が違う場合"
 
-#: acfm/ui/battery.py:461 acfm/ui/expert.py:246 acfm/ui/help.py:279
+#: acfm/ui/battery.py:461 acfm/ui/expert.py:246 acfm/ui/help.py:305
 #: acfm/ui/labels.py:9 extension/extension.js:35
 msgid "Automatic"
 msgstr "自動"
@@ -448,7 +469,7 @@ msgstr "{value} まで"
 msgid "about {time}, the last part is slower"
 msgstr "{time} 頃、終盤は遅くなります"
 
-#: acfm/ui/battery.py:540 acfm/ui/help.py:198
+#: acfm/ui/battery.py:540 acfm/ui/help.py:200
 msgid "Lasts for another"
 msgstr "残り時間"
 
@@ -475,8 +496,8 @@ msgstr "普段の {value} の場合"
 msgid "Known after five minutes on battery"
 msgstr "バッテリーで 5 分使うと分かります"
 
-#: acfm/ui/battery.py:561 acfm/ui/labels.py:89 acfm/ui/power.py:510
-#: acfm/ui/scenes.py:725 acfm/ui/scenes.py:758 acfm/ui/window.py:399
+#: acfm/ui/battery.py:561 acfm/ui/labels.py:97 acfm/ui/power.py:510
+#: acfm/ui/scenes.py:725 acfm/ui/scenes.py:758 acfm/ui/settings.py:344
 msgid "Battery"
 msgstr "バッテリー"
 
@@ -502,7 +523,7 @@ msgstr "容量から見て、円筒形セルが {count} 個ずつ並列です。
 msgid "Ah"
 msgstr "Ah"
 
-#: acfm/ui/battery.py:586 acfm/ui/labels.py:158
+#: acfm/ui/battery.py:586 acfm/ui/labels.py:166
 msgid "A"
 msgstr "A"
 
@@ -553,14 +574,14 @@ msgstr "コア電圧"
 msgid "what the processor asks for"
 msgstr "プロセッサーが要求する値"
 
-#: acfm/ui/chip.py:459 acfm/ui/scenes.py:165 acfm/ui/scenes.py:1350
+#: acfm/ui/chip.py:459 acfm/ui/scenes.py:165 acfm/ui/scenes.py:1355
 #, python-brace-format
 msgid "{value} below the guard"
 msgstr "保護温度まであと {value}"
 
 #: acfm/ui/chip.py:463 acfm/ui/power.py:41 acfm/ui/scenes.py:179
-#: acfm/ui/scenes.py:366 acfm/ui/scenes.py:778 acfm/ui/tools.py:292
-#: acfm/ui/window.py:398
+#: acfm/ui/scenes.py:366 acfm/ui/scenes.py:778 acfm/ui/settings.py:343
+#: acfm/ui/tools.py:292
 msgid "CPU power"
 msgstr "プロセッサーの電力"
 
@@ -573,11 +594,11 @@ msgstr "上限 {value}"
 msgid "whole processor package"
 msgstr "プロセッサー全体"
 
-#: acfm/ui/control.py:25 acfm/ui/scenes.py:1137
+#: acfm/ui/control.py:25 acfm/ui/scenes.py:1142
 msgid "The processor decides itself"
 msgstr "プロセッサーが自分で決める"
 
-#: acfm/ui/control.py:26 acfm/ui/scenes.py:1137
+#: acfm/ui/control.py:26 acfm/ui/scenes.py:1142
 msgid "The program watches turbo"
 msgstr "プログラムがターボを監視"
 
@@ -663,7 +684,7 @@ msgid "Compare on this computer"
 msgstr "このコンピューターで比較"
 
 #: acfm/ui/control.py:156 acfm/ui/control.py:176 acfm/ui/expert.py:55
-#: acfm/ui/tools.py:122 acfm/ui/window.py:179
+#: acfm/ui/tools.py:122 acfm/ui/window.py:181
 msgid "Stopped, because the readings stopped coming"
 msgstr "停止：測定値が届かなくなりました"
 
@@ -710,6 +731,41 @@ msgstr "作業が少ないためターボはオフです。"
 msgid "Turbo pauses until the processor is cooler."
 msgstr "プロセッサーが冷えるまでターボを休止しています。"
 
+#: acfm/ui/desktop_art.py:32
+#, python-brace-format
+msgid "At {value} % or less: {profile}"
+msgstr "{value} % 以下: {profile}"
+
+#: acfm/ui/desktop_art.py:65
+#, python-brace-format
+msgid "now {value} %"
+msgstr "現在 {value} %"
+
+#: acfm/ui/desktop_art.py:78
+#, python-brace-format
+msgid "Ubuntu Settings: {profile}"
+msgstr "Ubuntu の設定: {profile}"
+
+#: acfm/ui/desktop_art.py:83
+msgid "Ubuntu Settings"
+msgstr "Ubuntu の設定"
+
+#: acfm/ui/desktop_art.py:118
+msgid "GitHub, signature, Software Updater"
+msgstr "GitHub、署名、ソフトウェアの更新"
+
+#: acfm/ui/desktop_art.py:121
+msgid "New version on GitHub"
+msgstr "GitHub の新しいバージョン"
+
+#: acfm/ui/desktop_art.py:122
+msgid "Ubuntu checks the signature"
+msgstr "Ubuntu が署名を確認"
+
+#: acfm/ui/desktop_art.py:123
+msgid "Software Updater"
+msgstr "ソフトウェアの更新"
+
 #: acfm/ui/expert.py:69 acfm/ui/expert.py:608 acfm/ui/tools.py:74
 msgid "No temperature sensor"
 msgstr "温度センサーがありません"
@@ -726,7 +782,7 @@ msgstr "プロセッサーの周波数を固定するか、手動または自動
 msgid "Read the risks and open"
 msgstr "リスクを読んで開く"
 
-#: acfm/ui/expert.py:139 acfm/ui/help.py:410
+#: acfm/ui/expert.py:139 acfm/ui/help.py:458
 msgid "The BIOS is the better place for overclocking and a lower voltage. Use this section only when the BIOS has no such settings, as in many laptops."
 msgstr "オーバークロックや電圧の引き下げは BIOS で行うのが最適です。この画面は、多くのノートパソコンのように BIOS にその設定がない場合にだけ使ってください。"
 
@@ -867,7 +923,8 @@ msgid "Back to stock"
 msgstr "標準に戻す"
 
 #: acfm/ui/expert.py:324 acfm/ui/expert.py:542 acfm/ui/journal.py:146
-#: acfm/ui/labels.py:46 acfm/ui/scenes.py:366 extension/extension.js:57
+#: acfm/ui/labels.py:54 acfm/ui/scenes.py:366 acfm/ui/settings_art.py:54
+#: extension/extension.js:62
 msgid "W"
 msgstr "W"
 
@@ -875,12 +932,12 @@ msgstr "W"
 msgid "MHz"
 msgstr "MHz"
 
-#: acfm/ui/expert.py:328 acfm/ui/expert.py:549 acfm/ui/help.py:270
-#: acfm/ui/help.py:271 acfm/ui/help.py:272
+#: acfm/ui/expert.py:328 acfm/ui/expert.py:549 acfm/ui/help.py:290
+#: acfm/ui/help.py:291 acfm/ui/help.py:292
 msgid "mV"
 msgstr "mV"
 
-#: acfm/ui/expert.py:329 acfm/ui/help.py:269
+#: acfm/ui/expert.py:329 acfm/ui/help.py:289
 msgid "Stock"
 msgstr "標準"
 
@@ -1044,461 +1101,562 @@ msgstr "過熱保護を有効にする必要があります"
 msgid "The computer stopped while it was overclocked, so overclocking was switched off."
 msgstr "オーバークロック中にコンピューターが停止したため、オーバークロックを無効にしました。"
 
-#: acfm/ui/help.py:253 acfm/ui/tools.py:67 extension/extension.js:354
+#: acfm/ui/help.py:273 acfm/ui/tools.py:67 extension/extension.js:359
 #, python-brace-format
 msgid "{time} left"
 msgstr "残り {time}"
 
-#: acfm/ui/help.py:279
+#: acfm/ui/help.py:305
 msgid "Chooses by itself. The best for every day."
 msgstr "自動で選びます。普段使いに最適です。"
 
-#: acfm/ui/help.py:280 acfm/ui/labels.py:10 extension/extension.js:36
+#: acfm/ui/help.py:306 acfm/ui/labels.py:10 extension/extension.js:36
 msgid "Power Saver"
 msgstr "省電力"
 
-#: acfm/ui/help.py:280
+#: acfm/ui/help.py:306
 msgid "No turbo, little heat, quiet fans."
 msgstr "ターボなし、低発熱、静かなファン。"
 
-#: acfm/ui/help.py:281 acfm/ui/labels.py:11 acfm/ui/labels.py:12
-#: acfm/ui/labels.py:252 acfm/ui/profile_words.py:61 extension/extension.js:37
+#: acfm/ui/help.py:307 acfm/ui/labels.py:11 acfm/ui/labels.py:12
+#: acfm/ui/labels.py:260 acfm/ui/profile_words.py:64 extension/extension.js:37
 msgid "Balanced"
 msgstr "バランス"
 
-#: acfm/ui/help.py:281
+#: acfm/ui/help.py:307
 msgid "Full speed when it is needed, slower at rest."
 msgstr "必要なときは全速、休止時は低速。"
 
-#: acfm/ui/help.py:282 acfm/ui/labels.py:13 acfm/ui/profile_words.py:62
+#: acfm/ui/help.py:308 acfm/ui/labels.py:13 acfm/ui/profile_words.py:65
 #: extension/extension.js:38
 msgid "Performance"
 msgstr "パフォーマンス"
 
-#: acfm/ui/help.py:282
+#: acfm/ui/help.py:308
 msgid "The highest speed all the time, for games and long work."
 msgstr "常に最高速度。ゲームや長時間の作業向け。"
 
-#: acfm/ui/help.py:285 acfm/ui/window.py:36
+#: acfm/ui/help.py:311 acfm/ui/window.py:35
 msgid "Overview"
 msgstr "概要"
 
-#: acfm/ui/help.py:286
+#: acfm/ui/help.py:312
 msgid "What the processor is doing right now."
 msgstr "プロセッサーの現在の動作です。"
 
-#: acfm/ui/help.py:288
+#: acfm/ui/help.py:314
 msgid "Temperature. The mark on the scale is where the thermal guard starts."
 msgstr "温度。目盛りの印は過熱保護が始まる位置です。"
 
-#: acfm/ui/help.py:289
+#: acfm/ui/help.py:315
 msgid "The real cores. The brighter one glows, the busier it is. Point at one to see its frequency and its threads."
 msgstr "実際のコアです。明るく光るほど忙しいことを示します。コアを指すと、周波数とスレッドが表示されます。"
 
-#: acfm/ui/help.py:291
+#: acfm/ui/help.py:317
 msgid "Average speed of the cores. Power and load are read the same way."
 msgstr "コアの平均速度。電力と負荷も同じように読みます。"
 
-#: acfm/ui/help.py:293
+#: acfm/ui/help.py:319
 msgid "The last minutes. Point at a chart to read all values of that moment."
 msgstr "直近の数分間。グラフを指すと、その時点のすべての値を読めます。"
 
-#: acfm/ui/help.py:296
+#: acfm/ui/help.py:322
 msgid "The same four modes are in the top bar widget and in the quick settings."
 msgstr "同じ 4 つのモードは、上部バーのウィジェットとクイック設定にもあります。"
 
-#: acfm/ui/help.py:297 acfm/ui/labels.py:86 acfm/ui/labels.py:87
-#: acfm/ui/labels.py:126 acfm/ui/power.py:508 acfm/ui/window.py:37
-#: extension/extension.js:364 extension/extension.js:367
+#: acfm/ui/help.py:323 acfm/ui/labels.py:94 acfm/ui/labels.py:95
+#: acfm/ui/labels.py:134 acfm/ui/power.py:508 acfm/ui/window.py:36
+#: extension/extension.js:369 extension/extension.js:372
 msgid "Processor"
 msgstr "プロセッサー"
 
-#: acfm/ui/help.py:298
+#: acfm/ui/help.py:324
 msgid "How fast the cores run, and why not faster."
 msgstr "コアの速度と、それ以上速くならない理由です。"
 
-#: acfm/ui/help.py:299
+#: acfm/ui/help.py:325
 msgid "Each dot is a core. The coloured area is turbo boost."
 msgstr "点はそれぞれコアです。色の付いた範囲はターボです。"
 
-#: acfm/ui/help.py:301
+#: acfm/ui/help.py:327
 msgid "What holds the processor back at this moment."
 msgstr "今プロセッサーを制限しているもの。"
 
-#: acfm/ui/help.py:302
+#: acfm/ui/help.py:328
 msgid "“Several busy cores” is normal: only one or two may reach the highest turbo."
 msgstr "「複数のコアが動作中」は正常です。最高ターボに達するのは 1～2 コアだけです。"
 
-#: acfm/ui/help.py:304
+#: acfm/ui/help.py:330
 msgid "“Highest frequency” limits the speed in every mode, for example for a cooler laptop."
 msgstr "「最高周波数」はすべてのモードで速度を制限します。ノートパソコンの発熱を抑えるときなどに使います。"
 
-#: acfm/ui/help.py:306 acfm/ui/window.py:38
+#: acfm/ui/help.py:332 acfm/ui/window.py:37
 msgid "Power"
 msgstr "電源"
 
-#: acfm/ui/help.py:307
+#: acfm/ui/help.py:333
 msgid "Where the electricity comes from and where it goes."
 msgstr "電気がどこから来て、どこへ行くか。"
 
-#: acfm/ui/help.py:309
+#: acfm/ui/help.py:335
 msgid "The lid, or the copper plate of a laptop. The button below the picture takes it off and puts it back."
 msgstr "ふた、ノートパソコンでは銅板。図の下のボタンで外したり戻したりできます。"
 
-#: acfm/ui/help.py:311
+#: acfm/ui/help.py:337
 msgid "The cores with their load. The picture is a scheme: the numbers are real, the places are not."
 msgstr "コアとその負荷。図は模式図です: 数は本物、位置は仮のものです。"
 
-#: acfm/ui/help.py:313
+#: acfm/ui/help.py:339
 msgid "Electricity on its way in: the more watts, the more light."
 msgstr "入ってくる電気: ワット数が多いほど光が増えます。"
 
-#: acfm/ui/help.py:314
+#: acfm/ui/help.py:340
 msgid "The readings at this moment."
 msgstr "この瞬間の値。"
 
-#: acfm/ui/help.py:315
+#: acfm/ui/help.py:341
 msgid "The source: mains or battery."
 msgstr "電源: コンセントまたはバッテリー。"
 
-#: acfm/ui/help.py:316
+#: acfm/ui/help.py:342
 msgid "What the processor uses now, and how much it may use."
 msgstr "プロセッサーの現在の消費電力と許容量。"
 
-#: acfm/ui/help.py:318
+#: acfm/ui/help.py:344
 msgid "The fan of the processor. Where there is no sensor, there is no number."
 msgstr "プロセッサーのファン。センサーがない場合、数値は表示されません。"
 
-#: acfm/ui/help.py:319
+#: acfm/ui/help.py:345
 msgid "Modes of the maker, from quiet to fast. Your mode stands below the one it switches on."
 msgstr "静かなものから高速なものまでのメーカーのモード。あなたのモードは、有効にするモードの下に表示されます。"
 
-#: acfm/ui/help.py:322
+#: acfm/ui/help.py:348
 msgid "The electronics of the battery. The light shows which way the energy runs."
 msgstr "バッテリーの電子回路。光はエネルギーの向きを示します。"
 
-#: acfm/ui/help.py:323
+#: acfm/ui/help.py:349
 msgid "The cells. Their number follows from the voltage. The dashed line is where charging stops, on laptops that allow it."
 msgstr "セル。数は電圧から求めています。破線は充電が止まる位置です（対応ノートパソコンのみ）。"
 
-#: acfm/ui/help.py:325
+#: acfm/ui/help.py:351
 msgid "How long it lasts. Forecasts change with your work."
 msgstr "持続時間。予測は作業内容によって変わります。"
 
-#: acfm/ui/help.py:327
+#: acfm/ui/help.py:353
 msgid "All that the computer uses now. On mains only the processor is measured."
 msgstr "コンピューターが現在使っている電力の合計です。電源接続時はプロセッサのみ測定されます。"
 
-#: acfm/ui/help.py:328
+#: acfm/ui/help.py:354
 msgid "The programs that work, by their share of the processor."
 msgstr "動作中のプログラムを、プロセッサの使用割合で示します。"
 
-#: acfm/ui/help.py:329
+#: acfm/ui/help.py:355
 msgid "What stays without any program: the processor at rest, the screen, the radio."
 msgstr "プログラムがなくても残る分:待機中のプロセッサ、画面、無線。"
 
-#: acfm/ui/help.py:331
+#: acfm/ui/help.py:357
 msgid "No fan on a desktop computer? “Find the sensors of the board” looks for its driver."
 msgstr "デスクトップでファンが表示されませんか? 「基板のセンサーを探す」でドライバーを探せます。"
 
-#: acfm/ui/help.py:333
+#: acfm/ui/help.py:359
 msgid "Many laptops tell the speed of their fan only to their own controller. The program finds the place in the tables of the firmware and only reads there. A percentage means that this laptop does not tell the turns."
 msgstr "多くのノートパソコンは、ファンの速度を自身のコントローラーにしか伝えません。プログラムはファームウェアのテーブルからその場所を見つけ、読み取りだけを行います。パーセント表示は、このノートパソコンが回転数を伝えないことを意味します。"
 
-#: acfm/ui/help.py:336
+#: acfm/ui/help.py:362
 msgid "On the left are the parts: processor, programs, battery, fan with all sensors, and history."
 msgstr "左側の項目:プロセッサ、プログラム、バッテリー、ファンと全センサー、履歴。"
 
-#: acfm/ui/help.py:338
+#: acfm/ui/help.py:364
 msgid "“History” shows a day, a week or a month, and how much longer the battery lasts in Power Saver. The service writes it also while the window is closed."
 msgstr "「履歴」では日、週、月の推移と、省電力でバッテリーがどれだけ長持ちするかを表示します。ウィンドウを閉じていてもサービスが記録します。"
 
-#: acfm/ui/help.py:340
+#: acfm/ui/help.py:366
 msgid "If you change the cooling with the Fn key, the program leaves it so until your mode changes."
 msgstr "Fn キーで冷却を変えた場合、モードが変わるまでプログラムはそのままにします。"
 
-#: acfm/ui/help.py:342
+#: acfm/ui/help.py:368
 msgid "Below are the last day with a forecast, the wear, and all that Linux knows about the battery."
 msgstr "下には、過去 1 日と予測、劣化、Linux が知るバッテリーの全情報があります。"
 
-#: acfm/ui/help.py:344
+#: acfm/ui/help.py:370
 msgid "Only real sensors are shown. What a computer does not measure is left out."
 msgstr "実際のセンサーだけを表示します。測定できないものは表示されません。"
 
-#: acfm/ui/help.py:345 acfm/ui/window.py:39
+#: acfm/ui/help.py:371 acfm/ui/window.py:38
 msgid "Automation"
 msgstr "自動化"
 
-#: acfm/ui/help.py:346
+#: acfm/ui/help.py:372
 msgid "What Automatic does without you."
 msgstr "自動モードが代わりに行うこと。"
 
-#: acfm/ui/help.py:347
+#: acfm/ui/help.py:373
 msgid "The reasons, the strongest on top. The bright line is in force."
 msgstr "理由です。上にあるほど優先されます。明るい線が現在有効です。"
 
-#: acfm/ui/help.py:348
+#: acfm/ui/help.py:374
 msgid "The mode that follows."
 msgstr "その結果のモードです。"
 
-#: acfm/ui/help.py:349
+#: acfm/ui/help.py:375
 msgid "The schedule: at these times the mode is fixed, for example quiet at night."
 msgstr "スケジュール:この時間帯はモードが固定されます。たとえば夜間は静かに。"
 
-#: acfm/ui/help.py:351
+#: acfm/ui/help.py:377
+msgid "The mark is the charge at which Power Saver begins, 20 % at first. Set another one, or switch it off, under “Automatic mode”."
+msgstr "印は「省電力」が始まる残量です。初めは 20 % です。「自動モード」で変更またはオフにできます。"
+
+#: acfm/ui/help.py:379
+msgid "A low battery comes before every other mode. If you choose a mode after that, it stays until the computer is plugged in."
+msgstr "バッテリー残量の低下は、ほかのどのモードよりも優先されます。その後に選んだモードは、電源につなぐまで維持されます。"
+
+#: acfm/ui/help.py:381
 msgid "Add the process name of a game or an editor, and its start switches to Performance."
 msgstr "ゲームやエディターのプロセス名を追加すると、起動時に「パフォーマンス」に切り替わります。"
 
-#: acfm/ui/help.py:353
+#: acfm/ui/help.py:383
 msgid "The thermal guard lowers the frequency step by step when it is too hot and gives it back later."
 msgstr "過熱保護は熱いときに周波数を段階的に下げ、後で元に戻します。"
 
-#: acfm/ui/help.py:355
+#: acfm/ui/help.py:385
 msgid "Warnings come as notifications: too hot, a fan that stopped, a battery that drains fast. Each can be switched off."
 msgstr "警告は通知で届きます:高温、ファンの停止、バッテリーの急な消耗。それぞれオフにできます。"
 
-#: acfm/ui/help.py:357
+#: acfm/ui/help.py:387
 msgid "Keep the thermal guard on."
 msgstr "過熱保護は有効のままにしてください。"
 
-#: acfm/ui/help.py:358 acfm/ui/pages.py:281 acfm/ui/profiles.py:136
+#: acfm/ui/help.py:388
+msgid "Power mode in Ubuntu"
+msgstr "Ubuntu の電源モード"
+
+#: acfm/ui/help.py:389
+msgid "Settings of Ubuntu, page Power: the same modes, one control."
+msgstr "Ubuntu の設定の「電源管理」ページ: 同じモードを一か所で管理します。"
+
+#: acfm/ui/help.py:391
+msgid "The power mode that you choose in the settings of Ubuntu."
+msgstr "Ubuntu の設定で選んだ電源モードです。"
+
+#: acfm/ui/help.py:392
+msgid "This program takes it over at once, as if you had pressed its own button. The other way round, Ubuntu shows the mode that is in force here."
+msgstr "このプログラムのボタンを押したときと同じように、すぐに反映されます。逆に、Ubuntu にはここで有効なモードが表示されます。"
+
+#: acfm/ui/help.py:394
+msgid "Ubuntu knows no Automatic. A mode from there stays on; to return, choose Automatic in this program, in the widget or in the quick settings."
+msgstr "Ubuntu には「自動」がありません。そこで選んだモードはそのまま続きます。戻すには、このプログラム、ウィジェット、クイック設定のいずれかで「自動」を選んでください。"
+
+#: acfm/ui/help.py:396
+msgid "While Automatic works, Ubuntu shows the mode that it has chosen."
+msgstr "「自動」の間、Ubuntu には「自動」が選んだモードが表示されます。"
+
+#: acfm/ui/help.py:397
+msgid "“Automatic Power Saver” of Ubuntu works, too: at a low battery it asks this program. To switch saving off completely, switch it off in both places."
+msgstr "Ubuntu の「自動パワーセーバー」も機能します。残量が少なくなると、このプログラムに要求します。省電力を完全に止めるには、両方でオフにしてください。"
+
+#: acfm/ui/help.py:399
+msgid "Programs may ask for a mode while they work, for example a game or an update. The page Automation shows who has asked. A mode that you choose after that comes first."
+msgstr "ゲームやアップデートなどのプログラムは、動作中だけモードを要求できます。要求元は「自動化」ページに表示されます。その後に選んだモードが優先されます。"
+
+#: acfm/ui/help.py:402
+msgid "The tile of GNOME for the power mode is hidden while the tile “Processor” is there, because both do the same. Without the widget it comes back."
+msgstr "「プロセッサー」タイルがある間、GNOME の電源モードのタイルは隠れます。どちらも同じ働きだからです。ウィジェットがなければ再び表示されます。"
+
+#: acfm/ui/help.py:404
+msgid "The thermal guard and your limits stay in force, whichever way you choose the mode."
+msgstr "どの方法でモードを選んでも、過熱保護と設定した上限は有効です。"
+
+#: acfm/ui/help.py:406 acfm/ui/pages.py:286 acfm/ui/profiles.py:136
 msgid "Profiles"
 msgstr "プロファイル"
 
-#: acfm/ui/help.py:359
+#: acfm/ui/help.py:407
 msgid "All settings in one file, and what a profile would change before you use it."
 msgstr "すべての設定を一つのファイルに。使う前に、何が変わるかを確認できます。"
 
-#: acfm/ui/help.py:361
+#: acfm/ui/help.py:409
 msgid "A day as a ring: midnight on top, noon below. The colour is the mode at that time. Outside on mains."
 msgstr "一日を輪で表します。上が午前 0 時、下が正午です。色はその時刻のモードです。外側は電源接続時です。"
 
-#: acfm/ui/help.py:363
+#: acfm/ui/help.py:411
 msgid "The inner ring is the same day on battery. In the middle is the mode you chose."
 msgstr "内側の輪は同じ一日のバッテリー使用時です。中央は選択したモードです。"
 
-#: acfm/ui/help.py:365
+#: acfm/ui/help.py:413
 msgid "What the rings cannot show: highest speed, turbo, thermal guard, charge limit. A coloured frame means that it changes."
 msgstr "輪に出ない項目: 最高速度、ターボ、過熱保護、充電の上限。色の枠は、変わることを意味します。"
 
-#: acfm/ui/help.py:367
+#: acfm/ui/help.py:415
 msgid "Each change has its own line: now on the left, with the profile on the right. The mark is the present value."
 msgstr "変更ごとに一行あります。左が現在、右がプロファイル適用後です。縦線は現在の値です。"
 
-#: acfm/ui/help.py:369
+#: acfm/ui/help.py:417
 msgid "“Save my settings as a profile” asks for a name and for the parts that go in. What you leave out stays unchanged when the profile is used."
 msgstr "「自分の設定をプロファイルとして保存」では、名前と含める項目を選びます。含めない項目は、プロファイルを使っても変わりません。"
 
-#: acfm/ui/help.py:371
+#: acfm/ui/help.py:419
 msgid "“Save as a file” makes a text file with the ending .acfm. Send it to others or take it to another computer. A double click opens the comparison."
 msgstr "「ファイルとして保存」は拡張子 .acfm のテキストファイルを作ります。ほかの人に送ったり、別のコンピューターへ移したりできます。ダブルクリックで比較が開きます。"
 
-#: acfm/ui/help.py:373
+#: acfm/ui/help.py:421
 msgid "“Open a file” reads such profiles, and also auto-cpufreq.conf of the program auto-cpufreq. Frequencies in kHz from there are recalculated into percent of your processor."
 msgstr "「ファイルを開く」はこのプロファイルのほか、auto-cpufreq の auto-cpufreq.conf も読み込みます。kHz 単位の周波数は、お使いのプロセッサーに対する割合に換算されます。"
 
-#: acfm/ui/help.py:376
+#: acfm/ui/help.py:424
 msgid "Before a profile of someone else is used for the first time, you confirm that you take the responsibility. If its file changes later, you are asked again."
 msgstr "ほかの人のプロファイルを初めて使う前に、責任を負うことを確認します。あとでファイルが変わると、もう一度確認します。"
 
-#: acfm/ui/help.py:378
+#: acfm/ui/help.py:426
 msgid "Settings that this computer does not have are skipped, and the reason is shown."
 msgstr "このコンピューターにない設定は省かれ、理由が表示されます。"
 
-#: acfm/ui/help.py:379
+#: acfm/ui/help.py:427
 msgid "Overclocking, undervolting and fixed frequencies are never part of a profile."
 msgstr "オーバークロック、低電圧化、固定周波数がプロファイルに入ることはありません。"
 
-#: acfm/ui/help.py:380
+#: acfm/ui/help.py:428
 msgid "“Undo” in the message, or later “Back to the settings before”, brings your settings back."
 msgstr "メッセージの「元に戻す」、またはあとから「以前の設定に戻す」で設定が戻ります。"
 
-#: acfm/ui/help.py:382
+#: acfm/ui/help.py:430
 #, python-brace-format
 msgid "In the terminal: {commands}. The last one asks you to type yes."
 msgstr "端末では: {commands}。最後のコマンドは yes の入力を求めます。"
 
-#: acfm/ui/help.py:384
+#: acfm/ui/help.py:432
 msgid "Read the comparison before you agree. Pay attention to the thermal guard."
 msgstr "同意する前に比較を読んでください。過熱保護に注意してください。"
 
-#: acfm/ui/help.py:385 acfm/ui/window.py:40
+#: acfm/ui/help.py:433 acfm/ui/window.py:39
 msgid "Control"
 msgstr "制御"
 
-#: acfm/ui/help.py:386
+#: acfm/ui/help.py:434
 msgid "Two ways to decide when turbo goes on, and a fair comparison."
 msgstr "ターボを入れるタイミングを決める 2 つの方式と、公平な比較。"
 
-#: acfm/ui/help.py:388
+#: acfm/ui/help.py:436
 msgid "The processor decides itself: the speed follows the work at once."
 msgstr "プロセッサーが自分で決める: 速度はすぐに作業に追従します。"
 
-#: acfm/ui/help.py:390
+#: acfm/ui/help.py:438
 msgid "The program watches turbo: it looks every two seconds. Short tasks run without turbo, long ones get it a little later."
 msgstr "プログラムがターボを監視: 2 秒ごとに確認します。短い作業はターボなしで動き、長い作業は少し遅れてターボになります。"
 
-#: acfm/ui/help.py:392
+#: acfm/ui/help.py:440
 msgid "“Compare on this computer” gives both ways the same work and measures speed, energy and heat."
 msgstr "「このコンピューターで比較」は両方に同じ作業を与え、速度、エネルギー、温度を測ります。"
 
-#: acfm/ui/help.py:394
+#: acfm/ui/help.py:442
 msgid "If you are not sure, let the processor decide."
 msgstr "迷ったら、プロセッサーに任せてください。"
 
-#: acfm/ui/help.py:395 acfm/ui/window.py:41
+#: acfm/ui/help.py:443 acfm/ui/window.py:40
 msgid "Tools"
 msgstr "ツール"
 
-#: acfm/ui/help.py:396
+#: acfm/ui/help.py:444
 msgid "Test the cooling, find what loads the processor, save the readings."
 msgstr "冷却のテスト、負荷の原因の確認、測定値の保存。"
 
-#: acfm/ui/help.py:397
+#: acfm/ui/help.py:445
 msgid "Temperature under full load. The test stops at the limit by itself."
 msgstr "全負荷時の温度。上限に達するとテストは自動で止まります。"
 
-#: acfm/ui/help.py:399
+#: acfm/ui/help.py:447
 msgid "If it gets hot within a minute, look for dust or old thermal paste."
 msgstr "1 分で熱くなる場合は、ほこりや古い熱伝導グリスを確認してください。"
 
-#: acfm/ui/help.py:400
+#: acfm/ui/help.py:448
 msgid "“Busiest programs” can also end a program of yours."
 msgstr "「負荷の高いプログラム」では、自分のプログラムを終了することもできます。"
 
-#: acfm/ui/help.py:401 acfm/ui/window.py:42
+#: acfm/ui/help.py:449 acfm/ui/window.py:41
 msgid "Expert"
 msgstr "上級者"
 
-#: acfm/ui/help.py:402
+#: acfm/ui/help.py:450
 msgid "Fixed frequency, overclocking and a lower voltage. Closed until you accept the risk."
 msgstr "固定周波数、オーバークロック、電圧の引き下げ。リスクを受け入れるまで閉じています。"
 
-#: acfm/ui/help.py:404
+#: acfm/ui/help.py:452
 msgid "Click a bar to choose the frequency, then switch it on."
 msgstr "棒をクリックして周波数を選び、有効にします。"
 
-#: acfm/ui/help.py:405
+#: acfm/ui/help.py:453
 msgid "The search goes step by step and compares speed, heat and power."
 msgstr "探索は段階的に進み、速度、温度、電力を比べます。"
 
-#: acfm/ui/help.py:407
+#: acfm/ui/help.py:455
 msgid "Every change is undone if you do not keep it, if it gets too hot, and after a crash."
 msgstr "保存しなかった変更は、過熱時やクラッシュ後と同じく元に戻ります。"
 
-#: acfm/ui/help.py:409
+#: acfm/ui/help.py:457
 msgid "Many computers do not allow all of it. The page tells what yours allows."
 msgstr "多くのコンピューターでは一部しか使えません。使えるものは画面に表示されます。"
 
-#: acfm/ui/help.py:413 acfm/ui/window.py:381
+#: acfm/ui/help.py:461 acfm/ui/settings.py:55 acfm/ui/settings.py:75
+#: acfm/ui/settings.py:77 acfm/ui/window.py:47 acfm/ui/window.py:87
+msgid "Preferences"
+msgstr "設定"
+
+#: acfm/ui/help.py:462
+msgid "The gear on the right of the title bar, or Ctrl + comma."
+msgstr "タイトルバー右側の歯車、または Ctrl + コンマ。"
+
+#: acfm/ui/help.py:463
+msgid "Pictures show at once what you change: here the place and the readings of the widget, with your real numbers."
+msgstr "変更内容はすぐに図に表れます。ここではウィジェットの位置と表示する値を、実際の数値で示しています。"
+
+#: acfm/ui/help.py:465
+msgid "On the left are the topics: Appearance, Readings, Top bar widget, Processor and battery, Updates."
+msgstr "左側に項目が並びます: 外観、測定値、トップバーのウィジェット、プロセッサーとバッテリー、アップデート。"
+
+#: acfm/ui/help.py:467
+msgid "The search finds a setting by its name or its description and leads to it."
+msgstr "検索は名前や説明から設定を見つけ、その場所を開きます。"
+
+#: acfm/ui/help.py:468
+msgid "“Processor and battery” shows what is set now. A click on a line opens the page on which it is changed."
+msgstr "「プロセッサーとバッテリー」には現在の設定が表示されます。行をクリックすると、変更できるページが開きます。"
+
+#: acfm/ui/help.py:470
+msgid "Everything is saved at once. About, then Reset brings back the first state."
+msgstr "変更はすぐに保存されます。初期状態に戻すには、このプログラムについての画面にあるリセットを使います。"
+
+#: acfm/ui/help.py:471 acfm/ui/settings.py:47
 msgid "Top bar widget"
 msgstr "トップバーのウィジェット"
 
-#: acfm/ui/help.py:414
+#: acfm/ui/help.py:472
 msgid "The processor at a glance, without opening the window."
 msgstr "ウィンドウを開かずにプロセッサーを一目で確認できます。"
 
-#: acfm/ui/help.py:417
+#: acfm/ui/help.py:475
 msgid "Load of the cores and the readings you chose."
 msgstr "コアの負荷と、選んだ測定値。"
 
-#: acfm/ui/help.py:418
+#: acfm/ui/help.py:476
 msgid "A click opens the readings, the charts and the modes."
 msgstr "クリックすると測定値、グラフ、モードが開きます。"
 
-#: acfm/ui/help.py:419
+#: acfm/ui/help.py:477
 msgid "Place, opacity, readings and language are in Preferences."
 msgstr "位置、不透明度、測定値、言語は設定で変更できます。"
 
-#: acfm/ui/help.py:420
+#: acfm/ui/help.py:478
 msgid "No widget after the installation? Log out and in once."
 msgstr "インストール後にウィジェットがない場合は、一度ログアウトしてログインしてください。"
 
-#: acfm/ui/help.py:421
+#: acfm/ui/help.py:479
 msgid "Updates and privacy"
 msgstr "アップデートとプライバシー"
 
-#: acfm/ui/help.py:422
+#: acfm/ui/help.py:480
 msgid "What leaves your computer, and when."
 msgstr "コンピューターから何がいつ送られるか。"
 
-#: acfm/ui/help.py:423
+#: acfm/ui/help.py:481
+msgid "Each release is signed. Ubuntu refuses a package that somebody has changed."
+msgstr "各リリースは署名されています。改変されたパッケージを Ubuntu は受け付けません。"
+
+#: acfm/ui/help.py:483
+msgid "“Together with the updates of Ubuntu” (About, Updates) adds the page on GitHub to the sources of Ubuntu. New versions then come with all other updates. The same switch removes it again."
+msgstr "「Ubuntu のアップデートと一緒に更新」(このプログラムについて、アップデート) は、GitHub のページを Ubuntu のソフトウェアソースに追加します。新しいバージョンはほかのアップデートと一緒に届きます。同じスイッチで取り消せます。"
+
+#: acfm/ui/help.py:486
 msgid "The program asks GitHub for a new version when you press the button, or once a day if you allow it."
 msgstr "ボタンを押したとき、または許可した場合は 1 日 1 回、GitHub に新しいバージョンを問い合わせます。"
 
-#: acfm/ui/help.py:425
+#: acfm/ui/help.py:488
 msgid "An update is installed only if its checksum is right, and after your password."
 msgstr "チェックサムが正しい場合にだけ、パスワード入力後にインストールします。"
 
-#: acfm/ui/help.py:427
+#: acfm/ui/help.py:490
 msgid "The history of the readings stays on this computer. Names of programs are not stored at all."
 msgstr "測定の履歴はこのコンピューターにのみ残ります。プログラム名は一切保存されません。"
 
-#: acfm/ui/help.py:429
+#: acfm/ui/help.py:492
 msgid "You read a problem report first and send it on GitHub yourself."
 msgstr "問題レポートは先に内容を読み、自分で GitHub に送信します。"
 
-#: acfm/ui/help.py:430
+#: acfm/ui/help.py:493
 msgid "Nothing else is ever sent."
 msgstr "それ以外は決して送信しません。"
 
-#: acfm/ui/help.py:436
+#: acfm/ui/help.py:499
 msgid "The processor does not reach its highest frequency"
 msgstr "プロセッサーが最高周波数に達しない"
 
-#: acfm/ui/help.py:437
+#: acfm/ui/help.py:500
 msgid "Open the Processor page under load: it names the reason. With several busy cores this is normal."
 msgstr "負荷中に「プロセッサー」画面を開くと理由が表示されます。複数のコアが動作中なら正常です。"
 
-#: acfm/ui/help.py:439
+#: acfm/ui/help.py:502
 msgid "The frequency jumps all the time"
 msgstr "周波数が絶えず変わる"
 
-#: acfm/ui/help.py:440
+#: acfm/ui/help.py:503
 msgid "This is right: between tasks the processor slows down and saves power."
 msgstr "正常です。作業の合間にプロセッサーは減速し、電力を節約します。"
 
-#: acfm/ui/help.py:441
+#: acfm/ui/help.py:504
 msgid "Another program also controls the processor"
 msgstr "別のプログラムもプロセッサーを制御している"
 
-#: acfm/ui/help.py:442
+#: acfm/ui/help.py:505
 msgid "Two such programs undo each other. Switch off the one that is named."
 msgstr "2 つのプログラムが互いの設定を打ち消します。表示されたほうを無効にしてください。"
 
-#: acfm/ui/help.py:443 acfm/ui/window.py:65
+#: acfm/ui/help.py:506
+msgid "There is no “Power Mode” in the quick settings"
+msgstr "クイック設定に「電源モード」がない"
+
+#: acfm/ui/help.py:507
+msgid "Its place has been taken by the tile “Processor” with the same modes."
+msgstr "同じモードを持つ「プロセッサー」タイルに置き換わっています。"
+
+#: acfm/ui/help.py:508
+msgid "Power Saver is on, but I did not choose it"
+msgstr "選んでいないのに「省電力」になっている"
+
+#: acfm/ui/help.py:509
+msgid "The battery is low, or a program has asked for it. The page Automation shows the reason. Choose another mode, and it stays."
+msgstr "バッテリー残量が少ないか、プログラムが要求しています。理由は「自動化」ページに表示されます。別のモードを選ぶと、そのまま維持されます。"
+
+#: acfm/ui/help.py:511 acfm/ui/window.py:64
 msgid "The service is not running"
 msgstr "サービスが動作していません"
 
-#: acfm/ui/help.py:444
+#: acfm/ui/help.py:512
 msgid "Press the button in the window. If it does not help, send a problem report: it holds the last messages of the service."
 msgstr "ウィンドウのボタンを押してください。解決しない場合は問題レポートを送ってください。サービスの最新メッセージが含まれます。"
 
-#: acfm/ui/help.py:446
+#: acfm/ui/help.py:514
 msgid "How do I get back to the stock state?"
 msgstr "標準の状態に戻すには？"
 
-#: acfm/ui/help.py:447
+#: acfm/ui/help.py:515
 msgid "About, then Reset. Removing the program also brings everything back."
 msgstr "「情報」から「リセット」を選びます。プログラムを削除してもすべて元に戻ります。"
 
-#: acfm/ui/help.py:458
+#: acfm/ui/help.py:526
 msgid "Pages"
 msgstr "画面"
 
-#: acfm/ui/help.py:469
+#: acfm/ui/help.py:537
 msgid "Questions and problems"
 msgstr "質問と問題"
 
-#: acfm/ui/help.py:512
+#: acfm/ui/help.py:580
 msgid "Tip"
 msgstr "ヒント"
 
-#: acfm/ui/help.py:516
+#: acfm/ui/help.py:584
 msgid "Open this page"
 msgstr "この画面を開く"
 
-#: acfm/ui/journal.py:78 acfm/ui/labels.py:279 acfm/ui/profile_words.py:9
+#: acfm/ui/journal.py:78 acfm/ui/labels.py:287 acfm/ui/profile_words.py:9
 #: acfm/ui/schedule.py:155
 msgid "Mode"
 msgstr "モード"
@@ -1612,734 +1770,761 @@ msgstr "すべての測定値、月ごとの劣化、モードの比較が失わ
 msgid "Clear"
 msgstr "消去"
 
-#: acfm/ui/labels.py:20
+#: acfm/ui/labels.py:19
+msgid "a program"
+msgstr "プログラム"
+
+#: acfm/ui/labels.py:25
+#, python-brace-format
+msgid "{profile}, because the battery is low"
+msgstr "{profile} (バッテリー残量が少ないため)"
+
+#: acfm/ui/labels.py:26
+#, python-brace-format
+msgid "{profile}, asked for by {app}"
+msgstr "{profile} ({app} の要求)"
+
+#: acfm/ui/labels.py:27
 #, python-brace-format
 msgid "{profile}, chosen by you"
 msgstr "{profile}（手動で選択）"
 
-#: acfm/ui/labels.py:21
+#: acfm/ui/labels.py:28
 #, python-brace-format
 msgid "{profile}, because {app} is running"
 msgstr "{profile}（{app} が実行中）"
 
-#: acfm/ui/labels.py:22
+#: acfm/ui/labels.py:29
 #, python-brace-format
 msgid "{profile}, by the schedule"
 msgstr "{profile}(スケジュール)"
 
-#: acfm/ui/labels.py:23
+#: acfm/ui/labels.py:30
 #, python-brace-format
 msgid "{profile}, on mains power"
 msgstr "{profile}（電源接続中）"
 
-#: acfm/ui/labels.py:24
+#: acfm/ui/labels.py:31
 #, python-brace-format
 msgid "{profile}, on battery"
 msgstr "{profile}（バッテリー使用中）"
 
-#: acfm/ui/labels.py:25
+#: acfm/ui/labels.py:32
 msgid "Frequency fixed in the expert section"
 msgstr "「上級者」画面で周波数を固定中"
 
-#: acfm/ui/labels.py:31
+#: acfm/ui/labels.py:39
 msgid "Performance cores"
 msgstr "高性能コア"
 
-#: acfm/ui/labels.py:32
+#: acfm/ui/labels.py:40
 msgid "Efficiency cores"
 msgstr "高効率コア"
 
-#: acfm/ui/labels.py:33
+#: acfm/ui/labels.py:41
 msgid "Low-power cores"
 msgstr "低電力コア"
 
-#: acfm/ui/labels.py:34
+#: acfm/ui/labels.py:42
 msgid "Cores"
 msgstr "コア"
 
-#: acfm/ui/labels.py:38 acfm/ui/scenes.py:365 extension/extension.js:55
+#: acfm/ui/labels.py:46 acfm/ui/scenes.py:365 acfm/ui/settings_art.py:50
+#: extension/extension.js:60
 msgid "GHz"
 msgstr "GHz"
 
-#: acfm/ui/labels.py:52
+#: acfm/ui/labels.py:60
 msgid "MB"
 msgstr "MB"
 
-#: acfm/ui/labels.py:53
+#: acfm/ui/labels.py:61
 msgid "KB"
 msgstr "KB"
 
-#: acfm/ui/labels.py:59
+#: acfm/ui/labels.py:67
 #, python-brace-format
 msgid "{size} nm"
 msgstr "{size} nm"
 
-#: acfm/ui/labels.py:65 acfm/ui/labels.py:72
+#: acfm/ui/labels.py:73 acfm/ui/labels.py:80
 msgid "Frugal, for small desktops"
 msgstr "省電力、小型デスクトップ向け"
 
-#: acfm/ui/labels.py:65 acfm/ui/labels.py:67
+#: acfm/ui/labels.py:73 acfm/ui/labels.py:75
 msgid "Desktop, open for overclocking"
 msgstr "デスクトップ、オーバークロック対応"
 
-#: acfm/ui/labels.py:66
+#: acfm/ui/labels.py:74
 msgid "Desktop, open for overclocking, without graphics"
 msgstr "デスクトップ、オーバークロック対応、グラフィックスなし"
 
-#: acfm/ui/labels.py:68 acfm/ui/labels.py:72
+#: acfm/ui/labels.py:76 acfm/ui/labels.py:80
 msgid "Desktop, without graphics"
 msgstr "デスクトップ、グラフィックスなし"
 
-#: acfm/ui/labels.py:68 acfm/ui/labels.py:69
+#: acfm/ui/labels.py:76 acfm/ui/labels.py:77
 msgid "Workstation"
 msgstr "ワークステーション"
 
-#: acfm/ui/labels.py:71
+#: acfm/ui/labels.py:79
 msgid "Desktop, very large cache"
 msgstr "デスクトップ、大容量キャッシュ"
 
-#: acfm/ui/labels.py:71
+#: acfm/ui/labels.py:79
 msgid "Desktop, strong graphics"
 msgstr "デスクトップ、強力なグラフィックス"
 
-#: acfm/ui/labels.py:73
+#: acfm/ui/labels.py:81
 msgid "Fast desktop"
 msgstr "高速デスクトップ"
 
-#: acfm/ui/labels.py:73
+#: acfm/ui/labels.py:81
 msgid "Chromebooks"
 msgstr "Chromebook"
 
-#: acfm/ui/labels.py:78
+#: acfm/ui/labels.py:86
 msgid "Fast laptops"
 msgstr "高速ノートパソコン"
 
-#: acfm/ui/labels.py:80
+#: acfm/ui/labels.py:88
 msgid "Thin laptops"
 msgstr "薄型ノートパソコン"
 
-#: acfm/ui/labels.py:87
+#: acfm/ui/labels.py:95
 msgid "SSD"
 msgstr "SSD"
 
-#: acfm/ui/labels.py:87
+#: acfm/ui/labels.py:95
 msgid "Disk"
 msgstr "ディスク"
 
-#: acfm/ui/labels.py:88 acfm/ui/labels.py:89
+#: acfm/ui/labels.py:96 acfm/ui/labels.py:97
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-#: acfm/ui/labels.py:89 acfm/ui/labels.py:112
+#: acfm/ui/labels.py:97 acfm/ui/labels.py:120
 msgid "Chipset"
 msgstr "チップセット"
 
-#: acfm/ui/labels.py:90 acfm/ui/labels.py:91
+#: acfm/ui/labels.py:98 acfm/ui/labels.py:99
 msgid "Graphics"
 msgstr "グラフィックス"
 
-#: acfm/ui/labels.py:91 acfm/ui/labels.py:96 acfm/ui/labels.py:127
+#: acfm/ui/labels.py:99 acfm/ui/labels.py:104 acfm/ui/labels.py:135
 msgid "Board"
 msgstr "基板"
 
-#: acfm/ui/labels.py:91 acfm/ui/labels.py:92
+#: acfm/ui/labels.py:99 acfm/ui/labels.py:100
 msgid "Memory"
 msgstr "メモリー"
 
-#: acfm/ui/labels.py:92 acfm/ui/scenes.py:725 acfm/ui/scenes.py:755
+#: acfm/ui/labels.py:100 acfm/ui/scenes.py:725 acfm/ui/scenes.py:755
 msgid "Mains"
 msgstr "電源"
 
-#: acfm/ui/labels.py:92
+#: acfm/ui/labels.py:100
 msgid "USB-C"
 msgstr "USB-C"
 
-#: acfm/ui/labels.py:93
+#: acfm/ui/labels.py:101
 msgid "Network"
 msgstr "ネットワーク"
 
-#: acfm/ui/labels.py:93
+#: acfm/ui/labels.py:101
 msgid "Controller of the laptop"
 msgstr "ノートパソコンのコントローラー"
 
-#: acfm/ui/labels.py:102
+#: acfm/ui/labels.py:110
 #, python-brace-format
 msgid "Power supply, right from {low} to {high} V"
 msgstr "電源ユニット、正常値は {low}～{high} V"
 
-#: acfm/ui/labels.py:105
+#: acfm/ui/labels.py:113
 #, python-brace-format
 msgid "Case fan {number}"
 msgstr "ケースファン {number}"
 
-#: acfm/ui/labels.py:107
+#: acfm/ui/labels.py:115
 msgid "Voltage of the processor"
 msgstr "プロセッサーの電圧"
 
-#: acfm/ui/labels.py:107
+#: acfm/ui/labels.py:115
 msgid "Rises with the load, falls at rest"
 msgstr "負荷で上がり、待機中に下がります"
 
-#: acfm/ui/labels.py:108
+#: acfm/ui/labels.py:116
 msgid "Input and output of the processor (VTT)"
 msgstr "プロセッサーの入出力 (VTT)"
 
-#: acfm/ui/labels.py:108
+#: acfm/ui/labels.py:116
 msgid "Usually about 1.05 V"
 msgstr "通常は約 1.05 V"
 
-#: acfm/ui/labels.py:109 acfm/ui/power.py:51
+#: acfm/ui/labels.py:117 acfm/ui/power.py:51
 msgid "Built-in graphics"
 msgstr "内蔵グラフィックス"
 
-#: acfm/ui/labels.py:109
+#: acfm/ui/labels.py:117
 msgid "Low while the graphics rest"
 msgstr "グラフィックスが休んでいる間は低くなります"
 
-#: acfm/ui/labels.py:110
+#: acfm/ui/labels.py:118
 msgid "Memory controller (System Agent)"
 msgstr "メモリコントローラー(System Agent)"
 
-#: acfm/ui/labels.py:111
+#: acfm/ui/labels.py:119
 msgid "Memory controller and graphics (SoC)"
 msgstr "メモリコントローラーとグラフィックス(SoC)"
 
-#: acfm/ui/labels.py:113
+#: acfm/ui/labels.py:121
 msgid "Memory modules"
 msgstr "メモリーモジュール"
 
-#: acfm/ui/labels.py:113
+#: acfm/ui/labels.py:121
 msgid "DDR3: 1.5 V, DDR4: 1.2 V, DDR5: 1.1 V; more with XMP"
 msgstr "DDR3: 1.5 V、DDR4: 1.2 V、DDR5: 1.1 V。XMP ではさらに高くなります"
 
-#: acfm/ui/labels.py:116 acfm/ui/labels.py:136
+#: acfm/ui/labels.py:124 acfm/ui/labels.py:144
 msgid "Standby 3.3 V"
 msgstr "スタンバイ 3.3 V"
 
-#: acfm/ui/labels.py:116 acfm/ui/labels.py:117 acfm/ui/labels.py:136
+#: acfm/ui/labels.py:124 acfm/ui/labels.py:125 acfm/ui/labels.py:144
 msgid "Works even when the computer is off"
 msgstr "電源を切っていても動作します"
 
-#: acfm/ui/labels.py:117
+#: acfm/ui/labels.py:125
 msgid "Standby 5 V"
 msgstr "スタンバイ 5 V"
 
-#: acfm/ui/labels.py:118 acfm/ui/labels.py:137
+#: acfm/ui/labels.py:126 acfm/ui/labels.py:145
 msgid "Battery of the BIOS"
 msgstr "BIOS の電池"
 
-#: acfm/ui/labels.py:118 acfm/ui/labels.py:137
+#: acfm/ui/labels.py:126 acfm/ui/labels.py:145
 msgid "Change it below about 2.7 V"
 msgstr "約 2.7 V を下回ったら交換してください"
 
-#: acfm/ui/labels.py:119 acfm/ui/labels.py:138
+#: acfm/ui/labels.py:127 acfm/ui/labels.py:146
 msgid "Supply of the sensor chip"
 msgstr "センサーチップの電源"
 
-#: acfm/ui/labels.py:120
+#: acfm/ui/labels.py:128
 msgid "Fan of the processor"
 msgstr "プロセッサーのファン"
 
-#: acfm/ui/labels.py:121
+#: acfm/ui/labels.py:129
 msgid "Second fan of the processor"
 msgstr "プロセッサの 2 番目のファン"
 
-#: acfm/ui/labels.py:122
+#: acfm/ui/labels.py:130
 msgid "Pump of the water cooling"
 msgstr "水冷ポンプ"
 
-#: acfm/ui/labels.py:123
+#: acfm/ui/labels.py:131
 msgid "Fan of the power supply"
 msgstr "電源ユニットのファン"
 
-#: acfm/ui/labels.py:124
+#: acfm/ui/labels.py:132
 msgid "Fan of the chipset"
 msgstr "チップセットのファン"
 
-#: acfm/ui/labels.py:125
+#: acfm/ui/labels.py:133
 msgid "Fan of the voltage regulators"
 msgstr "電圧レギュレーターのファン"
 
-#: acfm/ui/labels.py:126
+#: acfm/ui/labels.py:134
 msgid "Voltage regulators"
 msgstr "電圧レギュレーター"
 
-#: acfm/ui/labels.py:134 acfm/ui/scenes.py:155
+#: acfm/ui/labels.py:142 acfm/ui/scenes.py:155
 #, python-brace-format
 msgid "Core {number}"
 msgstr "コア {number}"
 
-#: acfm/ui/labels.py:139 acfm/ui/labels.py:140
+#: acfm/ui/labels.py:147 acfm/ui/labels.py:148
 msgid "Whole processor"
 msgstr "プロセッサー全体"
 
-#: acfm/ui/labels.py:140
+#: acfm/ui/labels.py:148
 msgid "The value that controls the fan"
 msgstr "ファンの制御に使われる値"
 
-#: acfm/ui/labels.py:141
+#: acfm/ui/labels.py:149
 msgid "Whole drive"
 msgstr "ドライブ全体"
 
-#: acfm/ui/labels.py:146 acfm/ui/labels.py:279 acfm/ui/power.py:511
+#: acfm/ui/labels.py:154 acfm/ui/labels.py:287 acfm/ui/power.py:511
 msgid "Fan"
 msgstr "ファン"
 
-#: acfm/ui/labels.py:162 acfm/ui/labels.py:166
+#: acfm/ui/labels.py:170 acfm/ui/labels.py:174
 msgid "Wh"
 msgstr "Wh"
 
-#: acfm/ui/labels.py:170
+#: acfm/ui/labels.py:178
 msgid "Mon"
 msgstr "月"
 
-#: acfm/ui/labels.py:170
+#: acfm/ui/labels.py:178
 msgid "Tue"
 msgstr "火"
 
-#: acfm/ui/labels.py:170
+#: acfm/ui/labels.py:178
 msgid "Wed"
 msgstr "水"
 
-#: acfm/ui/labels.py:170
+#: acfm/ui/labels.py:178
 msgid "Thu"
 msgstr "木"
 
-#: acfm/ui/labels.py:170
+#: acfm/ui/labels.py:178
 msgid "Fri"
 msgstr "金"
 
-#: acfm/ui/labels.py:170
+#: acfm/ui/labels.py:178
 msgid "Sat"
 msgstr "土"
 
-#: acfm/ui/labels.py:170
+#: acfm/ui/labels.py:178
 msgid "Sun"
 msgstr "日"
 
-#: acfm/ui/labels.py:175
+#: acfm/ui/labels.py:183
 #, python-brace-format
 msgid "{count} s"
 msgstr "{count} 秒"
 
-#: acfm/ui/labels.py:183 extension/extension.js:75
+#: acfm/ui/labels.py:191 extension/extension.js:80
 msgid "The processor is very hot"
 msgstr "プロセッサが非常に高温です"
 
-#: acfm/ui/labels.py:184 extension/extension.js:76
+#: acfm/ui/labels.py:192 extension/extension.js:81
 #, python-brace-format
 msgid "{value}. Check that air can get in and out."
 msgstr "{value}。空気の通り道がふさがれていないか確認してください。"
 
-#: acfm/ui/labels.py:186 extension/extension.js:78
+#: acfm/ui/labels.py:194 extension/extension.js:83
 msgid "The fan has stopped"
 msgstr "ファンが停止しました"
 
-#: acfm/ui/labels.py:187 extension/extension.js:79
+#: acfm/ui/labels.py:195 extension/extension.js:84
 #, python-brace-format
 msgid "The processor is at {value} and the fan does not turn."
 msgstr "プロセッサは {value} ですが、ファンが回っていません。"
 
-#: acfm/ui/labels.py:189 extension/extension.js:84
+#: acfm/ui/labels.py:197 extension/extension.js:89
 #, python-brace-format
 msgid "{now} instead of the usual {usual}."
 msgstr "普段の {usual} に対して {now} です。"
 
-#: acfm/ui/labels.py:192 extension/extension.js:87
+#: acfm/ui/labels.py:200 extension/extension.js:92
 #, python-brace-format
 msgid "Most of it goes to {name}."
 msgstr "最も多く使っているのは {name} です。"
 
-#: acfm/ui/labels.py:193 extension/extension.js:86
+#: acfm/ui/labels.py:201 extension/extension.js:91
 msgid "The battery drains unusually fast"
 msgstr "バッテリーが異常に速く減っています"
 
-#: acfm/ui/labels.py:202 extension/extension.js:64
+#: acfm/ui/labels.py:210 extension/extension.js:69
 #, python-brace-format
 msgid "{minutes} min"
 msgstr "{minutes} 分"
 
-#: acfm/ui/labels.py:204 extension/extension.js:66
+#: acfm/ui/labels.py:212 extension/extension.js:71
 msgid "over 100 h"
 msgstr "100 時間以上"
 
-#: acfm/ui/labels.py:205 extension/extension.js:67
+#: acfm/ui/labels.py:213 extension/extension.js:72
 #, python-brace-format
 msgid "{hours} h {minutes} min"
 msgstr "{hours} 時間 {minutes} 分"
 
-#: acfm/ui/labels.py:213
+#: acfm/ui/labels.py:221
 msgid "On"
 msgstr "オン"
 
-#: acfm/ui/labels.py:213
+#: acfm/ui/labels.py:221
 msgid "Off"
 msgstr "オフ"
 
-#: acfm/ui/labels.py:218
+#: acfm/ui/labels.py:226
 msgid "Charging"
 msgstr "充電中"
 
-#: acfm/ui/labels.py:219
+#: acfm/ui/labels.py:227
 msgid "Discharging"
 msgstr "放電中"
 
-#: acfm/ui/labels.py:220
+#: acfm/ui/labels.py:228
 msgid "Full"
 msgstr "満充電"
 
-#: acfm/ui/labels.py:221
+#: acfm/ui/labels.py:229
 msgid "Not charging"
 msgstr "充電していません"
 
-#: acfm/ui/labels.py:222
+#: acfm/ui/labels.py:230
 msgid "Unknown"
 msgstr "不明"
 
-#: acfm/ui/labels.py:228
+#: acfm/ui/labels.py:236
 msgid "Heat"
 msgstr "発熱"
 
-#: acfm/ui/labels.py:228
+#: acfm/ui/labels.py:236
 msgid "It protects itself from overheating"
 msgstr "過熱から自身を保護しています"
 
-#: acfm/ui/labels.py:229 acfm/ui/power.py:41
+#: acfm/ui/labels.py:237 acfm/ui/power.py:41
 msgid "Lasting power"
 msgstr "持続電力"
 
-#: acfm/ui/labels.py:229
+#: acfm/ui/labels.py:237
 msgid "The limit for long work"
 msgstr "長時間の作業での上限"
 
-#: acfm/ui/labels.py:230 acfm/ui/power.py:42
+#: acfm/ui/labels.py:238 acfm/ui/power.py:42
 msgid "Short-term power"
 msgstr "短時間電力"
 
-#: acfm/ui/labels.py:230
+#: acfm/ui/labels.py:238
 msgid "The limit for the first seconds"
 msgstr "最初の数秒の上限"
 
-#: acfm/ui/labels.py:231
+#: acfm/ui/labels.py:239
 msgid "Power supply of the board"
 msgstr "基板の電源"
 
-#: acfm/ui/labels.py:231
+#: acfm/ui/labels.py:239
 msgid "Current or hot voltage regulators"
 msgstr "電流または電圧レギュレーターの発熱"
 
-#: acfm/ui/labels.py:232
+#: acfm/ui/labels.py:240
 msgid "Several busy cores"
 msgstr "複数のコアが動作中"
 
-#: acfm/ui/labels.py:232
+#: acfm/ui/labels.py:240
 msgid "Normal: the top turbo is for one or two"
 msgstr "正常: 最高ターボは 1～2 コア用"
 
-#: acfm/ui/labels.py:233 acfm/ui/pages.py:295 acfm/ui/profile_words.py:14
-#: acfm/ui/profile_words.py:54 acfm/ui/tools.py:70
+#: acfm/ui/labels.py:241 acfm/ui/pages.py:315 acfm/ui/profile_words.py:15
+#: acfm/ui/profile_words.py:57 acfm/ui/tools.py:70
 msgid "Thermal guard"
 msgstr "過熱保護"
 
-#: acfm/ui/labels.py:233
+#: acfm/ui/labels.py:241
 msgid "Of this program"
 msgstr "このプログラムの保護"
 
-#: acfm/ui/labels.py:234
+#: acfm/ui/labels.py:242
 msgid "Your settings"
 msgstr "ユーザーの設定"
 
-#: acfm/ui/labels.py:234
+#: acfm/ui/labels.py:242
 msgid "Mode, turbo or frequency"
 msgstr "モード、ターボ、周波数"
 
-#: acfm/ui/labels.py:249
+#: acfm/ui/labels.py:257
 msgid "Saving"
 msgstr "省電力"
 
-#: acfm/ui/labels.py:250 acfm/ui/profile_words.py:60
+#: acfm/ui/labels.py:258 acfm/ui/profile_words.py:63
 msgid "Cool"
 msgstr "低温"
 
-#: acfm/ui/labels.py:251 acfm/ui/profile_words.py:60
-#: acfm/ui/profile_words.py:155
+#: acfm/ui/labels.py:259 acfm/ui/profile_words.py:63
+#: acfm/ui/profile_words.py:160
 msgid "Quiet"
 msgstr "静音"
 
-#: acfm/ui/labels.py:253
+#: acfm/ui/labels.py:261
 msgid "Lively"
 msgstr "やや高速"
 
-#: acfm/ui/labels.py:254
+#: acfm/ui/labels.py:262
 msgid "Fast"
 msgstr "高速"
 
-#: acfm/ui/labels.py:255
+#: acfm/ui/labels.py:263
 msgid "Highest power"
 msgstr "最大電力"
 
-#: acfm/ui/labels.py:256
+#: acfm/ui/labels.py:264
 msgid "Own setting of the maker"
 msgstr "メーカー独自の設定"
 
-#: acfm/ui/labels.py:261 acfm/ui/labels.py:267
+#: acfm/ui/labels.py:269 acfm/ui/labels.py:275
 msgid "at rest"
 msgstr "停止中"
 
-#: acfm/ui/labels.py:262
+#: acfm/ui/labels.py:270
 #, python-brace-format
 msgid "{count} rpm"
 msgstr "{count} rpm"
 
-#: acfm/ui/labels.py:267
+#: acfm/ui/labels.py:275
 #, python-brace-format
 msgid "about {value} %"
 msgstr "約 {value} %"
 
-#: acfm/ui/labels.py:279
+#: acfm/ui/labels.py:287
 msgid "Current ceiling"
 msgstr "現在の上限"
 
-#: acfm/ui/labels.py:279
+#: acfm/ui/labels.py:287
 msgid "Frequency range"
 msgstr "周波数範囲"
 
-#: acfm/ui/pages.py:154
+#: acfm/ui/pages.py:157
 #, python-brace-format
 msgid "Limiting to {value} of top speed"
 msgstr "最高速度の {value} に制限中"
 
-#: acfm/ui/pages.py:159
+#: acfm/ui/pages.py:162
 msgid "Turbo: the program decides"
 msgstr "ターボ: プログラムが判断"
 
-#: acfm/ui/pages.py:160
+#: acfm/ui/pages.py:163
 msgid "Turbo: the processor decides"
 msgstr "ターボ: プロセッサーが判断"
 
-#: acfm/ui/pages.py:161
+#: acfm/ui/pages.py:164
 msgid "Turbo is off"
 msgstr "ターボはオフ"
 
-#: acfm/ui/pages.py:168
+#: acfm/ui/pages.py:171
 msgid "Core speed"
 msgstr "コアの速度"
 
-#: acfm/ui/pages.py:168
+#: acfm/ui/pages.py:171
 msgid "Each dot is a core. It moves along the scale as the core speeds up."
 msgstr "点の一つ一つがコアです。速く動くほど右に移ります。"
 
-#: acfm/ui/pages.py:173
+#: acfm/ui/pages.py:176
 msgid "Limits"
 msgstr "制限"
 
-#: acfm/ui/pages.py:173
+#: acfm/ui/pages.py:176
 msgid "They apply in every mode. The thermal guard can go lower."
 msgstr "すべてのモードに適用されます。過熱保護はさらに下げることがあります。"
 
-#: acfm/ui/pages.py:174 acfm/ui/pages.py:207 acfm/ui/power.py:42
-#: acfm/ui/profile_words.py:10 acfm/ui/scenes.py:531 acfm/ui/scenes.py:1093
+#: acfm/ui/pages.py:177 acfm/ui/pages.py:210 acfm/ui/power.py:42
+#: acfm/ui/profile_words.py:10 acfm/ui/scenes.py:531 acfm/ui/scenes.py:1098
 msgid "Turbo boost"
 msgstr "ターボブースト"
 
-#: acfm/ui/pages.py:175 acfm/ui/profile_words.py:70
+#: acfm/ui/pages.py:178 acfm/ui/profile_words.py:73
 msgid "By mode"
 msgstr "モードに従う"
 
-#: acfm/ui/pages.py:175 acfm/ui/profile_words.py:70
+#: acfm/ui/pages.py:178 acfm/ui/profile_words.py:73
 msgid "Always on"
 msgstr "常にオン"
 
-#: acfm/ui/pages.py:175 acfm/ui/profile_words.py:70
+#: acfm/ui/pages.py:178 acfm/ui/profile_words.py:73
 msgid "Always off"
 msgstr "常にオフ"
 
-#: acfm/ui/pages.py:178 acfm/ui/profile_words.py:11
+#: acfm/ui/pages.py:181 acfm/ui/profile_words.py:11
 msgid "Highest frequency"
 msgstr "最高周波数"
 
-#: acfm/ui/pages.py:179 acfm/ui/pages.py:189
+#: acfm/ui/pages.py:182 acfm/ui/pages.py:192
 msgid "Percent of what the processor can do"
 msgstr "プロセッサーの最大値に対する割合"
 
-#: acfm/ui/pages.py:184
+#: acfm/ui/pages.py:187
 msgid "Own limit on battery"
 msgstr "バッテリー使用時の個別の上限"
 
-#: acfm/ui/pages.py:185
+#: acfm/ui/pages.py:188
 msgid "Otherwise the same as above"
 msgstr "設定しない場合は上と同じ"
 
-#: acfm/ui/pages.py:188 acfm/ui/profile_words.py:12
+#: acfm/ui/pages.py:191 acfm/ui/profile_words.py:12
 msgid "Highest frequency on battery"
 msgstr "バッテリー使用時の最高周波数"
 
-#: acfm/ui/pages.py:193 acfm/ui/profile_words.py:13
+#: acfm/ui/pages.py:196 acfm/ui/profile_words.py:14
 msgid "Quick reaction"
 msgstr "すばやい反応"
 
-#: acfm/ui/pages.py:194
+#: acfm/ui/pages.py:197
 msgid "Speeds up at once after waiting for a disk or the network. Only on mains power."
 msgstr "ディスクやネットワークの待機後すぐに加速します。電源接続時のみ。"
 
-#: acfm/ui/pages.py:200 acfm/ui/window.py:53 acfm/ui/window.py:55
-#: acfm/ui/window.py:59 acfm/ui/window.py:248
+#: acfm/ui/pages.py:203 acfm/ui/window.py:52 acfm/ui/window.py:54
+#: acfm/ui/window.py:58 acfm/ui/window.py:242
 msgid "Details"
 msgstr "詳細"
 
-#: acfm/ui/pages.py:203 acfm/ui/power.py:49
+#: acfm/ui/pages.py:206 acfm/ui/power.py:49
 msgid "Cores and threads"
 msgstr "コアとスレッド"
 
-#: acfm/ui/pages.py:204
+#: acfm/ui/pages.py:207
 msgid "Kernel driver"
 msgstr "カーネルドライバー"
 
-#: acfm/ui/pages.py:205 acfm/ui/power.py:43
+#: acfm/ui/pages.py:208 acfm/ui/power.py:43
 msgid "Governor"
 msgstr "ガバナー"
 
-#: acfm/ui/pages.py:206
+#: acfm/ui/pages.py:209
 msgid "Energy preference"
 msgstr "電力設定 (EPP)"
 
-#: acfm/ui/pages.py:208 acfm/ui/power.py:52
+#: acfm/ui/pages.py:211 acfm/ui/power.py:52
 msgid "Critical temperature"
 msgstr "限界温度"
 
-#: acfm/ui/pages.py:213
+#: acfm/ui/pages.py:216
 msgid "What holds the processor back"
 msgstr "プロセッサーを制限しているもの"
 
-#: acfm/ui/pages.py:214
+#: acfm/ui/pages.py:217
 msgid "Why it does not run at its top speed under load. The strips show when, the percent how much of the busy time."
 msgstr "負荷時に最高速度で動作しない理由です。帯は発生した時刻、パーセントは負荷時間に占める割合を示します。"
 
-#: acfm/ui/pages.py:218
+#: acfm/ui/pages.py:221
 msgid "Load by core"
 msgstr "コアごとの負荷"
 
-#: acfm/ui/pages.py:218
+#: acfm/ui/pages.py:221
 msgid "The last minutes, from cold to hot."
 msgstr "直近の数分間です。明るいほど負荷が高くなります。"
 
-#: acfm/ui/pages.py:237 acfm/ui/profile_art.py:314 acfm/ui/profile_words.py:84
-#: acfm/ui/profile_words.py:94
+#: acfm/ui/pages.py:240 acfm/ui/profile_art.py:317 acfm/ui/profile_words.py:89
+#: acfm/ui/profile_words.py:99
 msgid "None"
 msgstr "なし"
 
-#: acfm/ui/pages.py:266
+#: acfm/ui/pages.py:271
 msgid "What decides the mode"
 msgstr "モードの決まり方"
 
-#: acfm/ui/pages.py:267
-msgid "The bright line is in force now. A listed program comes first."
-msgstr "明るい線が現在有効なルールです。リストのプログラムが優先されます。"
+#: acfm/ui/pages.py:272
+msgid "The bright line is in force now. The higher a reason stands, the more it counts."
+msgstr "明るい線が現在有効です。上にある理由ほど優先されます。"
 
-#: acfm/ui/pages.py:270
+#: acfm/ui/pages.py:275
 msgid "These rules are waiting"
 msgstr "これらのルールは待機中です"
 
-#: acfm/ui/pages.py:271
+#: acfm/ui/pages.py:276
 msgid "You chose a mode yourself, so it stays the same on mains and on battery."
 msgstr "モードを手動で選んだため、電源でもバッテリーでも同じモードのままです。"
 
-#: acfm/ui/pages.py:273
+#: acfm/ui/pages.py:278
 msgid "Switch to Automatic"
 msgstr "自動に切り替える"
 
-#: acfm/ui/pages.py:282
+#: acfm/ui/pages.py:287
 msgid "All these settings in one file: for another computer, for later, or for others. You always see what would change before a profile is used."
 msgstr "これらの設定をすべて一つのファイルに。別のコンピューター用、あとで使うため、ほかの人のために。使う前に、何が変わるかを必ず確認できます。"
 
-#: acfm/ui/pages.py:288
+#: acfm/ui/pages.py:293
 msgid "Automatic mode"
 msgstr "自動モード"
 
-#: acfm/ui/pages.py:288
+#: acfm/ui/pages.py:293
 msgid "Used when the mode is set to Automatic."
 msgstr "モードが「自動」のときに使われます。"
 
-#: acfm/ui/pages.py:289 acfm/ui/profile_words.py:9 acfm/ui/scenes.py:826
-#: extension/extension.js:352
+#: acfm/ui/pages.py:294 acfm/ui/profile_words.py:9 acfm/ui/scenes.py:831
+#: extension/extension.js:357
 msgid "On mains power"
 msgstr "電源接続時"
 
-#: acfm/ui/pages.py:290 acfm/ui/profile_words.py:10 acfm/ui/scenes.py:827
+#: acfm/ui/pages.py:295 acfm/ui/profile_words.py:10 acfm/ui/scenes.py:832
 msgid "On battery"
 msgstr "バッテリー使用時"
 
-#: acfm/ui/pages.py:296
+#: acfm/ui/pages.py:299 acfm/ui/profile_words.py:13
+msgid "Power Saver at a low battery"
+msgstr "残量が少ないときに省電力"
+
+#: acfm/ui/pages.py:300
+msgid "In every mode. A mode that you choose after that stays."
+msgstr "どのモードでも働きます。その後に選んだモードは維持されます。"
+
+#: acfm/ui/pages.py:304
+msgid "At this charge or less, %"
+msgstr "この残量以下で、%"
+
+#: acfm/ui/pages.py:316
 msgid "Lowers the frequency step by step while the processor stays too hot. Works even when this window is closed."
 msgstr "プロセッサーが熱すぎる間、周波数を段階的に下げます。このウィンドウを閉じていても動作します。"
 
-#: acfm/ui/pages.py:298
+#: acfm/ui/pages.py:318
 msgid "Protect from overheating"
 msgstr "過熱から保護する"
 
-#: acfm/ui/pages.py:303 acfm/ui/profile_words.py:14
+#: acfm/ui/pages.py:323 acfm/ui/profile_words.py:15
 msgid "Own temperature limit"
 msgstr "温度の上限を自分で決める"
 
-#: acfm/ui/pages.py:306
+#: acfm/ui/pages.py:326
 msgid "Limit, °C"
 msgstr "上限 (°C)"
 
-#: acfm/ui/pages.py:312 acfm/ui/power.py:509 acfm/ui/profile_words.py:15
-#: acfm/ui/profile_words.py:54
+#: acfm/ui/pages.py:332 acfm/ui/power.py:509 acfm/ui/profile_words.py:16
+#: acfm/ui/profile_words.py:57
 msgid "Programs"
 msgstr "プログラム"
 
-#: acfm/ui/pages.py:313
+#: acfm/ui/pages.py:333
 msgid "Automatic mode switches to Performance while one of them is running."
 msgstr "いずれかの実行中は、自動モードが「パフォーマンス」に切り替わります。"
 
-#: acfm/ui/pages.py:314 acfm/ui/profile_words.py:15
+#: acfm/ui/pages.py:334 acfm/ui/profile_words.py:16
 msgid "Watch for programs"
 msgstr "プログラムを監視する"
 
-#: acfm/ui/pages.py:318
+#: acfm/ui/pages.py:338
 msgid "Add a process name"
 msgstr "プロセス名を追加"
 
-#: acfm/ui/pages.py:324 acfm/ui/profile_words.py:17 acfm/ui/profile_words.py:55
+#: acfm/ui/pages.py:344 acfm/ui/profile_words.py:18 acfm/ui/profile_words.py:58
 msgid "Warnings"
 msgstr "警告"
 
-#: acfm/ui/pages.py:325
+#: acfm/ui/pages.py:345
 msgid "As a notification of the desktop, also when this window is closed."
 msgstr "デスクトップの通知で知らせます。このウィンドウを閉じていても届きます。"
 
-#: acfm/ui/pages.py:328 acfm/ui/profile_words.py:92
+#: acfm/ui/pages.py:348 acfm/ui/profile_words.py:97
 msgid "Too hot"
 msgstr "高温"
 
-#: acfm/ui/pages.py:328
+#: acfm/ui/pages.py:348
 msgid "Just below the critical temperature"
 msgstr "危険温度の直前"
 
-#: acfm/ui/pages.py:329 acfm/ui/profile_words.py:92
+#: acfm/ui/pages.py:349 acfm/ui/profile_words.py:97
 msgid "Fan has stopped"
 msgstr "ファンの停止"
 
-#: acfm/ui/pages.py:329
+#: acfm/ui/pages.py:349
 msgid "Although the processor is warm"
 msgstr "プロセッサが温かいのに停止"
 
-#: acfm/ui/pages.py:330 acfm/ui/profile_words.py:93
+#: acfm/ui/pages.py:350 acfm/ui/profile_words.py:98
 msgid "Battery drains fast"
 msgstr "バッテリーの急な消耗"
 
-#: acfm/ui/pages.py:331
+#: acfm/ui/pages.py:351
 msgid "Much more than usual on this computer, for five minutes"
 msgstr "このコンピューターの普段より大幅に多い状態が 5 分間続いたとき"
 
-#: acfm/ui/pages.py:384
+#: acfm/ui/pages.py:418
 #, python-brace-format
 msgid "Starts at {value}"
 msgstr "{value} で作動"
 
-#: acfm/ui/pages.py:398
+#: acfm/ui/pages.py:432
 #, python-brace-format
 msgid "Remove {name}"
 msgstr "{name} を削除"
@@ -2608,7 +2793,7 @@ msgstr "機種によっては、ファンが一度回ると表示されます。
 msgid "Mode of the maker"
 msgstr "メーカーのモード"
 
-#: acfm/ui/power.py:370 acfm/ui/profile_words.py:59
+#: acfm/ui/power.py:370 acfm/ui/profile_words.py:62
 msgid "Follows the mode"
 msgstr "モードに従う"
 
@@ -2676,7 +2861,7 @@ msgstr "オフ"
 msgid "on"
 msgstr "オン"
 
-#: acfm/ui/profile_art.py:49 acfm/ui/profile_words.py:82
+#: acfm/ui/profile_art.py:49 acfm/ui/profile_words.py:87
 #, python-brace-format
 msgid "up to {value} %"
 msgstr "{value} % まで"
@@ -2694,246 +2879,259 @@ msgstr "プログラムなし"
 msgid "With the profile"
 msgstr "プロファイル適用後"
 
-#: acfm/ui/profile_words.py:13
+#: acfm/ui/profile_words.py:14
 msgid "Cooling mode of the maker"
 msgstr "メーカーの冷却モード"
 
-#: acfm/ui/profile_words.py:16 acfm/ui/profile_words.py:55
+#: acfm/ui/profile_words.py:17 acfm/ui/profile_words.py:58
 msgid "Charge limit"
 msgstr "充電の上限"
 
-#: acfm/ui/profile_words.py:16 acfm/ui/profile_words.py:54
+#: acfm/ui/profile_words.py:17 acfm/ui/profile_words.py:57
 #: acfm/ui/schedule.py:81
 msgid "Schedule"
 msgstr "スケジュール"
 
-#: acfm/ui/profile_words.py:23
+#: acfm/ui/profile_words.py:24
 msgid "Automatic follows the rules below. Any other mode stays on until you change it."
 msgstr "自動は下の規則に従います。ほかのモードは、変更するまでそのままです。"
 
-#: acfm/ui/profile_words.py:25
+#: acfm/ui/profile_words.py:26
 msgid "The mode that Automatic takes while the computer is plugged in."
 msgstr "電源接続時に自動が使うモードです。"
 
-#: acfm/ui/profile_words.py:26
+#: acfm/ui/profile_words.py:27
 msgid "The mode that Automatic takes while the computer runs on its battery."
 msgstr "バッテリー使用時に自動が使うモードです。"
 
-#: acfm/ui/profile_words.py:28
+#: acfm/ui/profile_words.py:29
 msgid "With turbo the processor runs above its normal speed for a while. Without it the computer is cooler and quieter, but slower in heavy work."
 msgstr "ターボがあると、しばらくの間プロセッサーが通常より速く動きます。ないと、涼しく静かですが、重い作業は遅くなります。"
 
-#: acfm/ui/profile_words.py:30
+#: acfm/ui/profile_words.py:31
 msgid "The processor never runs faster than this share of its highest frequency. Lower means cooler and slower, in every mode."
 msgstr "プロセッサーは最高周波数のこの割合を超えません。低いほど、どのモードでも涼しく遅くなります。"
 
-#: acfm/ui/profile_words.py:32
+#: acfm/ui/profile_words.py:33
 msgid "The same limit while the computer runs on its battery."
 msgstr "バッテリーで動いている間の同じ上限です。"
 
-#: acfm/ui/profile_words.py:33
+#: acfm/ui/profile_words.py:34
+msgid "At this charge or less the computer saves energy, whichever mode is set. A mode that you choose after that stays."
+msgstr "この残量以下では、どのモードでも電力を節約します。その後に選んだモードは維持されます。"
+
+#: acfm/ui/profile_words.py:36
 msgid "Whether the processor itself or the program decides when turbo goes on."
 msgstr "ターボを使う時をプロセッサー自身が決めるか、プログラムが決めるか。"
 
-#: acfm/ui/profile_words.py:35
+#: acfm/ui/profile_words.py:38
 msgid "How the maker's own control handles fans and power. Quiet modes let the computer get warmer."
 msgstr "メーカーの制御がファンと電力をどう扱うか。静かなモードでは温度が上がりやすくなります。"
 
-#: acfm/ui/profile_words.py:37
+#: acfm/ui/profile_words.py:40
 msgid "After waiting for a disk or the network the processor speeds up sooner. Uses a little more power, only on mains."
 msgstr "ディスクやネットワークを待ったあと、プロセッサーが早く加速します。電力を少し多く使います。電源接続時のみ。"
 
-#: acfm/ui/profile_words.py:39
+#: acfm/ui/profile_words.py:42
 msgid "Lowers the frequency step by step when the processor gets too hot."
 msgstr "プロセッサーが熱くなりすぎると、周波数を段階的に下げます。"
 
-#: acfm/ui/profile_words.py:40
+#: acfm/ui/profile_words.py:43
 msgid "The temperature at which the thermal guard begins to work."
 msgstr "過熱保護が働き始める温度です。"
 
-#: acfm/ui/profile_words.py:41
+#: acfm/ui/profile_words.py:44
 msgid "Automatic switches to Performance while a program of the list runs."
 msgstr "一覧のプログラムが動いている間、自動はパフォーマンスに切り替えます。"
 
-#: acfm/ui/profile_words.py:42
+#: acfm/ui/profile_words.py:45
 msgid "The list of programs for which Automatic switches to Performance."
 msgstr "自動がパフォーマンスに切り替えるプログラムの一覧です。"
 
-#: acfm/ui/profile_words.py:43
+#: acfm/ui/profile_words.py:46
 msgid "Charging stops here, so that the battery lasts for more years. One charge then lasts for less time."
 msgstr "ここで充電を止めるので、バッテリーが長年もちます。その分、一回の充電で使える時間は短くなります。"
 
-#: acfm/ui/profile_words.py:45
+#: acfm/ui/profile_words.py:48
 msgid "Times of the day at which Automatic takes a mode of its own."
 msgstr "自動が専用のモードを使う時間帯です。"
 
-#: acfm/ui/profile_words.py:46
+#: acfm/ui/profile_words.py:49
 msgid "Notifications about heat, a stopped fan and a battery that drains fast."
 msgstr "過熱、ファンの停止、バッテリーの急な消耗を通知します。"
 
-#: acfm/ui/profile_words.py:53
+#: acfm/ui/profile_words.py:56
 msgid "Modes on mains and on battery"
 msgstr "電源接続時とバッテリー使用時のモード"
 
-#: acfm/ui/profile_words.py:53
+#: acfm/ui/profile_words.py:56
 msgid "Speed, turbo and cooling mode"
 msgstr "速度、ターボ、冷却モード"
 
-#: acfm/ui/profile_words.py:59
+#: acfm/ui/profile_words.py:62
 msgid "Not touched"
 msgstr "変更しない"
 
-#: acfm/ui/profile_words.py:60
+#: acfm/ui/profile_words.py:63
 msgid "Low power"
 msgstr "低電力"
 
-#: acfm/ui/profile_words.py:61
+#: acfm/ui/profile_words.py:64
 msgid "Balanced, faster"
 msgstr "バランス（速め）"
 
-#: acfm/ui/profile_words.py:62
+#: acfm/ui/profile_words.py:65
 msgid "Most power"
 msgstr "最大電力"
 
-#: acfm/ui/profile_words.py:74
+#: acfm/ui/profile_words.py:77
 msgid "As on mains"
 msgstr "電源接続時と同じ"
 
-#: acfm/ui/profile_words.py:76
+#: acfm/ui/profile_words.py:79
+#, python-brace-format
+msgid "at {value} % or less"
+msgstr "{value} % 以下"
+
+#: acfm/ui/profile_words.py:79
+msgid "Never"
+msgstr "しない"
+
+#: acfm/ui/profile_words.py:81
 msgid "The processor"
 msgstr "プロセッサー"
 
-#: acfm/ui/profile_words.py:76
+#: acfm/ui/profile_words.py:81
 msgid "The program"
 msgstr "プログラム"
 
-#: acfm/ui/profile_words.py:80
+#: acfm/ui/profile_words.py:85
 msgid "Chosen by the program"
 msgstr "プログラムが選択"
 
-#: acfm/ui/profile_words.py:82
+#: acfm/ui/profile_words.py:87
 msgid "Full charge"
 msgstr "満充電"
 
-#: acfm/ui/profile_words.py:90
+#: acfm/ui/profile_words.py:95
 msgid "Empty"
 msgstr "なし"
 
-#: acfm/ui/profile_words.py:100
+#: acfm/ui/profile_words.py:105
 msgid "This computer does not allow a charge limit."
 msgstr "このコンピューターでは充電の上限を設定できません。"
 
-#: acfm/ui/profile_words.py:101
+#: acfm/ui/profile_words.py:106
 msgid "This computer has no battery."
 msgstr "このコンピューターにはバッテリーがありません。"
 
-#: acfm/ui/profile_words.py:102
+#: acfm/ui/profile_words.py:107
 msgid "This processor has no turbo that can be switched."
 msgstr "このプロセッサーには切り替えられるターボがありません。"
 
-#: acfm/ui/profile_words.py:103
+#: acfm/ui/profile_words.py:108
 msgid "This computer has no cooling mode of that name."
 msgstr "このコンピューターにはその名前の冷却モードがありません。"
 
-#: acfm/ui/profile_words.py:104
+#: acfm/ui/profile_words.py:109
 msgid "Above the critical temperature of this processor. The present limit stays."
 msgstr "このプロセッサーの限界温度を超えています。現在の上限を保ちます。"
 
-#: acfm/ui/profile_words.py:111
+#: acfm/ui/profile_words.py:116
 msgid "The profile switches the thermal guard off. The processor then protects itself only at its critical temperature."
 msgstr "このプロファイルは過熱保護を切ります。その場合、プロセッサーは限界温度になって初めて自分を保護します。"
 
-#: acfm/ui/profile_words.py:113
+#: acfm/ui/profile_words.py:118
 msgid "The thermal guard would begin later than now, so the processor may get hotter."
 msgstr "過熱保護が今より遅く始まるため、プロセッサーの温度が上がる可能性があります。"
 
-#: acfm/ui/profile_words.py:115
+#: acfm/ui/profile_words.py:120
 msgid "The processor would be limited to less than half of its speed. The computer may feel slow."
 msgstr "プロセッサーの速度が半分未満に制限されます。コンピューターが遅く感じられることがあります。"
 
-#: acfm/ui/profile_words.py:117
+#: acfm/ui/profile_words.py:122
 msgid "You would no longer be warned about overheating."
 msgstr "過熱の警告が出なくなります。"
 
-#: acfm/ui/profile_words.py:124
+#: acfm/ui/profile_words.py:129
 msgid "The program finds this by itself."
 msgstr "プログラムが自動で判断します。"
 
-#: acfm/ui/profile_words.py:125
+#: acfm/ui/profile_words.py:130
 msgid "Set by the mode."
 msgstr "モードが決めます。"
 
-#: acfm/ui/profile_words.py:126
+#: acfm/ui/profile_words.py:131
 msgid "Used only on mains, to save the battery."
 msgstr "バッテリー節約のため、電源接続時だけ使います。"
 
-#: acfm/ui/profile_words.py:127
+#: acfm/ui/profile_words.py:132
 msgid "The program keeps the cooling mode that you choose with the Fn key."
 msgstr "Fn キーで選んだ冷却モードをそのまま保ちます。"
 
-#: acfm/ui/profile_words.py:128
+#: acfm/ui/profile_words.py:133
 msgid "The processor chooses its lowest frequency itself. A higher one would only heat it."
 msgstr "最低周波数はプロセッサー自身が決めます。高くしても熱くなるだけです。"
 
-#: acfm/ui/profile_words.py:130
+#: acfm/ui/profile_words.py:135
 msgid "This computer does not let programs limit the frequency."
 msgstr "このコンピューターではプログラムが周波数を制限できません。"
 
-#: acfm/ui/profile_words.py:136
+#: acfm/ui/profile_words.py:141
 #, python-brace-format
 msgid "In the file: {frequency}. For your processor this is {percent}."
 msgstr "ファイルの値: {frequency}。お使いのプロセッサーでは {percent} です。"
 
-#: acfm/ui/profile_words.py:142
+#: acfm/ui/profile_words.py:147
 msgid "The file is too large for a profile."
 msgstr "プロファイルとしてはファイルが大きすぎます。"
 
-#: acfm/ui/profile_words.py:143
+#: acfm/ui/profile_words.py:148
 msgid "The file is not a text file."
 msgstr "テキストファイルではありません。"
 
-#: acfm/ui/profile_words.py:144
+#: acfm/ui/profile_words.py:149
 msgid "This is not a profile of auto-cpufreq mod or auto-cpufreq."
 msgstr "auto-cpufreq mod または auto-cpufreq のプロファイルではありません。"
 
-#: acfm/ui/profile_words.py:145
+#: acfm/ui/profile_words.py:150
 msgid "The profile was made by a newer version. Update the program first."
 msgstr "新しいバージョンで作られたプロファイルです。先にプログラムを更新してください。"
 
-#: acfm/ui/profile_words.py:146
+#: acfm/ui/profile_words.py:151
 msgid "The profile has no setting that this program knows."
 msgstr "このプログラムが知っている設定がありません。"
 
-#: acfm/ui/profile_words.py:147
+#: acfm/ui/profile_words.py:152
 #, python-brace-format
 msgid "The profile has a value that is not allowed: {detail}"
 msgstr "許可されていない値があります: {detail}"
 
-#: acfm/ui/profile_words.py:155
+#: acfm/ui/profile_words.py:160
 msgid "No turbo and little heat, so the fan rests. For reading and for the night."
 msgstr "ターボなしで発熱が少なく、ファンが休みます。読書や夜に。"
 
-#: acfm/ui/profile_words.py:157
+#: acfm/ui/profile_words.py:162
 msgid "Games"
 msgstr "ゲーム"
 
-#: acfm/ui/profile_words.py:157
+#: acfm/ui/profile_words.py:162
 msgid "Full speed on mains. The fan may get loud."
 msgstr "電源接続時は最高速度。ファンの音が大きくなることがあります。"
 
-#: acfm/ui/profile_words.py:158
+#: acfm/ui/profile_words.py:163
 msgid "On the road"
 msgstr "外出先"
 
-#: acfm/ui/profile_words.py:158
+#: acfm/ui/profile_words.py:163
 msgid "On battery: Power Saver and speed up to 70 %."
 msgstr "バッテリー使用時: 省電力、速度は 70 % まで。"
 
-#: acfm/ui/profile_words.py:163
+#: acfm/ui/profile_words.py:168
 msgid "Another person made this profile for another computer. It can make yours slower, hotter or louder, or shorten the time on battery. The program checks the values, but cannot know whether they suit your computer. The authors of the program are not liable for the results."
 msgstr "このプロファイルは、別の人が別のコンピューター用に作ったものです。お使いのコンピューターが遅く、熱く、うるさくなったり、バッテリーの時間が短くなったりすることがあります。プログラムは値を検査しますが、お使いのコンピューターに合うかどうかは分かりません。プログラムの作者は結果に責任を負いません。"
 
-#: acfm/ui/profile_words.py:170
+#: acfm/ui/profile_words.py:175
 msgid "I have looked at the changes and take full responsibility for using this profile on my computer"
 msgstr "変更内容を確認しました。自分のコンピューターでこのプロファイルを使う全責任を負います"
 
@@ -2993,7 +3191,7 @@ msgstr "プロファイルを開く"
 msgid "This file cannot be used"
 msgstr "このファイルは使えません"
 
-#: acfm/ui/profiles.py:176 acfm/ui/profiles.py:467 acfm/ui/window.py:231
+#: acfm/ui/profiles.py:176 acfm/ui/profiles.py:467 acfm/ui/window.py:225
 msgid "Close"
 msgstr "閉じる"
 
@@ -3139,8 +3337,8 @@ msgstr "コピーしました"
 msgid "The page holds only the beginning. The whole report is copied: paste it there with Ctrl+V."
 msgstr "ページには冒頭だけが入ります。全体をコピーしたので、Ctrl+V で貼り付けてください。"
 
-#: acfm/ui/scenes.py:124 acfm/ui/scenes.py:363 acfm/ui/scenes.py:1091
-#: acfm/ui/tools.py:293 acfm/ui/window.py:398
+#: acfm/ui/scenes.py:124 acfm/ui/scenes.py:363 acfm/ui/scenes.py:1096
+#: acfm/ui/settings.py:343 acfm/ui/tools.py:293
 msgid "CPU load"
 msgstr "プロセッサーの負荷"
 
@@ -3156,8 +3354,8 @@ msgstr "過熱保護が周波数を制限しています"
 msgid "The thermal guard is off"
 msgstr "過熱保護はオフです"
 
-#: acfm/ui/scenes.py:188 acfm/ui/scenes.py:364 acfm/ui/tools.py:294
-#: acfm/ui/window.py:397 extension/extension.js:216
+#: acfm/ui/scenes.py:188 acfm/ui/scenes.py:364 acfm/ui/settings.py:342
+#: acfm/ui/tools.py:294 extension/extension.js:221
 msgid "Frequency"
 msgstr "周波数"
 
@@ -3180,7 +3378,7 @@ msgstr "{count} 分前"
 msgid "{count} s ago"
 msgstr "{count} 秒前"
 
-#: acfm/ui/scenes.py:546 acfm/ui/scenes.py:954
+#: acfm/ui/scenes.py:546 acfm/ui/scenes.py:959
 #, python-brace-format
 msgid "base {value}"
 msgstr "ベース {value}"
@@ -3198,94 +3396,102 @@ msgstr "現在: 制限はありません"
 msgid "{value} Wh used since the window was opened"
 msgstr "ウィンドウを開いてから {value} Wh 使用"
 
-#: acfm/ui/scenes.py:822
+#: acfm/ui/scenes.py:821
+msgid "Another program asks for it"
+msgstr "ほかのプログラムの要求"
+
+#: acfm/ui/scenes.py:823 extension/extension.js:44
+msgid "Battery is low"
+msgstr "バッテリー残量が少ない"
+
+#: acfm/ui/scenes.py:827
 msgid "A listed program runs"
 msgstr "リストのプログラムが実行中"
 
-#: acfm/ui/scenes.py:824
+#: acfm/ui/scenes.py:829
 msgid "Time of the schedule"
 msgstr "スケジュールの時間"
 
-#: acfm/ui/scenes.py:946 acfm/ui/usage.py:235 acfm/ui/usage.py:237
+#: acfm/ui/scenes.py:951 acfm/ui/usage.py:235 acfm/ui/usage.py:237
 #, python-brace-format
 msgid "now {value}"
 msgstr "現在 {value}"
 
-#: acfm/ui/scenes.py:1006
+#: acfm/ui/scenes.py:1011
 msgid "miscalculated"
 msgstr "計算エラー"
 
-#: acfm/ui/scenes.py:1020
+#: acfm/ui/scenes.py:1025
 msgid "Work and speed over a few seconds"
 msgstr "数秒間の作業と速度"
 
-#: acfm/ui/scenes.py:1054
+#: acfm/ui/scenes.py:1059
 msgid "work"
 msgstr "作業"
 
-#: acfm/ui/scenes.py:1054
+#: acfm/ui/scenes.py:1059
 msgid "speed"
 msgstr "速度"
 
-#: acfm/ui/scenes.py:1109
+#: acfm/ui/scenes.py:1114
 msgid "turbo from here"
 msgstr "ここからターボ"
 
-#: acfm/ui/scenes.py:1147
+#: acfm/ui/scenes.py:1152
 msgid "Short task"
 msgstr "短い作業"
 
-#: acfm/ui/scenes.py:1147 acfm/ui/scenes.py:1149 acfm/ui/scenes.py:1150
+#: acfm/ui/scenes.py:1152 acfm/ui/scenes.py:1154 acfm/ui/scenes.py:1155
 msgid "less is better"
 msgstr "少ないほど良い"
 
-#: acfm/ui/scenes.py:1147
+#: acfm/ui/scenes.py:1152
 msgid "ms"
 msgstr "ミリ秒"
 
-#: acfm/ui/scenes.py:1148
+#: acfm/ui/scenes.py:1153
 msgid "Long work"
 msgstr "長い作業"
 
-#: acfm/ui/scenes.py:1148
+#: acfm/ui/scenes.py:1153
 msgid "more is better"
 msgstr "多いほど良い"
 
-#: acfm/ui/scenes.py:1148
+#: acfm/ui/scenes.py:1153
 msgid "tasks/s"
 msgstr "件/秒"
 
-#: acfm/ui/scenes.py:1149
+#: acfm/ui/scenes.py:1154
 msgid "Energy for the same work"
 msgstr "同じ作業のエネルギー"
 
-#: acfm/ui/scenes.py:1149
+#: acfm/ui/scenes.py:1154
 msgid "mJ"
 msgstr "mJ"
 
-#: acfm/ui/scenes.py:1150
+#: acfm/ui/scenes.py:1155
 msgid "Highest temperature"
 msgstr "最高温度"
 
-#: acfm/ui/scenes.py:1359
+#: acfm/ui/scenes.py:1364
 #, python-brace-format
 msgid "guard {value}"
 msgstr "保護 {value}"
 
-#: acfm/ui/scenes.py:1360
+#: acfm/ui/scenes.py:1365
 #, python-brace-format
 msgid "hottest so far {value}"
 msgstr "これまでの最高 {value}"
 
-#: acfm/ui/scenes.py:1377
+#: acfm/ui/scenes.py:1382
 msgid "No fan sensor"
 msgstr "ファンセンサーなし"
 
-#: acfm/ui/scenes.py:1385
+#: acfm/ui/scenes.py:1390
 msgid "quieter and cooler"
 msgstr "静かで低温"
 
-#: acfm/ui/scenes.py:1386
+#: acfm/ui/scenes.py:1391
 msgid "faster and louder"
 msgstr "高速で騒がしい"
 
@@ -3336,6 +3542,168 @@ msgstr "電源接続時のみ"
 #: acfm/ui/schedule.py:164
 msgid "Remove this time"
 msgstr "この時間を削除"
+
+#: acfm/ui/settings.py:44
+msgid "Appearance"
+msgstr "外観"
+
+#: acfm/ui/settings.py:45
+msgid "Readings"
+msgstr "測定値"
+
+#: acfm/ui/settings.py:49
+msgid "Processor and battery"
+msgstr "プロセッサーとバッテリー"
+
+#: acfm/ui/settings.py:61
+msgid "Find a setting"
+msgstr "設定を検索"
+
+#: acfm/ui/settings.py:127
+msgid "Nothing found"
+msgstr "見つかりません"
+
+#: acfm/ui/settings.py:213
+msgid "Language"
+msgstr "言語"
+
+#: acfm/ui/settings.py:213
+msgid "For the window, the help and the widget"
+msgstr "ウィンドウ、ヘルプ、ウィジェットに適用"
+
+#: acfm/ui/settings.py:214 acfm/ui/settings.py:225
+msgid "Same as the system"
+msgstr "システムに合わせる"
+
+#: acfm/ui/settings.py:223
+msgid "Style"
+msgstr "スタイル"
+
+#: acfm/ui/settings.py:223
+msgid "Light or dark window"
+msgstr "明るいまたは暗いウィンドウ"
+
+#: acfm/ui/settings.py:225
+msgid "Light"
+msgstr "ライト"
+
+#: acfm/ui/settings.py:225
+msgid "Dark"
+msgstr "ダーク"
+
+#: acfm/ui/settings.py:237
+msgid "Window opacity"
+msgstr "ウィンドウの不透明度"
+
+#: acfm/ui/settings.py:237
+msgid "With less than 100 % the desktop shines through"
+msgstr "100 % 未満ではデスクトップが透けて見えます"
+
+#: acfm/ui/settings.py:242
+msgid "System colour"
+msgstr "システムの色"
+
+#: acfm/ui/settings.py:242
+msgid "Aurora"
+msgstr "オーロラ"
+
+#: acfm/ui/settings.py:242
+msgid "Ruby"
+msgstr "ルビー"
+
+#: acfm/ui/settings.py:243
+msgid "Emerald"
+msgstr "エメラルド"
+
+#: acfm/ui/settings.py:243
+msgid "Amber"
+msgstr "アンバー"
+
+#: acfm/ui/settings.py:245
+msgid "Palette"
+msgstr "パレット"
+
+#: acfm/ui/settings.py:303
+msgid "Refresh every, seconds"
+msgstr "更新間隔（秒）"
+
+#: acfm/ui/settings.py:304
+msgid "More often shows short peaks, less often uses less energy"
+msgstr "頻繁にすると短いピークが見え、間隔を長くすると消費電力が減ります"
+
+#: acfm/ui/settings.py:315
+msgid "Only for this window. The service watches the temperature every two seconds, also when the window is closed."
+msgstr "このウィンドウだけの設定です。サービスはウィンドウを閉じていても 2 秒ごとに温度を確認します。"
+
+#: acfm/ui/settings.py:327
+msgid "Show in the top bar"
+msgstr "トップバーに表示"
+
+#: acfm/ui/settings.py:328
+msgid "Without it the tile in the quick settings stays"
+msgstr "オフにしてもクイック設定のタイルは残ります"
+
+#: acfm/ui/settings.py:331
+msgid "Position"
+msgstr "位置"
+
+#: acfm/ui/settings.py:331
+msgid "Where in the top bar"
+msgstr "トップバーでの位置"
+
+#: acfm/ui/settings.py:332
+msgid "Left"
+msgstr "左"
+
+#: acfm/ui/settings.py:332
+msgid "Center"
+msgstr "中央"
+
+#: acfm/ui/settings.py:332
+msgid "Right"
+msgstr "右"
+
+#: acfm/ui/settings.py:339
+msgid "Menu opacity"
+msgstr "メニューの不透明度"
+
+#: acfm/ui/settings.py:339
+msgid "The menu that opens with a click"
+msgstr "クリックで開くメニュー"
+
+#: acfm/ui/settings.py:340
+msgid "Readings in the top bar"
+msgstr "トップバーに表示する値"
+
+#: acfm/ui/settings.py:341
+msgid "All of them are in the menu. Choose here what is always in sight."
+msgstr "メニューにはすべて表示されます。常に見える値をここで選びます。"
+
+#: acfm/ui/settings.py:352
+msgid "Log out and in again to see the widget"
+msgstr "ウィジェットを表示するには、ログアウトして再度ログインしてください"
+
+#: acfm/ui/settings.py:373
+msgid "What is set now"
+msgstr "現在の設定"
+
+#: acfm/ui/settings.py:374
+msgid "Click a line to open the page on which it is changed."
+msgstr "行をクリックすると、変更できるページが開きます。"
+
+#: acfm/ui/settings_art.py:121
+#, python-brace-format
+msgid "{count} readings in a minute"
+msgstr "1 分間に {count} 回測定"
+
+#: acfm/ui/settings_art.py:137
+#, python-brace-format
+msgid "{number} s"
+msgstr "{number} 秒"
+
+#: acfm/ui/settings_art.py:166
+msgid "The widget is off"
+msgstr "ウィジェットはオフです"
 
 #: acfm/ui/tools.py:37
 msgid "Stress test"
@@ -3442,7 +3810,7 @@ msgstr "表計算ソフト用の CSV"
 msgid "Lowest, average and highest:"
 msgstr "最低、平均、最高："
 
-#: acfm/ui/tools.py:300 acfm/ui/window.py:195
+#: acfm/ui/tools.py:300 acfm/ui/window.py:202
 msgid "Some settings were not accepted by the system"
 msgstr "一部の設定がシステムに受け入れられませんでした"
 
@@ -3500,144 +3868,52 @@ msgstr "プログラム分 {value}"
 msgid "processor time {time}"
 msgstr "プロセッサ時間 {time}"
 
-#: acfm/ui/window.py:48 acfm/ui/window.py:273
-msgid "Preferences"
-msgstr "設定"
-
-#: acfm/ui/window.py:66
+#: acfm/ui/window.py:65
 msgid "It controls the processor and has to run in the background."
 msgstr "プロセッサーを制御するため、バックグラウンドで動作している必要があります。"
 
-#: acfm/ui/window.py:67
+#: acfm/ui/window.py:66
 msgid "Start the Service"
 msgstr "サービスを開始"
 
-#: acfm/ui/window.py:83
+#: acfm/ui/window.py:82
 msgid "Main menu"
 msgstr "メインメニュー"
 
-#: acfm/ui/window.py:189
+#: acfm/ui/window.py:196
 #, python-brace-format
 msgid "Another program also controls the processor: {names}"
 msgstr "別のプログラムもプロセッサーを制御しています：{names}"
 
-#: acfm/ui/window.py:194
+#: acfm/ui/window.py:201
 msgid "This system does not let programs control the processor frequency"
 msgstr "このシステムではプログラムからプロセッサーの周波数を制御できません"
 
-#: acfm/ui/window.py:237
+#: acfm/ui/window.py:231
 msgid "Two programs at once"
 msgstr "二つのプログラムが同時に動作中"
 
-#: acfm/ui/window.py:238
+#: acfm/ui/window.py:232
 msgid "They undo each other's settings. Turn the other one off with this command:"
 msgstr "互いの設定を上書きしてしまいます。次のコマンドでもう一方を無効にしてください："
 
-#: acfm/ui/window.py:243
+#: acfm/ui/window.py:237
 msgid "The kernel has no frequency driver here. This is normal in a virtual machine. On a real computer, check that CPPC or SpeedStep is enabled in the BIOS."
 msgstr "カーネルに周波数ドライバーがありません。仮想マシンでは正常です。実機の場合は、BIOS で CPPC または SpeedStep が有効か確認してください。"
 
-#: acfm/ui/window.py:260 acfm/ui/window.py:268
+#: acfm/ui/window.py:254 acfm/ui/window.py:262
 msgid "The service did not start"
 msgstr "サービスを開始できませんでした"
 
-#: acfm/ui/window.py:275
-msgid "Appearance"
-msgstr "外観"
-
-#: acfm/ui/window.py:279
-msgid "Language"
-msgstr "言語"
-
-#: acfm/ui/window.py:280 acfm/ui/window.py:290
-msgid "Same as the system"
-msgstr "システムに合わせる"
-
-#: acfm/ui/window.py:289
-msgid "Style"
-msgstr "スタイル"
-
-#: acfm/ui/window.py:290
-msgid "Light"
-msgstr "ライト"
-
-#: acfm/ui/window.py:290
-msgid "Dark"
-msgstr "ダーク"
-
-#: acfm/ui/window.py:301
-msgid "System colour"
-msgstr "システムの色"
-
-#: acfm/ui/window.py:301
-msgid "Aurora"
-msgstr "オーロラ"
-
-#: acfm/ui/window.py:301
-msgid "Ruby"
-msgstr "ルビー"
-
-#: acfm/ui/window.py:302
-msgid "Emerald"
-msgstr "エメラルド"
-
-#: acfm/ui/window.py:302
-msgid "Amber"
-msgstr "アンバー"
-
-#: acfm/ui/window.py:303
-msgid "Palette"
-msgstr "パレット"
-
-#: acfm/ui/window.py:326
-msgid "Window opacity"
-msgstr "ウィンドウの不透明度"
-
-#: acfm/ui/window.py:328
-msgid "Readings"
-msgstr "測定値"
-
-#: acfm/ui/window.py:331
-msgid "Refresh every, seconds"
-msgstr "更新間隔（秒）"
-
-#: acfm/ui/window.py:385
-msgid "Show in the top bar"
-msgstr "トップバーに表示"
-
-#: acfm/ui/window.py:389
-msgid "Position"
-msgstr "位置"
-
-#: acfm/ui/window.py:390
-msgid "Left"
-msgstr "左"
-
-#: acfm/ui/window.py:390
-msgid "Center"
-msgstr "中央"
-
-#: acfm/ui/window.py:390
-msgid "Right"
-msgstr "右"
-
-#: acfm/ui/window.py:396
-msgid "Menu opacity"
-msgstr "メニューの不透明度"
-
-#: acfm/ui/window.py:408
-msgid "Log out and in again to see the widget"
-msgstr "ウィジェットを表示するには、ログアウトして再度ログインしてください"
-
-#: extension/extension.js:218 extension/art.js:282
+#: extension/extension.js:223 extension/art.js:282
 msgid "Load"
 msgstr "負荷"
 
-#: extension/extension.js:260 extension/extension.js:370
+#: extension/extension.js:265 extension/extension.js:375
 msgid "Open auto-cpufreq mod"
 msgstr "auto-cpufreq mod を開く"
 
-#: extension/extension.js:354
+#: extension/extension.js:359
 msgid "full in {time}"
 msgstr "{time} で満充電"
 
@@ -3652,6 +3928,9 @@ msgstr "プロセッサーの電力管理"
 #: data/io.github.VanSerhii.AutoCpufreqMod.desktop.in:7
 msgid "cpu;processor;frequency;power;battery;temperature;governor;"
 msgstr "cpu;プロセッサー;周波数;電源;バッテリー;温度;"
+
+#~ msgid "The bright line is in force now. A listed program comes first."
+#~ msgstr "明るい線が現在有効なルールです。リストのプログラムが優先されます。"
 
 #~ msgid "“Open a file” reads such profiles, and also auto-cpufreq.conf of the program auto-cpufreq. Frequencies in kHz from there are left out, because they belong to one processor."
 #~ msgstr "「ファイルを開く」はこのプロファイルのほか、auto-cpufreq の auto-cpufreq.conf も読み込みます。kHz 単位の周波数は特定のプロセッサー専用なので取り込みません。"

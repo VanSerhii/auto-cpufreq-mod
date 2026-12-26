@@ -12,20 +12,41 @@ jobs:
     runs-on: ubuntu-latest
     container: ubuntu:26.04
     steps:
+      # The release is a source of updates for Ubuntu, and that needs a signature.
+      - name: Look for the key
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          APT_KEY: ${{ secrets.APT_KEY }}
+        run: |
+          test -n "$APT_KEY" || {
+            echo "::error::Сначала добавьте ключ APT_KEY: запустите tools/release-key.sh"
+            exit 1
+          }
       - name: Install tools
         run: |
           apt-get update
           apt-get install -y --no-install-recommends build-essential debhelper dh-python \
-            gettext git ca-certificates lintian python3 python3-pytest python3-gi \
+            gettext git ca-certificates gnupg lintian python3 python3-pytest python3-gi \
             gir1.2-gtk-4.0 gir1.2-adw-1 librsvg2-common xvfb xauth dbus-daemon \
             adwaita-icon-theme fonts-dejavu-core gjs
       - uses: actions/checkout@v4
+      # Without the key the program is the same, but not among the updates of Ubuntu.
+      - name: Put in the public key
+        env:
+          APT_KEY: ${{ secrets.APT_KEY }}
+        run: |
+          test -n "$APT_KEY" || exit 0
+          export GNUPGHOME=$(mktemp -d)
+          printf '%s\n' "$APT_KEY" | gpg --batch --import
+          gpg --batch --armor --export > data/auto-cpufreq-mod.asc
+          gpgconf --kill all && rm -rf "$GNUPGHOME"
       - name: Build and test
         run: dpkg-buildpackage -us -uc -b
       - name: Install the package
         run: |
           apt-get install -y ../auto-cpufreq-mod_*.deb
           /usr/libexec/auto-cpufreq-mod-daemon --version
+          test ! -s data/auto-cpufreq-mod.asc || test -s /usr/share/keyrings/auto-cpufreq-mod.asc
           mkdir out && cp ../auto-cpufreq-mod_*.deb out/
       - uses: actions/upload-artifact@v4
         with:
@@ -48,6 +69,7 @@ jobs:
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
+          APT_KEY: ${{ secrets.APT_KEY }}
           PUSHED: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
         run: |
           version=$(dpkg-deb -f out/*.deb Version)
@@ -55,15 +77,19 @@ jobs:
           TAG="v${version/\~/-}"
           test -z "$PUSHED" || test "$PUSHED" = "$TAG"
           file="auto-cpufreq-mod_${version/\~/-}_all.deb"
-          mv out/*.deb "$file"
+          mkdir release && mv out/*.deb "release/$file"
+          if [ -n "$APT_KEY" ]; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq apt-utils gnupg
+            tools/make-repository.sh release
+          fi
           case "$TAG" in *alpha*|*beta*|*rc*) kind=--prerelease ;; *) kind=--latest ;; esac
           if gh release view "$TAG" > /dev/null 2>&1; then
             # The same version again: replace the file, the text and the source.
             gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/$TAG" \
               -f sha="$GITHUB_SHA" -F force=true
-            gh release upload "$TAG" "$file" --clobber
+            gh release upload "$TAG" release/* --clobber
             gh release edit "$TAG" --notes-file docs/release-notes.md
           else
-            gh release create "$TAG" "$file" --title "auto-cpufreq mod $version" \
+            gh release create "$TAG" release/* --title "auto-cpufreq mod $version" \
               --target "$GITHUB_SHA" --notes-file docs/release-notes.md $kind
           fi

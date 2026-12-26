@@ -41,6 +41,7 @@ levelbar.share block.filled { background: @accent_color; }
 .acfm-rail.acfm-flat { padding: 8px 10px; }
 .acfm-rail:checked { background: alpha(@accent_color, 0.18); }
 .acfm-rail:checked image { color: @accent_color; }
+.acfm-found { background: alpha(@accent_color, 0.2); transition: background 300ms; }
 .swatch { min-width: 28px; min-height: 28px; padding: 0; border-radius: 99px;
   border: 1px solid alpha(currentColor, 0.25); }
 .swatch-aurora { background: #0b7fab; } .swatch-ruby { background: #c0243c; }

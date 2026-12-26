@@ -9,3 +9,4 @@ __pycache__/
 *.deb
 *.buildinfo
 *.changes
+/data/auto-cpufreq-mod.asc

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: auto-cpufreq-mod\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 23:17+0100\n"
+"POT-Creation-Date: 2026-12-26 11:32+0100\n"
 "PO-Revision-Date: 2026-12-23 20:30+0100\n"
 "Last-Translator: VanSerhii\n"
 "Language-Team: Chinese (simplified)\n"
@@ -96,7 +96,7 @@ msgstr "将当前设置保存为配置文件"
 msgid "use a profile, after a comparison and your consent"
 msgstr "比较并征得同意后使用配置文件"
 
-#: acfm/ui/about.py:38
+#: acfm/ui/about.py:38 acfm/ui/settings.py:50
 msgid "Updates"
 msgstr "更新"
 
@@ -117,153 +117,174 @@ msgstr "新功能"
 msgid "Look for a new version once a day"
 msgstr "每天检查一次新版本"
 
-#: acfm/ui/about.py:59 acfm/ui/about.py:69 acfm/ui/about.py:73
-#: acfm/ui/about.py:76
+#: acfm/ui/about.py:60
+msgid "Together with the updates of Ubuntu"
+msgstr "随 Ubuntu 更新一起更新"
+
+#: acfm/ui/about.py:67 acfm/ui/about.py:105 acfm/ui/about.py:109
+#: acfm/ui/about.py:112
 msgid "Check"
 msgstr "检查"
 
-#: acfm/ui/about.py:69
+#: acfm/ui/about.py:82
+msgid "New versions appear in Software Updater, and “sudo apt upgrade” installs them, too."
+msgstr "新版本会出现在“软件更新器”中，“sudo apt upgrade”也会安装它们。"
+
+#: acfm/ui/about.py:84
+msgid "Adds the page on GitHub to the sources of Ubuntu. Asks for your password."
+msgstr "将 GitHub 页面添加到 Ubuntu 的软件源。需要输入密码。"
+
+#: acfm/ui/about.py:90
+msgid "One moment…"
+msgstr "请稍候…"
+
+#: acfm/ui/about.py:96
+#, python-brace-format
+msgid "Not changed: {reason}"
+msgstr "未更改：{reason}"
+
+#: acfm/ui/about.py:105
 msgid "Asking GitHub…"
 msgstr "正在询问 GitHub…"
 
-#: acfm/ui/about.py:73
+#: acfm/ui/about.py:109
 #, python-brace-format
 msgid "Could not check: {reason}"
 msgstr "无法检查：{reason}"
 
-#: acfm/ui/about.py:76
+#: acfm/ui/about.py:112
 msgid "This is the newest version."
 msgstr "这是最新版本。"
 
-#: acfm/ui/about.py:84 acfm/ui/window.py:444
+#: acfm/ui/about.py:120 acfm/ui/window.py:295
 #, python-brace-format
 msgid "Version {version} is available."
 msgstr "版本 {version} 可用。"
 
-#: acfm/ui/about.py:89 acfm/ui/about.py:98 acfm/ui/about.py:105
-#: acfm/ui/about.py:130
+#: acfm/ui/about.py:125 acfm/ui/about.py:134 acfm/ui/about.py:141
+#: acfm/ui/about.py:166
 msgid "Install"
 msgstr "安装"
 
-#: acfm/ui/about.py:91
+#: acfm/ui/about.py:127
 msgid "Open the page"
 msgstr "打开页面"
 
-#: acfm/ui/about.py:98
+#: acfm/ui/about.py:134
 msgid "Downloading…"
 msgstr "正在下载…"
 
-#: acfm/ui/about.py:105
+#: acfm/ui/about.py:141
 msgid "Installing…"
 msgstr "正在安装…"
 
-#: acfm/ui/about.py:116
+#: acfm/ui/about.py:152
 msgid "the file is damaged"
 msgstr "文件已损坏"
 
-#: acfm/ui/about.py:120
+#: acfm/ui/about.py:156
 msgid "Open again"
 msgstr "重新打开"
 
-#: acfm/ui/about.py:121
+#: acfm/ui/about.py:157
 msgid "Installed. Open the program again. For a new widget, log out and in once."
 msgstr "已安装。请重新打开程序。要更新小部件，请注销并重新登录一次。"
 
-#: acfm/ui/about.py:131
+#: acfm/ui/about.py:167
 #, python-brace-format
 msgid "Not installed: {reason}"
 msgstr "未安装：{reason}"
 
-#: acfm/ui/about.py:138 acfm/ui/window.py:51
+#: acfm/ui/about.py:174 acfm/ui/window.py:50
 msgid "About auto-cpufreq mod"
 msgstr "关于 auto-cpufreq mod"
 
-#: acfm/ui/about.py:150 data/io.github.VanSerhii.AutoCpufreqMod.desktop.in:6
+#: acfm/ui/about.py:186 data/io.github.VanSerhii.AutoCpufreqMod.desktop.in:6
 msgid "Processor modes, temperature and power for Intel and AMD"
 msgstr "适用于 Intel 和 AMD 处理器的模式、温度和功率"
 
-#: acfm/ui/about.py:152
+#: acfm/ui/about.py:188
 #, python-brace-format
 msgid "Version {version}, by {author}"
 msgstr "版本 {version}，作者 {author}"
 
-#: acfm/ui/about.py:161
+#: acfm/ui/about.py:197
 msgid "Help and feedback"
 msgstr "帮助与反馈"
 
-#: acfm/ui/about.py:163 acfm/ui/help.py:453 acfm/ui/help.py:476
-#: acfm/ui/window.py:49 acfm/ui/window.py:85
+#: acfm/ui/about.py:199 acfm/ui/help.py:521 acfm/ui/help.py:544
+#: acfm/ui/window.py:48 acfm/ui/window.py:84
 msgid "Help"
 msgstr "帮助"
 
-#: acfm/ui/about.py:163
+#: acfm/ui/about.py:199
 msgid "Every page explained with pictures"
 msgstr "用图片解释每个页面"
 
-#: acfm/ui/about.py:165 acfm/ui/report.py:25 acfm/ui/window.py:50
+#: acfm/ui/about.py:201 acfm/ui/report.py:25 acfm/ui/window.py:49
 msgid "Report a problem"
 msgstr "报告问题"
 
-#: acfm/ui/about.py:165
+#: acfm/ui/about.py:201
 msgid "You see the whole report before you send it"
 msgstr "发送前可查看完整报告"
 
-#: acfm/ui/about.py:167
+#: acfm/ui/about.py:203
 msgid "Page on GitHub"
 msgstr "GitHub 页面"
 
-#: acfm/ui/about.py:177 acfm/ui/about.py:215
+#: acfm/ui/about.py:213 acfm/ui/about.py:251
 msgid "Reset"
 msgstr "重置"
 
-#: acfm/ui/about.py:178
+#: acfm/ui/about.py:214
 msgid "All settings as after the installation"
 msgstr "所有设置恢复到安装后的状态"
 
-#: acfm/ui/about.py:179 acfm/ui/about.py:213
+#: acfm/ui/about.py:215 acfm/ui/about.py:249
 msgid "Modes, limits, the expert section, the look and the widget."
 msgstr "模式、限制、专家部分、外观和小部件。"
 
-#: acfm/ui/about.py:180
+#: acfm/ui/about.py:216
 msgid "Reset…"
 msgstr "重置…"
 
-#: acfm/ui/about.py:187
+#: acfm/ui/about.py:223
 msgid "Origin and licence"
 msgstr "来源与许可"
 
-#: acfm/ui/about.py:190
+#: acfm/ui/about.py:226
 #, python-brace-format
 msgid "This program is written from scratch. The idea came from {link} by Adnan Hodzic."
 msgstr "本程序是从零开始编写的。创意来自 Adnan Hodzic 的 {link}。"
 
-#: acfm/ui/about.py:193
+#: acfm/ui/about.py:229
 #, python-brace-format
 msgid "What the sensors of {count} boards measure is known from {link}, MPL-2.0."
 msgstr "{count} 款主板的传感器含义来自 {link},MPL-2.0。"
 
-#: acfm/ui/about.py:198
+#: acfm/ui/about.py:234
 #, python-brace-format
 msgid "Where {count} laptops tell the speed of their fan is known from {link}, GPL-3.0."
 msgstr "{count} 款笔记本电脑在何处报告风扇转速，来自 {link}，GPL-3.0。"
 
-#: acfm/ui/about.py:203
+#: acfm/ui/about.py:239
 msgid "Free software without any warranty. The project is independent of Intel, AMD, Canonical and GNOME; the names belong to their owners."
 msgstr "自由软件，不提供任何担保。本项目独立于 Intel、AMD、Canonical 和 GNOME；名称归其所有者所有。"
 
-#: acfm/ui/about.py:212
+#: acfm/ui/about.py:248
 msgid "Reset all settings?"
 msgstr "重置所有设置？"
 
-#: acfm/ui/about.py:214 acfm/ui/expert.py:159 acfm/ui/journal.py:417
+#: acfm/ui/about.py:250 acfm/ui/expert.py:159 acfm/ui/journal.py:417
 #: acfm/ui/profiles.py:215 acfm/ui/profiles.py:296 acfm/ui/profiles.py:467
 #: acfm/ui/tools.py:219
 msgid "Cancel"
 msgstr "取消"
 
 #: acfm/ui/battery.py:125 acfm/ui/battery.py:580 acfm/ui/chip.py:455
-#: acfm/ui/labels.py:114 acfm/ui/labels.py:115 acfm/ui/labels.py:138
-#: acfm/ui/labels.py:158 acfm/ui/power.py:136
+#: acfm/ui/labels.py:122 acfm/ui/labels.py:123 acfm/ui/labels.py:146
+#: acfm/ui/labels.py:166 acfm/ui/power.py:136
 msgid "V"
 msgstr "V"
 
@@ -317,16 +338,16 @@ msgstr "现在"
 msgid "Charge"
 msgstr "电量"
 
-#: acfm/ui/battery.py:446 acfm/ui/journal.py:146 acfm/ui/labels.py:146
-#: extension/extension.js:217
+#: acfm/ui/battery.py:446 acfm/ui/journal.py:146 acfm/ui/labels.py:154
+#: extension/extension.js:222
 msgid "Power draw"
 msgstr "功耗"
 
-#: acfm/ui/battery.py:446 acfm/ui/labels.py:145
+#: acfm/ui/battery.py:446 acfm/ui/labels.py:153
 msgid "Current"
 msgstr "电流"
 
-#: acfm/ui/battery.py:447 acfm/ui/expert.py:237 acfm/ui/labels.py:145
+#: acfm/ui/battery.py:447 acfm/ui/expert.py:237 acfm/ui/labels.py:153
 msgid "Voltage"
 msgstr "电压"
 
@@ -335,9 +356,9 @@ msgid "Voltage of one cell"
 msgstr "单节电芯电压"
 
 #: acfm/ui/battery.py:448 acfm/ui/chip.py:458 acfm/ui/journal.py:143
-#: acfm/ui/labels.py:145 acfm/ui/power.py:40 acfm/ui/scenes.py:170
-#: acfm/ui/scenes.py:367 acfm/ui/tools.py:291 acfm/ui/window.py:397
-#: extension/extension.js:215 extension/art.js:282
+#: acfm/ui/labels.py:153 acfm/ui/power.py:40 acfm/ui/scenes.py:170
+#: acfm/ui/scenes.py:367 acfm/ui/settings.py:342 acfm/ui/tools.py:291
+#: extension/extension.js:220 extension/art.js:282
 msgid "Temperature"
 msgstr "温度"
 
@@ -353,7 +374,7 @@ msgstr "距耗尽"
 msgid "From empty to full"
 msgstr "从空到满"
 
-#: acfm/ui/battery.py:450 acfm/ui/battery.py:544 acfm/ui/help.py:199
+#: acfm/ui/battery.py:450 acfm/ui/battery.py:544 acfm/ui/help.py:201
 msgid "A full battery lasts"
 msgstr "充满后可用"
 
@@ -405,7 +426,7 @@ msgstr "生产日期"
 msgid "Maker"
 msgstr "制造商"
 
-#: acfm/ui/battery.py:456 acfm/ui/pages.py:202 acfm/ui/power.py:47
+#: acfm/ui/battery.py:456 acfm/ui/pages.py:205 acfm/ui/power.py:47
 msgid "Model"
 msgstr "型号"
 
@@ -425,7 +446,7 @@ msgstr "图示"
 msgid "If the program has guessed wrong"
 msgstr "如果程序猜错了"
 
-#: acfm/ui/battery.py:461 acfm/ui/expert.py:246 acfm/ui/help.py:279
+#: acfm/ui/battery.py:461 acfm/ui/expert.py:246 acfm/ui/help.py:305
 #: acfm/ui/labels.py:9 extension/extension.js:35
 msgid "Automatic"
 msgstr "自动"
@@ -448,7 +469,7 @@ msgstr "充到 {value}"
 msgid "about {time}, the last part is slower"
 msgstr "约 {time}，最后阶段较慢"
 
-#: acfm/ui/battery.py:540 acfm/ui/help.py:198
+#: acfm/ui/battery.py:540 acfm/ui/help.py:200
 msgid "Lasts for another"
 msgstr "还能使用"
 
@@ -475,8 +496,8 @@ msgstr "按您平时的 {value}"
 msgid "Known after five minutes on battery"
 msgstr "使用电池五分钟后可知"
 
-#: acfm/ui/battery.py:561 acfm/ui/labels.py:89 acfm/ui/power.py:510
-#: acfm/ui/scenes.py:725 acfm/ui/scenes.py:758 acfm/ui/window.py:399
+#: acfm/ui/battery.py:561 acfm/ui/labels.py:97 acfm/ui/power.py:510
+#: acfm/ui/scenes.py:725 acfm/ui/scenes.py:758 acfm/ui/settings.py:344
 msgid "Battery"
 msgstr "电池"
 
@@ -502,7 +523,7 @@ msgstr "按容量判断，每组 {count} 节圆柱电芯并联。"
 msgid "Ah"
 msgstr "Ah"
 
-#: acfm/ui/battery.py:586 acfm/ui/labels.py:158
+#: acfm/ui/battery.py:586 acfm/ui/labels.py:166
 msgid "A"
 msgstr "A"
 
@@ -553,14 +574,14 @@ msgstr "核心电压"
 msgid "what the processor asks for"
 msgstr "处理器请求的值"
 
-#: acfm/ui/chip.py:459 acfm/ui/scenes.py:165 acfm/ui/scenes.py:1350
+#: acfm/ui/chip.py:459 acfm/ui/scenes.py:165 acfm/ui/scenes.py:1355
 #, python-brace-format
 msgid "{value} below the guard"
 msgstr "距保护温度还有 {value}"
 
 #: acfm/ui/chip.py:463 acfm/ui/power.py:41 acfm/ui/scenes.py:179
-#: acfm/ui/scenes.py:366 acfm/ui/scenes.py:778 acfm/ui/tools.py:292
-#: acfm/ui/window.py:398
+#: acfm/ui/scenes.py:366 acfm/ui/scenes.py:778 acfm/ui/settings.py:343
+#: acfm/ui/tools.py:292
 msgid "CPU power"
 msgstr "处理器功率"
 
@@ -573,11 +594,11 @@ msgstr "允许 {value}"
 msgid "whole processor package"
 msgstr "整个处理器"
 
-#: acfm/ui/control.py:25 acfm/ui/scenes.py:1137
+#: acfm/ui/control.py:25 acfm/ui/scenes.py:1142
 msgid "The processor decides itself"
 msgstr "处理器自行决定"
 
-#: acfm/ui/control.py:26 acfm/ui/scenes.py:1137
+#: acfm/ui/control.py:26 acfm/ui/scenes.py:1142
 msgid "The program watches turbo"
 msgstr "程序监控睿频"
 
@@ -663,7 +684,7 @@ msgid "Compare on this computer"
 msgstr "在此电脑上比较"
 
 #: acfm/ui/control.py:156 acfm/ui/control.py:176 acfm/ui/expert.py:55
-#: acfm/ui/tools.py:122 acfm/ui/window.py:179
+#: acfm/ui/tools.py:122 acfm/ui/window.py:181
 msgid "Stopped, because the readings stopped coming"
 msgstr "已停止：不再收到读数"
 
@@ -710,6 +731,41 @@ msgstr "工作很少，睿频已关闭。"
 msgid "Turbo pauses until the processor is cooler."
 msgstr "睿频暂停，直到处理器冷却。"
 
+#: acfm/ui/desktop_art.py:32
+#, python-brace-format
+msgid "At {value} % or less: {profile}"
+msgstr "电量不高于 {value} %：{profile}"
+
+#: acfm/ui/desktop_art.py:65
+#, python-brace-format
+msgid "now {value} %"
+msgstr "当前 {value} %"
+
+#: acfm/ui/desktop_art.py:78
+#, python-brace-format
+msgid "Ubuntu Settings: {profile}"
+msgstr "Ubuntu 设置：{profile}"
+
+#: acfm/ui/desktop_art.py:83
+msgid "Ubuntu Settings"
+msgstr "Ubuntu 设置"
+
+#: acfm/ui/desktop_art.py:118
+msgid "GitHub, signature, Software Updater"
+msgstr "GitHub、签名、软件更新器"
+
+#: acfm/ui/desktop_art.py:121
+msgid "New version on GitHub"
+msgstr "GitHub 上的新版本"
+
+#: acfm/ui/desktop_art.py:122
+msgid "Ubuntu checks the signature"
+msgstr "Ubuntu 检查签名"
+
+#: acfm/ui/desktop_art.py:123
+msgid "Software Updater"
+msgstr "软件更新器"
+
 #: acfm/ui/expert.py:69 acfm/ui/expert.py:608 acfm/ui/tools.py:74
 msgid "No temperature sensor"
 msgstr "没有温度传感器"
@@ -726,7 +782,7 @@ msgstr "固定处理器频率，或手动、自动超频。错误的设置可能
 msgid "Read the risks and open"
 msgstr "阅读风险并打开"
 
-#: acfm/ui/expert.py:139 acfm/ui/help.py:410
+#: acfm/ui/expert.py:139 acfm/ui/help.py:458
 msgid "The BIOS is the better place for overclocking and a lower voltage. Use this section only when the BIOS has no such settings, as in many laptops."
 msgstr "超频和降低电压最好在 BIOS 中进行。仅当 BIOS 没有此类设置时（例如许多笔记本电脑）才使用此部分。"
 
@@ -867,7 +923,8 @@ msgid "Back to stock"
 msgstr "恢复出厂设置"
 
 #: acfm/ui/expert.py:324 acfm/ui/expert.py:542 acfm/ui/journal.py:146
-#: acfm/ui/labels.py:46 acfm/ui/scenes.py:366 extension/extension.js:57
+#: acfm/ui/labels.py:54 acfm/ui/scenes.py:366 acfm/ui/settings_art.py:54
+#: extension/extension.js:62
 msgid "W"
 msgstr "W"
 
@@ -875,12 +932,12 @@ msgstr "W"
 msgid "MHz"
 msgstr "MHz"
 
-#: acfm/ui/expert.py:328 acfm/ui/expert.py:549 acfm/ui/help.py:270
-#: acfm/ui/help.py:271 acfm/ui/help.py:272
+#: acfm/ui/expert.py:328 acfm/ui/expert.py:549 acfm/ui/help.py:290
+#: acfm/ui/help.py:291 acfm/ui/help.py:292
 msgid "mV"
 msgstr "mV"
 
-#: acfm/ui/expert.py:329 acfm/ui/help.py:269
+#: acfm/ui/expert.py:329 acfm/ui/help.py:289
 msgid "Stock"
 msgstr "出厂设置"
 
@@ -1044,461 +1101,562 @@ msgstr "需要启用过热保护"
 msgid "The computer stopped while it was overclocked, so overclocking was switched off."
 msgstr "电脑在超频时停止运行，因此已关闭超频。"
 
-#: acfm/ui/help.py:253 acfm/ui/tools.py:67 extension/extension.js:354
+#: acfm/ui/help.py:273 acfm/ui/tools.py:67 extension/extension.js:359
 #, python-brace-format
 msgid "{time} left"
 msgstr "剩余 {time}"
 
-#: acfm/ui/help.py:279
+#: acfm/ui/help.py:305
 msgid "Chooses by itself. The best for every day."
 msgstr "自动选择。日常使用的最佳选择。"
 
-#: acfm/ui/help.py:280 acfm/ui/labels.py:10 extension/extension.js:36
+#: acfm/ui/help.py:306 acfm/ui/labels.py:10 extension/extension.js:36
 msgid "Power Saver"
 msgstr "节能"
 
-#: acfm/ui/help.py:280
+#: acfm/ui/help.py:306
 msgid "No turbo, little heat, quiet fans."
 msgstr "无睿频，发热少，风扇安静。"
 
-#: acfm/ui/help.py:281 acfm/ui/labels.py:11 acfm/ui/labels.py:12
-#: acfm/ui/labels.py:252 acfm/ui/profile_words.py:61 extension/extension.js:37
+#: acfm/ui/help.py:307 acfm/ui/labels.py:11 acfm/ui/labels.py:12
+#: acfm/ui/labels.py:260 acfm/ui/profile_words.py:64 extension/extension.js:37
 msgid "Balanced"
 msgstr "平衡"
 
-#: acfm/ui/help.py:281
+#: acfm/ui/help.py:307
 msgid "Full speed when it is needed, slower at rest."
 msgstr "需要时全速，空闲时减速。"
 
-#: acfm/ui/help.py:282 acfm/ui/labels.py:13 acfm/ui/profile_words.py:62
+#: acfm/ui/help.py:308 acfm/ui/labels.py:13 acfm/ui/profile_words.py:65
 #: extension/extension.js:38
 msgid "Performance"
 msgstr "性能"
 
-#: acfm/ui/help.py:282
+#: acfm/ui/help.py:308
 msgid "The highest speed all the time, for games and long work."
 msgstr "始终最高速度，适合游戏和长时间工作。"
 
-#: acfm/ui/help.py:285 acfm/ui/window.py:36
+#: acfm/ui/help.py:311 acfm/ui/window.py:35
 msgid "Overview"
 msgstr "概览"
 
-#: acfm/ui/help.py:286
+#: acfm/ui/help.py:312
 msgid "What the processor is doing right now."
 msgstr "处理器此刻的状态。"
 
-#: acfm/ui/help.py:288
+#: acfm/ui/help.py:314
 msgid "Temperature. The mark on the scale is where the thermal guard starts."
 msgstr "温度。刻度上的标记是过热保护开始的位置。"
 
-#: acfm/ui/help.py:289
+#: acfm/ui/help.py:315
 msgid "The real cores. The brighter one glows, the busier it is. Point at one to see its frequency and its threads."
 msgstr "真实的核心。越亮表示越忙。将鼠标指向某个核心，可查看其频率和线程。"
 
-#: acfm/ui/help.py:291
+#: acfm/ui/help.py:317
 msgid "Average speed of the cores. Power and load are read the same way."
 msgstr "核心的平均速度。功率和负载的读法相同。"
 
-#: acfm/ui/help.py:293
+#: acfm/ui/help.py:319
 msgid "The last minutes. Point at a chart to read all values of that moment."
 msgstr "最近几分钟。指向图表可读取该时刻的所有数值。"
 
-#: acfm/ui/help.py:296
+#: acfm/ui/help.py:322
 msgid "The same four modes are in the top bar widget and in the quick settings."
 msgstr "同样的四种模式也在顶栏小部件和快速设置中。"
 
-#: acfm/ui/help.py:297 acfm/ui/labels.py:86 acfm/ui/labels.py:87
-#: acfm/ui/labels.py:126 acfm/ui/power.py:508 acfm/ui/window.py:37
-#: extension/extension.js:364 extension/extension.js:367
+#: acfm/ui/help.py:323 acfm/ui/labels.py:94 acfm/ui/labels.py:95
+#: acfm/ui/labels.py:134 acfm/ui/power.py:508 acfm/ui/window.py:36
+#: extension/extension.js:369 extension/extension.js:372
 msgid "Processor"
 msgstr "处理器"
 
-#: acfm/ui/help.py:298
+#: acfm/ui/help.py:324
 msgid "How fast the cores run, and why not faster."
 msgstr "核心的运行速度，以及为何不能更快。"
 
-#: acfm/ui/help.py:299
+#: acfm/ui/help.py:325
 msgid "Each dot is a core. The coloured area is turbo boost."
 msgstr "每个点是一个核心。彩色区域是睿频。"
 
-#: acfm/ui/help.py:301
+#: acfm/ui/help.py:327
 msgid "What holds the processor back at this moment."
 msgstr "此刻限制处理器的因素。"
 
-#: acfm/ui/help.py:302
+#: acfm/ui/help.py:328
 msgid "“Several busy cores” is normal: only one or two may reach the highest turbo."
 msgstr "“多个核心繁忙”是正常的：只有一两个核心能达到最高睿频。"
 
-#: acfm/ui/help.py:304
+#: acfm/ui/help.py:330
 msgid "“Highest frequency” limits the speed in every mode, for example for a cooler laptop."
 msgstr "“最高频率”在所有模式下限制速度，例如让笔记本更凉爽。"
 
-#: acfm/ui/help.py:306 acfm/ui/window.py:38
+#: acfm/ui/help.py:332 acfm/ui/window.py:37
 msgid "Power"
 msgstr "电源"
 
-#: acfm/ui/help.py:307
+#: acfm/ui/help.py:333
 msgid "Where the electricity comes from and where it goes."
 msgstr "电从哪里来，用到哪里去。"
 
-#: acfm/ui/help.py:309
+#: acfm/ui/help.py:335
 msgid "The lid, or the copper plate of a laptop. The button below the picture takes it off and puts it back."
 msgstr "顶盖，笔记本则是铜板。图下方的按钮可以取下或装回。"
 
-#: acfm/ui/help.py:311
+#: acfm/ui/help.py:337
 msgid "The cores with their load. The picture is a scheme: the numbers are real, the places are not."
 msgstr "核心及其负载。图为示意：数量真实，位置并非真实。"
 
-#: acfm/ui/help.py:313
+#: acfm/ui/help.py:339
 msgid "Electricity on its way in: the more watts, the more light."
 msgstr "电流进入的路径：瓦数越高，光点越多。"
 
-#: acfm/ui/help.py:314
+#: acfm/ui/help.py:340
 msgid "The readings at this moment."
 msgstr "此刻的读数。"
 
-#: acfm/ui/help.py:315
+#: acfm/ui/help.py:341
 msgid "The source: mains or battery."
 msgstr "来源：市电或电池。"
 
-#: acfm/ui/help.py:316
+#: acfm/ui/help.py:342
 msgid "What the processor uses now, and how much it may use."
 msgstr "处理器当前的功耗，以及允许的功耗。"
 
-#: acfm/ui/help.py:318
+#: acfm/ui/help.py:344
 msgid "The fan of the processor. Where there is no sensor, there is no number."
 msgstr "处理器风扇。没有传感器就没有数值。"
 
-#: acfm/ui/help.py:319
+#: acfm/ui/help.py:345
 msgid "Modes of the maker, from quiet to fast. Your mode stands below the one it switches on."
 msgstr "制造商模式，从安静到快速。您的模式位于它所启用的模式下方。"
 
-#: acfm/ui/help.py:322
+#: acfm/ui/help.py:348
 msgid "The electronics of the battery. The light shows which way the energy runs."
 msgstr "电池的电子电路。光点表示能量的流向。"
 
-#: acfm/ui/help.py:323
+#: acfm/ui/help.py:349
 msgid "The cells. Their number follows from the voltage. The dashed line is where charging stops, on laptops that allow it."
 msgstr "电芯。数量由电压得出。虚线表示充电停止的位置（仅限支持的笔记本）。"
 
-#: acfm/ui/help.py:325
+#: acfm/ui/help.py:351
 msgid "How long it lasts. Forecasts change with your work."
 msgstr "可用时间。预测会随您的使用而变化。"
 
-#: acfm/ui/help.py:327
+#: acfm/ui/help.py:353
 msgid "All that the computer uses now. On mains only the processor is measured."
 msgstr "电脑当前的全部耗电。接通电源时只测量处理器。"
 
-#: acfm/ui/help.py:328
+#: acfm/ui/help.py:354
 msgid "The programs that work, by their share of the processor."
 msgstr "正在工作的程序,按其占用处理器的比例显示。"
 
-#: acfm/ui/help.py:329
+#: acfm/ui/help.py:355
 msgid "What stays without any program: the processor at rest, the screen, the radio."
 msgstr "没有程序时仍存在的耗电:空闲的处理器、屏幕和无线。"
 
-#: acfm/ui/help.py:331
+#: acfm/ui/help.py:357
 msgid "No fan on a desktop computer? “Find the sensors of the board” looks for its driver."
 msgstr "台式机上没有显示风扇？“查找主板传感器”会寻找对应的驱动。"
 
-#: acfm/ui/help.py:333
+#: acfm/ui/help.py:359
 msgid "Many laptops tell the speed of their fan only to their own controller. The program finds the place in the tables of the firmware and only reads there. A percentage means that this laptop does not tell the turns."
 msgstr "许多笔记本电脑只把风扇转速告诉自己的控制器。程序在固件表中找到该位置，并且只读取。显示百分比表示这台笔记本电脑不提供转数。"
 
-#: acfm/ui/help.py:336
+#: acfm/ui/help.py:362
 msgid "On the left are the parts: processor, programs, battery, fan with all sensors, and history."
 msgstr "左侧各部分:处理器、程序、电池、风扇与全部传感器,以及历史。"
 
-#: acfm/ui/help.py:338
+#: acfm/ui/help.py:364
 msgid "“History” shows a day, a week or a month, and how much longer the battery lasts in Power Saver. The service writes it also while the window is closed."
 msgstr "“历史”显示一天、一周或一个月,以及节能模式让电池多用多久。窗口关闭时服务也会记录。"
 
-#: acfm/ui/help.py:340
+#: acfm/ui/help.py:366
 msgid "If you change the cooling with the Fn key, the program leaves it so until your mode changes."
 msgstr "如果您用 Fn 键更改散热，程序会保持不变，直到您的模式改变。"
 
-#: acfm/ui/help.py:342
+#: acfm/ui/help.py:368
 msgid "Below are the last day with a forecast, the wear, and all that Linux knows about the battery."
 msgstr "下方是最近一天与预测、损耗，以及 Linux 所知的全部电池信息。"
 
-#: acfm/ui/help.py:344
+#: acfm/ui/help.py:370
 msgid "Only real sensors are shown. What a computer does not measure is left out."
 msgstr "只显示真实传感器。电脑不测量的内容不会显示。"
 
-#: acfm/ui/help.py:345 acfm/ui/window.py:39
+#: acfm/ui/help.py:371 acfm/ui/window.py:38
 msgid "Automation"
 msgstr "自动化"
 
-#: acfm/ui/help.py:346
+#: acfm/ui/help.py:372
 msgid "What Automatic does without you."
 msgstr "自动模式替您做的事。"
 
-#: acfm/ui/help.py:347
+#: acfm/ui/help.py:373
 msgid "The reasons, the strongest on top. The bright line is in force."
 msgstr "原因，最优先的在上方。亮线表示当前生效。"
 
-#: acfm/ui/help.py:348
+#: acfm/ui/help.py:374
 msgid "The mode that follows."
 msgstr "由此得出的模式。"
 
-#: acfm/ui/help.py:349
+#: acfm/ui/help.py:375
 msgid "The schedule: at these times the mode is fixed, for example quiet at night."
 msgstr "计划:在这些时间模式固定,例如夜间安静。"
 
-#: acfm/ui/help.py:351
+#: acfm/ui/help.py:377
+msgid "The mark is the charge at which Power Saver begins, 20 % at first. Set another one, or switch it off, under “Automatic mode”."
+msgstr "标记处是开始“节能”的电量，最初为 20 %。可在“自动模式”中更改或关闭。"
+
+#: acfm/ui/help.py:379
+msgid "A low battery comes before every other mode. If you choose a mode after that, it stays until the computer is plugged in."
+msgstr "电量低优先于其他任何模式。如果之后您选择了某个模式，它会保持到接通电源为止。"
+
+#: acfm/ui/help.py:381
 msgid "Add the process name of a game or an editor, and its start switches to Performance."
 msgstr "添加游戏或编辑器的进程名，启动时会切换到性能模式。"
 
-#: acfm/ui/help.py:353
+#: acfm/ui/help.py:383
 msgid "The thermal guard lowers the frequency step by step when it is too hot and gives it back later."
 msgstr "过热时，过热保护会逐步降低频率，之后再恢复。"
 
-#: acfm/ui/help.py:355
+#: acfm/ui/help.py:385
 msgid "Warnings come as notifications: too hot, a fan that stopped, a battery that drains fast. Each can be switched off."
 msgstr "警告以通知形式出现:过热、风扇停转、电池消耗过快。每一项都可以关闭。"
 
-#: acfm/ui/help.py:357
+#: acfm/ui/help.py:387
 msgid "Keep the thermal guard on."
 msgstr "请保持过热保护开启。"
 
-#: acfm/ui/help.py:358 acfm/ui/pages.py:281 acfm/ui/profiles.py:136
+#: acfm/ui/help.py:388
+msgid "Power mode in Ubuntu"
+msgstr "Ubuntu 中的电源模式"
+
+#: acfm/ui/help.py:389
+msgid "Settings of Ubuntu, page Power: the same modes, one control."
+msgstr "Ubuntu 设置的“电源”页面：同样的模式，统一控制。"
+
+#: acfm/ui/help.py:391
+msgid "The power mode that you choose in the settings of Ubuntu."
+msgstr "您在 Ubuntu 设置中选择的电源模式。"
+
+#: acfm/ui/help.py:392
+msgid "This program takes it over at once, as if you had pressed its own button. The other way round, Ubuntu shows the mode that is in force here."
+msgstr "本程序会立即采用它，就像按下了程序自己的按钮一样。反过来，Ubuntu 会显示此处生效的模式。"
+
+#: acfm/ui/help.py:394
+msgid "Ubuntu knows no Automatic. A mode from there stays on; to return, choose Automatic in this program, in the widget or in the quick settings."
+msgstr "Ubuntu 没有“自动”模式。在那里选择的模式会一直保持；要恢复，请在本程序、小部件或快速设置中选择“自动”。"
+
+#: acfm/ui/help.py:396
+msgid "While Automatic works, Ubuntu shows the mode that it has chosen."
+msgstr "“自动”工作时，Ubuntu 显示它所选择的模式。"
+
+#: acfm/ui/help.py:397
+msgid "“Automatic Power Saver” of Ubuntu works, too: at a low battery it asks this program. To switch saving off completely, switch it off in both places."
+msgstr "Ubuntu 的“自动节电”同样有效：电量低时它会请求本程序。要完全关闭节能，请在两处都关闭。"
+
+#: acfm/ui/help.py:399
+msgid "Programs may ask for a mode while they work, for example a game or an update. The page Automation shows who has asked. A mode that you choose after that comes first."
+msgstr "程序在工作时可以请求某个模式，例如游戏或更新。“自动化”页面会显示是谁请求的。您之后选择的模式优先。"
+
+#: acfm/ui/help.py:402
+msgid "The tile of GNOME for the power mode is hidden while the tile “Processor” is there, because both do the same. Without the widget it comes back."
+msgstr "只要有“处理器”磁贴，GNOME 的电源模式磁贴就会隐藏，因为两者作用相同。没有小部件时它会重新出现。"
+
+#: acfm/ui/help.py:404
+msgid "The thermal guard and your limits stay in force, whichever way you choose the mode."
+msgstr "无论以何种方式选择模式，过热保护和您的限制都继续有效。"
+
+#: acfm/ui/help.py:406 acfm/ui/pages.py:286 acfm/ui/profiles.py:136
 msgid "Profiles"
 msgstr "配置文件"
 
-#: acfm/ui/help.py:359
+#: acfm/ui/help.py:407
 msgid "All settings in one file, and what a profile would change before you use it."
 msgstr "所有设置都在一个文件里，使用前先看清会改变什么。"
 
-#: acfm/ui/help.py:361
+#: acfm/ui/help.py:409
 msgid "A day as a ring: midnight on top, noon below. The colour is the mode at that time. Outside on mains."
 msgstr "一天显示为一个圆环：上方是午夜，下方是正午。颜色表示该时间的模式。外圈是接通电源时。"
 
-#: acfm/ui/help.py:363
+#: acfm/ui/help.py:411
 msgid "The inner ring is the same day on battery. In the middle is the mode you chose."
 msgstr "内圈是同一天使用电池时。中间是您选择的模式。"
 
-#: acfm/ui/help.py:365
+#: acfm/ui/help.py:413
 msgid "What the rings cannot show: highest speed, turbo, thermal guard, charge limit. A coloured frame means that it changes."
 msgstr "圆环上看不到的内容：最高速度、睿频、过热保护、充电上限。彩色边框表示会改变。"
 
-#: acfm/ui/help.py:367
+#: acfm/ui/help.py:415
 msgid "Each change has its own line: now on the left, with the profile on the right. The mark is the present value."
 msgstr "每项变化单独一行：左边是现在，右边是使用配置文件后。竖线标出当前值。"
 
-#: acfm/ui/help.py:369
+#: acfm/ui/help.py:417
 msgid "“Save my settings as a profile” asks for a name and for the parts that go in. What you leave out stays unchanged when the profile is used."
 msgstr "“将我的设置保存为配置文件”会询问名称以及要包含的部分。未包含的部分在使用时保持不变。"
 
-#: acfm/ui/help.py:371
+#: acfm/ui/help.py:419
 msgid "“Save as a file” makes a text file with the ending .acfm. Send it to others or take it to another computer. A double click opens the comparison."
 msgstr "“保存为文件”会生成扩展名为 .acfm 的文本文件。您可以发给别人，或带到另一台电脑。双击即可打开比较。"
 
-#: acfm/ui/help.py:373
+#: acfm/ui/help.py:421
 msgid "“Open a file” reads such profiles, and also auto-cpufreq.conf of the program auto-cpufreq. Frequencies in kHz from there are recalculated into percent of your processor."
 msgstr "“打开文件”可读取这种配置文件，也可读取 auto-cpufreq 程序的 auto-cpufreq.conf。其中以 kHz 表示的频率会换算为您处理器的百分比。"
 
-#: acfm/ui/help.py:376
+#: acfm/ui/help.py:424
 msgid "Before a profile of someone else is used for the first time, you confirm that you take the responsibility. If its file changes later, you are asked again."
 msgstr "首次使用他人的配置文件之前，您需要确认自行承担责任。如果文件之后有变化，会再次询问。"
 
-#: acfm/ui/help.py:378
+#: acfm/ui/help.py:426
 msgid "Settings that this computer does not have are skipped, and the reason is shown."
 msgstr "这台电脑没有的设置会被跳过，并说明原因。"
 
-#: acfm/ui/help.py:379
+#: acfm/ui/help.py:427
 msgid "Overclocking, undervolting and fixed frequencies are never part of a profile."
 msgstr "超频、降压和固定频率绝不会写入配置文件。"
 
-#: acfm/ui/help.py:380
+#: acfm/ui/help.py:428
 msgid "“Undo” in the message, or later “Back to the settings before”, brings your settings back."
 msgstr "点击消息中的“撤销”，或之后点击“恢复之前的设置”，即可还原您的设置。"
 
-#: acfm/ui/help.py:382
+#: acfm/ui/help.py:430
 #, python-brace-format
 msgid "In the terminal: {commands}. The last one asks you to type yes."
 msgstr "在终端中：{commands}。最后一个命令会要求输入 yes。"
 
-#: acfm/ui/help.py:384
+#: acfm/ui/help.py:432
 msgid "Read the comparison before you agree. Pay attention to the thermal guard."
 msgstr "同意之前请先阅读比较内容。请留意过热保护。"
 
-#: acfm/ui/help.py:385 acfm/ui/window.py:40
+#: acfm/ui/help.py:433 acfm/ui/window.py:39
 msgid "Control"
 msgstr "控制"
 
-#: acfm/ui/help.py:386
+#: acfm/ui/help.py:434
 msgid "Two ways to decide when turbo goes on, and a fair comparison."
 msgstr "决定何时开启睿频的两种方式，以及公平的比较。"
 
-#: acfm/ui/help.py:388
+#: acfm/ui/help.py:436
 msgid "The processor decides itself: the speed follows the work at once."
 msgstr "处理器自行决定：速度立即跟随工作负载。"
 
-#: acfm/ui/help.py:390
+#: acfm/ui/help.py:438
 msgid "The program watches turbo: it looks every two seconds. Short tasks run without turbo, long ones get it a little later."
 msgstr "程序监控睿频：每两秒检查一次。短任务不使用睿频，长任务稍后才会获得。"
 
-#: acfm/ui/help.py:392
+#: acfm/ui/help.py:440
 msgid "“Compare on this computer” gives both ways the same work and measures speed, energy and heat."
 msgstr "“在此电脑上比较”让两种方式完成相同的工作，并测量速度、能量和温度。"
 
-#: acfm/ui/help.py:394
+#: acfm/ui/help.py:442
 msgid "If you are not sure, let the processor decide."
 msgstr "如果不确定，就让处理器决定。"
 
-#: acfm/ui/help.py:395 acfm/ui/window.py:41
+#: acfm/ui/help.py:443 acfm/ui/window.py:40
 msgid "Tools"
 msgstr "工具"
 
-#: acfm/ui/help.py:396
+#: acfm/ui/help.py:444
 msgid "Test the cooling, find what loads the processor, save the readings."
 msgstr "测试散热，查找占用处理器的程序，保存读数。"
 
-#: acfm/ui/help.py:397
+#: acfm/ui/help.py:445
 msgid "Temperature under full load. The test stops at the limit by itself."
 msgstr "满载温度。达到上限时测试会自动停止。"
 
-#: acfm/ui/help.py:399
+#: acfm/ui/help.py:447
 msgid "If it gets hot within a minute, look for dust or old thermal paste."
 msgstr "如果一分钟内就很热，请检查灰尘和老化的导热硅脂。"
 
-#: acfm/ui/help.py:400
+#: acfm/ui/help.py:448
 msgid "“Busiest programs” can also end a program of yours."
 msgstr "“最繁忙的程序”中也可以结束您自己的程序。"
 
-#: acfm/ui/help.py:401 acfm/ui/window.py:42
+#: acfm/ui/help.py:449 acfm/ui/window.py:41
 msgid "Expert"
 msgstr "专家"
 
-#: acfm/ui/help.py:402
+#: acfm/ui/help.py:450
 msgid "Fixed frequency, overclocking and a lower voltage. Closed until you accept the risk."
 msgstr "固定频率、超频和降低电压。接受风险之前保持关闭。"
 
-#: acfm/ui/help.py:404
+#: acfm/ui/help.py:452
 msgid "Click a bar to choose the frequency, then switch it on."
 msgstr "点击柱形选择频率，然后启用。"
 
-#: acfm/ui/help.py:405
+#: acfm/ui/help.py:453
 msgid "The search goes step by step and compares speed, heat and power."
 msgstr "查找逐步进行，并比较速度、温度和功率。"
 
-#: acfm/ui/help.py:407
+#: acfm/ui/help.py:455
 msgid "Every change is undone if you do not keep it, if it gets too hot, and after a crash."
 msgstr "如果您没有保留、温度过高或发生崩溃，更改都会被撤销。"
 
-#: acfm/ui/help.py:409
+#: acfm/ui/help.py:457
 msgid "Many computers do not allow all of it. The page tells what yours allows."
 msgstr "许多电脑并不允许全部操作。页面会说明您的电脑允许什么。"
 
-#: acfm/ui/help.py:413 acfm/ui/window.py:381
+#: acfm/ui/help.py:461 acfm/ui/settings.py:55 acfm/ui/settings.py:75
+#: acfm/ui/settings.py:77 acfm/ui/window.py:47 acfm/ui/window.py:87
+msgid "Preferences"
+msgstr "首选项"
+
+#: acfm/ui/help.py:462
+msgid "The gear on the right of the title bar, or Ctrl + comma."
+msgstr "标题栏右侧的齿轮，或按 Ctrl + 逗号。"
+
+#: acfm/ui/help.py:463
+msgid "Pictures show at once what you change: here the place and the readings of the widget, with your real numbers."
+msgstr "图片会立即显示您的更改：这里是小部件的位置和读数，使用您的真实数值。"
+
+#: acfm/ui/help.py:465
+msgid "On the left are the topics: Appearance, Readings, Top bar widget, Processor and battery, Updates."
+msgstr "左侧是主题：外观、读数、顶栏小部件、处理器和电池、更新。"
+
+#: acfm/ui/help.py:467
+msgid "The search finds a setting by its name or its description and leads to it."
+msgstr "搜索可按名称或说明找到设置并打开它。"
+
+#: acfm/ui/help.py:468
+msgid "“Processor and battery” shows what is set now. A click on a line opens the page on which it is changed."
+msgstr "“处理器和电池”显示当前的设置。点击一行会打开可更改它的页面。"
+
+#: acfm/ui/help.py:470
+msgid "Everything is saved at once. About, then Reset brings back the first state."
+msgstr "所有更改立即保存。在“关于”中使用“重置”可恢复初始状态。"
+
+#: acfm/ui/help.py:471 acfm/ui/settings.py:47
 msgid "Top bar widget"
 msgstr "顶栏小组件"
 
-#: acfm/ui/help.py:414
+#: acfm/ui/help.py:472
 msgid "The processor at a glance, without opening the window."
 msgstr "无需打开窗口，一眼看清处理器状态。"
 
-#: acfm/ui/help.py:417
+#: acfm/ui/help.py:475
 msgid "Load of the cores and the readings you chose."
 msgstr "核心负载和您选择的读数。"
 
-#: acfm/ui/help.py:418
+#: acfm/ui/help.py:476
 msgid "A click opens the readings, the charts and the modes."
 msgstr "点击可打开读数、图表和模式。"
 
-#: acfm/ui/help.py:419
+#: acfm/ui/help.py:477
 msgid "Place, opacity, readings and language are in Preferences."
 msgstr "位置、不透明度、读数和语言可在首选项中更改。"
 
-#: acfm/ui/help.py:420
+#: acfm/ui/help.py:478
 msgid "No widget after the installation? Log out and in once."
 msgstr "安装后没有小部件？请注销并重新登录一次。"
 
-#: acfm/ui/help.py:421
+#: acfm/ui/help.py:479
 msgid "Updates and privacy"
 msgstr "更新与隐私"
 
-#: acfm/ui/help.py:422
+#: acfm/ui/help.py:480
 msgid "What leaves your computer, and when."
 msgstr "什么内容会离开您的电脑，以及何时离开。"
 
-#: acfm/ui/help.py:423
+#: acfm/ui/help.py:481
+msgid "Each release is signed. Ubuntu refuses a package that somebody has changed."
+msgstr "每个版本都有签名。被他人改动过的软件包会被 Ubuntu 拒绝。"
+
+#: acfm/ui/help.py:483
+msgid "“Together with the updates of Ubuntu” (About, Updates) adds the page on GitHub to the sources of Ubuntu. New versions then come with all other updates. The same switch removes it again."
+msgstr "“随 Ubuntu 更新一起更新”（关于，更新）将 GitHub 页面添加到 Ubuntu 的软件源。新版本会随其他更新一起到来。用同一开关即可移除。"
+
+#: acfm/ui/help.py:486
 msgid "The program asks GitHub for a new version when you press the button, or once a day if you allow it."
 msgstr "当您按下按钮时，或在您允许的情况下每天一次，程序会向 GitHub 询问新版本。"
 
-#: acfm/ui/help.py:425
+#: acfm/ui/help.py:488
 msgid "An update is installed only if its checksum is right, and after your password."
 msgstr "只有校验和正确，并在您输入密码后，才会安装更新。"
 
-#: acfm/ui/help.py:427
+#: acfm/ui/help.py:490
 msgid "The history of the readings stays on this computer. Names of programs are not stored at all."
 msgstr "读数历史只保存在此电脑上。程序名称完全不会保存。"
 
-#: acfm/ui/help.py:429
+#: acfm/ui/help.py:492
 msgid "You read a problem report first and send it on GitHub yourself."
 msgstr "您先阅读问题报告，然后自行在 GitHub 上发送。"
 
-#: acfm/ui/help.py:430
+#: acfm/ui/help.py:493
 msgid "Nothing else is ever sent."
 msgstr "绝不发送其他任何内容。"
 
-#: acfm/ui/help.py:436
+#: acfm/ui/help.py:499
 msgid "The processor does not reach its highest frequency"
 msgstr "处理器达不到最高频率"
 
-#: acfm/ui/help.py:437
+#: acfm/ui/help.py:500
 msgid "Open the Processor page under load: it names the reason. With several busy cores this is normal."
 msgstr "在负载下打开“处理器”页面：它会说明原因。多个核心繁忙时这是正常的。"
 
-#: acfm/ui/help.py:439
+#: acfm/ui/help.py:502
 msgid "The frequency jumps all the time"
 msgstr "频率一直在跳动"
 
-#: acfm/ui/help.py:440
+#: acfm/ui/help.py:503
 msgid "This is right: between tasks the processor slows down and saves power."
 msgstr "这是正常的：在任务之间，处理器会减速以节省电能。"
 
-#: acfm/ui/help.py:441
+#: acfm/ui/help.py:504
 msgid "Another program also controls the processor"
 msgstr "另一个程序也在控制处理器"
 
-#: acfm/ui/help.py:442
+#: acfm/ui/help.py:505
 msgid "Two such programs undo each other. Switch off the one that is named."
 msgstr "两个这样的程序会互相抵消设置。请关闭所指出的那个。"
 
-#: acfm/ui/help.py:443 acfm/ui/window.py:65
+#: acfm/ui/help.py:506
+msgid "There is no “Power Mode” in the quick settings"
+msgstr "快速设置中没有“电源模式”"
+
+#: acfm/ui/help.py:507
+msgid "Its place has been taken by the tile “Processor” with the same modes."
+msgstr "它的位置由具有相同模式的“处理器”磁贴取代。"
+
+#: acfm/ui/help.py:508
+msgid "Power Saver is on, but I did not choose it"
+msgstr "“节能”已开启，但我没有选择它"
+
+#: acfm/ui/help.py:509
+msgid "The battery is low, or a program has asked for it. The page Automation shows the reason. Choose another mode, and it stays."
+msgstr "电量低，或者有程序请求了它。“自动化”页面会显示原因。选择其他模式，它就会保持。"
+
+#: acfm/ui/help.py:511 acfm/ui/window.py:64
 msgid "The service is not running"
 msgstr "服务未运行"
 
-#: acfm/ui/help.py:444
+#: acfm/ui/help.py:512
 msgid "Press the button in the window. If it does not help, send a problem report: it holds the last messages of the service."
 msgstr "按下窗口中的按钮。如果无效，请发送问题报告：其中包含服务的最新消息。"
 
-#: acfm/ui/help.py:446
+#: acfm/ui/help.py:514
 msgid "How do I get back to the stock state?"
 msgstr "如何恢复出厂状态？"
 
-#: acfm/ui/help.py:447
+#: acfm/ui/help.py:515
 msgid "About, then Reset. Removing the program also brings everything back."
 msgstr "打开“关于”，然后选择“重置”。卸载程序也会恢复一切。"
 
-#: acfm/ui/help.py:458
+#: acfm/ui/help.py:526
 msgid "Pages"
 msgstr "页面"
 
-#: acfm/ui/help.py:469
+#: acfm/ui/help.py:537
 msgid "Questions and problems"
 msgstr "问题与解答"
 
-#: acfm/ui/help.py:512
+#: acfm/ui/help.py:580
 msgid "Tip"
 msgstr "提示"
 
-#: acfm/ui/help.py:516
+#: acfm/ui/help.py:584
 msgid "Open this page"
 msgstr "打开此页面"
 
-#: acfm/ui/journal.py:78 acfm/ui/labels.py:279 acfm/ui/profile_words.py:9
+#: acfm/ui/journal.py:78 acfm/ui/labels.py:287 acfm/ui/profile_words.py:9
 #: acfm/ui/schedule.py:155
 msgid "Mode"
 msgstr "模式"
@@ -1612,734 +1770,761 @@ msgstr "所有读数、每月损耗和模式比较都将丢失。"
 msgid "Clear"
 msgstr "清除"
 
-#: acfm/ui/labels.py:20
+#: acfm/ui/labels.py:19
+msgid "a program"
+msgstr "某个程序"
+
+#: acfm/ui/labels.py:25
+#, python-brace-format
+msgid "{profile}, because the battery is low"
+msgstr "{profile}，因为电量低"
+
+#: acfm/ui/labels.py:26
+#, python-brace-format
+msgid "{profile}, asked for by {app}"
+msgstr "{profile}，由 {app} 请求"
+
+#: acfm/ui/labels.py:27
 #, python-brace-format
 msgid "{profile}, chosen by you"
 msgstr "{profile}，由您选择"
 
-#: acfm/ui/labels.py:21
+#: acfm/ui/labels.py:28
 #, python-brace-format
 msgid "{profile}, because {app} is running"
 msgstr "{profile}，因为 {app} 正在运行"
 
-#: acfm/ui/labels.py:22
+#: acfm/ui/labels.py:29
 #, python-brace-format
 msgid "{profile}, by the schedule"
 msgstr "{profile},按计划"
 
-#: acfm/ui/labels.py:23
+#: acfm/ui/labels.py:30
 #, python-brace-format
 msgid "{profile}, on mains power"
 msgstr "{profile}，使用外接电源"
 
-#: acfm/ui/labels.py:24
+#: acfm/ui/labels.py:31
 #, python-brace-format
 msgid "{profile}, on battery"
 msgstr "{profile}，使用电池"
 
-#: acfm/ui/labels.py:25
+#: acfm/ui/labels.py:32
 msgid "Frequency fixed in the expert section"
 msgstr "频率已在“专家”部分固定"
 
-#: acfm/ui/labels.py:31
+#: acfm/ui/labels.py:39
 msgid "Performance cores"
 msgstr "性能核心"
 
-#: acfm/ui/labels.py:32
+#: acfm/ui/labels.py:40
 msgid "Efficiency cores"
 msgstr "能效核心"
 
-#: acfm/ui/labels.py:33
+#: acfm/ui/labels.py:41
 msgid "Low-power cores"
 msgstr "低功耗核心"
 
-#: acfm/ui/labels.py:34
+#: acfm/ui/labels.py:42
 msgid "Cores"
 msgstr "核心"
 
-#: acfm/ui/labels.py:38 acfm/ui/scenes.py:365 extension/extension.js:55
+#: acfm/ui/labels.py:46 acfm/ui/scenes.py:365 acfm/ui/settings_art.py:50
+#: extension/extension.js:60
 msgid "GHz"
 msgstr "GHz"
 
-#: acfm/ui/labels.py:52
+#: acfm/ui/labels.py:60
 msgid "MB"
 msgstr "MB"
 
-#: acfm/ui/labels.py:53
+#: acfm/ui/labels.py:61
 msgid "KB"
 msgstr "KB"
 
-#: acfm/ui/labels.py:59
+#: acfm/ui/labels.py:67
 #, python-brace-format
 msgid "{size} nm"
 msgstr "{size} nm"
 
-#: acfm/ui/labels.py:65 acfm/ui/labels.py:72
+#: acfm/ui/labels.py:73 acfm/ui/labels.py:80
 msgid "Frugal, for small desktops"
 msgstr "节能，适合小型台式机"
 
-#: acfm/ui/labels.py:65 acfm/ui/labels.py:67
+#: acfm/ui/labels.py:73 acfm/ui/labels.py:75
 msgid "Desktop, open for overclocking"
 msgstr "台式机，可超频"
 
-#: acfm/ui/labels.py:66
+#: acfm/ui/labels.py:74
 msgid "Desktop, open for overclocking, without graphics"
 msgstr "台式机，可超频，无核显"
 
-#: acfm/ui/labels.py:68 acfm/ui/labels.py:72
+#: acfm/ui/labels.py:76 acfm/ui/labels.py:80
 msgid "Desktop, without graphics"
 msgstr "台式机，无核显"
 
-#: acfm/ui/labels.py:68 acfm/ui/labels.py:69
+#: acfm/ui/labels.py:76 acfm/ui/labels.py:77
 msgid "Workstation"
 msgstr "工作站"
 
-#: acfm/ui/labels.py:71
+#: acfm/ui/labels.py:79
 msgid "Desktop, very large cache"
 msgstr "台式机，超大缓存"
 
-#: acfm/ui/labels.py:71
+#: acfm/ui/labels.py:79
 msgid "Desktop, strong graphics"
 msgstr "台式机，强核显"
 
-#: acfm/ui/labels.py:73
+#: acfm/ui/labels.py:81
 msgid "Fast desktop"
 msgstr "高速台式机"
 
-#: acfm/ui/labels.py:73
+#: acfm/ui/labels.py:81
 msgid "Chromebooks"
 msgstr "Chromebook"
 
-#: acfm/ui/labels.py:78
+#: acfm/ui/labels.py:86
 msgid "Fast laptops"
 msgstr "高性能笔记本"
 
-#: acfm/ui/labels.py:80
+#: acfm/ui/labels.py:88
 msgid "Thin laptops"
 msgstr "轻薄笔记本"
 
-#: acfm/ui/labels.py:87
+#: acfm/ui/labels.py:95
 msgid "SSD"
 msgstr "SSD"
 
-#: acfm/ui/labels.py:87
+#: acfm/ui/labels.py:95
 msgid "Disk"
 msgstr "磁盘"
 
-#: acfm/ui/labels.py:88 acfm/ui/labels.py:89
+#: acfm/ui/labels.py:96 acfm/ui/labels.py:97
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-#: acfm/ui/labels.py:89 acfm/ui/labels.py:112
+#: acfm/ui/labels.py:97 acfm/ui/labels.py:120
 msgid "Chipset"
 msgstr "芯片组"
 
-#: acfm/ui/labels.py:90 acfm/ui/labels.py:91
+#: acfm/ui/labels.py:98 acfm/ui/labels.py:99
 msgid "Graphics"
 msgstr "显卡"
 
-#: acfm/ui/labels.py:91 acfm/ui/labels.py:96 acfm/ui/labels.py:127
+#: acfm/ui/labels.py:99 acfm/ui/labels.py:104 acfm/ui/labels.py:135
 msgid "Board"
 msgstr "主板"
 
-#: acfm/ui/labels.py:91 acfm/ui/labels.py:92
+#: acfm/ui/labels.py:99 acfm/ui/labels.py:100
 msgid "Memory"
 msgstr "内存"
 
-#: acfm/ui/labels.py:92 acfm/ui/scenes.py:725 acfm/ui/scenes.py:755
+#: acfm/ui/labels.py:100 acfm/ui/scenes.py:725 acfm/ui/scenes.py:755
 msgid "Mains"
 msgstr "外接电源"
 
-#: acfm/ui/labels.py:92
+#: acfm/ui/labels.py:100
 msgid "USB-C"
 msgstr "USB-C"
 
-#: acfm/ui/labels.py:93
+#: acfm/ui/labels.py:101
 msgid "Network"
 msgstr "网络"
 
-#: acfm/ui/labels.py:93
+#: acfm/ui/labels.py:101
 msgid "Controller of the laptop"
 msgstr "笔记本电脑控制器"
 
-#: acfm/ui/labels.py:102
+#: acfm/ui/labels.py:110
 #, python-brace-format
 msgid "Power supply, right from {low} to {high} V"
 msgstr "电源供电，正常范围 {low} 至 {high} V"
 
-#: acfm/ui/labels.py:105
+#: acfm/ui/labels.py:113
 #, python-brace-format
 msgid "Case fan {number}"
 msgstr "机箱风扇 {number}"
 
-#: acfm/ui/labels.py:107
+#: acfm/ui/labels.py:115
 msgid "Voltage of the processor"
 msgstr "处理器电压"
 
-#: acfm/ui/labels.py:107
+#: acfm/ui/labels.py:115
 msgid "Rises with the load, falls at rest"
 msgstr "负载时升高，空闲时降低"
 
-#: acfm/ui/labels.py:108
+#: acfm/ui/labels.py:116
 msgid "Input and output of the processor (VTT)"
 msgstr "处理器输入输出 (VTT)"
 
-#: acfm/ui/labels.py:108
+#: acfm/ui/labels.py:116
 msgid "Usually about 1.05 V"
 msgstr "通常约 1.05 V"
 
-#: acfm/ui/labels.py:109 acfm/ui/power.py:51
+#: acfm/ui/labels.py:117 acfm/ui/power.py:51
 msgid "Built-in graphics"
 msgstr "核显"
 
-#: acfm/ui/labels.py:109
+#: acfm/ui/labels.py:117
 msgid "Low while the graphics rest"
 msgstr "核显空闲时较低"
 
-#: acfm/ui/labels.py:110
+#: acfm/ui/labels.py:118
 msgid "Memory controller (System Agent)"
 msgstr "内存控制器(System Agent)"
 
-#: acfm/ui/labels.py:111
+#: acfm/ui/labels.py:119
 msgid "Memory controller and graphics (SoC)"
 msgstr "内存控制器和显卡(SoC)"
 
-#: acfm/ui/labels.py:113
+#: acfm/ui/labels.py:121
 msgid "Memory modules"
 msgstr "内存条"
 
-#: acfm/ui/labels.py:113
+#: acfm/ui/labels.py:121
 msgid "DDR3: 1.5 V, DDR4: 1.2 V, DDR5: 1.1 V; more with XMP"
 msgstr "DDR3:1.5 V,DDR4:1.2 V,DDR5:1.1 V;启用 XMP 时更高"
 
-#: acfm/ui/labels.py:116 acfm/ui/labels.py:136
+#: acfm/ui/labels.py:124 acfm/ui/labels.py:144
 msgid "Standby 3.3 V"
 msgstr "待机 3.3 V"
 
-#: acfm/ui/labels.py:116 acfm/ui/labels.py:117 acfm/ui/labels.py:136
+#: acfm/ui/labels.py:124 acfm/ui/labels.py:125 acfm/ui/labels.py:144
 msgid "Works even when the computer is off"
 msgstr "电脑关机时也在工作"
 
-#: acfm/ui/labels.py:117
+#: acfm/ui/labels.py:125
 msgid "Standby 5 V"
 msgstr "待机 5 V"
 
-#: acfm/ui/labels.py:118 acfm/ui/labels.py:137
+#: acfm/ui/labels.py:126 acfm/ui/labels.py:145
 msgid "Battery of the BIOS"
 msgstr "BIOS 电池"
 
-#: acfm/ui/labels.py:118 acfm/ui/labels.py:137
+#: acfm/ui/labels.py:126 acfm/ui/labels.py:145
 msgid "Change it below about 2.7 V"
 msgstr "低于约 2.7 V 时请更换"
 
-#: acfm/ui/labels.py:119 acfm/ui/labels.py:138
+#: acfm/ui/labels.py:127 acfm/ui/labels.py:146
 msgid "Supply of the sensor chip"
 msgstr "传感器芯片供电"
 
-#: acfm/ui/labels.py:120
+#: acfm/ui/labels.py:128
 msgid "Fan of the processor"
 msgstr "处理器风扇"
 
-#: acfm/ui/labels.py:121
+#: acfm/ui/labels.py:129
 msgid "Second fan of the processor"
 msgstr "处理器第二风扇"
 
-#: acfm/ui/labels.py:122
+#: acfm/ui/labels.py:130
 msgid "Pump of the water cooling"
 msgstr "水冷泵"
 
-#: acfm/ui/labels.py:123
+#: acfm/ui/labels.py:131
 msgid "Fan of the power supply"
 msgstr "电源风扇"
 
-#: acfm/ui/labels.py:124
+#: acfm/ui/labels.py:132
 msgid "Fan of the chipset"
 msgstr "芯片组风扇"
 
-#: acfm/ui/labels.py:125
+#: acfm/ui/labels.py:133
 msgid "Fan of the voltage regulators"
 msgstr "电压调节器风扇"
 
-#: acfm/ui/labels.py:126
+#: acfm/ui/labels.py:134
 msgid "Voltage regulators"
 msgstr "电压调节器"
 
-#: acfm/ui/labels.py:134 acfm/ui/scenes.py:155
+#: acfm/ui/labels.py:142 acfm/ui/scenes.py:155
 #, python-brace-format
 msgid "Core {number}"
 msgstr "核心 {number}"
 
-#: acfm/ui/labels.py:139 acfm/ui/labels.py:140
+#: acfm/ui/labels.py:147 acfm/ui/labels.py:148
 msgid "Whole processor"
 msgstr "整个处理器"
 
-#: acfm/ui/labels.py:140
+#: acfm/ui/labels.py:148
 msgid "The value that controls the fan"
 msgstr "风扇依据此值运行"
 
-#: acfm/ui/labels.py:141
+#: acfm/ui/labels.py:149
 msgid "Whole drive"
 msgstr "整个硬盘"
 
-#: acfm/ui/labels.py:146 acfm/ui/labels.py:279 acfm/ui/power.py:511
+#: acfm/ui/labels.py:154 acfm/ui/labels.py:287 acfm/ui/power.py:511
 msgid "Fan"
 msgstr "风扇"
 
-#: acfm/ui/labels.py:162 acfm/ui/labels.py:166
+#: acfm/ui/labels.py:170 acfm/ui/labels.py:174
 msgid "Wh"
 msgstr "Wh"
 
-#: acfm/ui/labels.py:170
+#: acfm/ui/labels.py:178
 msgid "Mon"
 msgstr "周一"
 
-#: acfm/ui/labels.py:170
+#: acfm/ui/labels.py:178
 msgid "Tue"
 msgstr "周二"
 
-#: acfm/ui/labels.py:170
+#: acfm/ui/labels.py:178
 msgid "Wed"
 msgstr "周三"
 
-#: acfm/ui/labels.py:170
+#: acfm/ui/labels.py:178
 msgid "Thu"
 msgstr "周四"
 
-#: acfm/ui/labels.py:170
+#: acfm/ui/labels.py:178
 msgid "Fri"
 msgstr "周五"
 
-#: acfm/ui/labels.py:170
+#: acfm/ui/labels.py:178
 msgid "Sat"
 msgstr "周六"
 
-#: acfm/ui/labels.py:170
+#: acfm/ui/labels.py:178
 msgid "Sun"
 msgstr "周日"
 
-#: acfm/ui/labels.py:175
+#: acfm/ui/labels.py:183
 #, python-brace-format
 msgid "{count} s"
 msgstr "{count} 秒"
 
-#: acfm/ui/labels.py:183 extension/extension.js:75
+#: acfm/ui/labels.py:191 extension/extension.js:80
 msgid "The processor is very hot"
 msgstr "处理器温度很高"
 
-#: acfm/ui/labels.py:184 extension/extension.js:76
+#: acfm/ui/labels.py:192 extension/extension.js:81
 #, python-brace-format
 msgid "{value}. Check that air can get in and out."
 msgstr "{value}。请检查空气能否流通。"
 
-#: acfm/ui/labels.py:186 extension/extension.js:78
+#: acfm/ui/labels.py:194 extension/extension.js:83
 msgid "The fan has stopped"
 msgstr "风扇已停转"
 
-#: acfm/ui/labels.py:187 extension/extension.js:79
+#: acfm/ui/labels.py:195 extension/extension.js:84
 #, python-brace-format
 msgid "The processor is at {value} and the fan does not turn."
 msgstr "处理器为 {value},但风扇没有转动。"
 
-#: acfm/ui/labels.py:189 extension/extension.js:84
+#: acfm/ui/labels.py:197 extension/extension.js:89
 #, python-brace-format
 msgid "{now} instead of the usual {usual}."
 msgstr "当前 {now},平时为 {usual}。"
 
-#: acfm/ui/labels.py:192 extension/extension.js:87
+#: acfm/ui/labels.py:200 extension/extension.js:92
 #, python-brace-format
 msgid "Most of it goes to {name}."
 msgstr "耗电最多的是 {name}。"
 
-#: acfm/ui/labels.py:193 extension/extension.js:86
+#: acfm/ui/labels.py:201 extension/extension.js:91
 msgid "The battery drains unusually fast"
 msgstr "电池消耗异常快"
 
-#: acfm/ui/labels.py:202 extension/extension.js:64
+#: acfm/ui/labels.py:210 extension/extension.js:69
 #, python-brace-format
 msgid "{minutes} min"
 msgstr "{minutes} 分钟"
 
-#: acfm/ui/labels.py:204 extension/extension.js:66
+#: acfm/ui/labels.py:212 extension/extension.js:71
 msgid "over 100 h"
 msgstr "超过 100 小时"
 
-#: acfm/ui/labels.py:205 extension/extension.js:67
+#: acfm/ui/labels.py:213 extension/extension.js:72
 #, python-brace-format
 msgid "{hours} h {minutes} min"
 msgstr "{hours} 小时 {minutes} 分钟"
 
-#: acfm/ui/labels.py:213
+#: acfm/ui/labels.py:221
 msgid "On"
 msgstr "开"
 
-#: acfm/ui/labels.py:213
+#: acfm/ui/labels.py:221
 msgid "Off"
 msgstr "关"
 
-#: acfm/ui/labels.py:218
+#: acfm/ui/labels.py:226
 msgid "Charging"
 msgstr "正在充电"
 
-#: acfm/ui/labels.py:219
+#: acfm/ui/labels.py:227
 msgid "Discharging"
 msgstr "正在放电"
 
-#: acfm/ui/labels.py:220
+#: acfm/ui/labels.py:228
 msgid "Full"
 msgstr "已充满"
 
-#: acfm/ui/labels.py:221
+#: acfm/ui/labels.py:229
 msgid "Not charging"
 msgstr "未充电"
 
-#: acfm/ui/labels.py:222
+#: acfm/ui/labels.py:230
 msgid "Unknown"
 msgstr "未知"
 
-#: acfm/ui/labels.py:228
+#: acfm/ui/labels.py:236
 msgid "Heat"
 msgstr "温度"
 
-#: acfm/ui/labels.py:228
+#: acfm/ui/labels.py:236
 msgid "It protects itself from overheating"
 msgstr "处理器正在防止过热"
 
-#: acfm/ui/labels.py:229 acfm/ui/power.py:41
+#: acfm/ui/labels.py:237 acfm/ui/power.py:41
 msgid "Lasting power"
 msgstr "持续功率"
 
-#: acfm/ui/labels.py:229
+#: acfm/ui/labels.py:237
 msgid "The limit for long work"
 msgstr "长时间工作的限制"
 
-#: acfm/ui/labels.py:230 acfm/ui/power.py:42
+#: acfm/ui/labels.py:238 acfm/ui/power.py:42
 msgid "Short-term power"
 msgstr "短时功率"
 
-#: acfm/ui/labels.py:230
+#: acfm/ui/labels.py:238
 msgid "The limit for the first seconds"
 msgstr "最初几秒的限制"
 
-#: acfm/ui/labels.py:231
+#: acfm/ui/labels.py:239
 msgid "Power supply of the board"
 msgstr "主板供电"
 
-#: acfm/ui/labels.py:231
+#: acfm/ui/labels.py:239
 msgid "Current or hot voltage regulators"
 msgstr "电流或稳压器过热"
 
-#: acfm/ui/labels.py:232
+#: acfm/ui/labels.py:240
 msgid "Several busy cores"
 msgstr "多个核心繁忙"
 
-#: acfm/ui/labels.py:232
+#: acfm/ui/labels.py:240
 msgid "Normal: the top turbo is for one or two"
 msgstr "正常：最高睿频仅用于一两个核心"
 
-#: acfm/ui/labels.py:233 acfm/ui/pages.py:295 acfm/ui/profile_words.py:14
-#: acfm/ui/profile_words.py:54 acfm/ui/tools.py:70
+#: acfm/ui/labels.py:241 acfm/ui/pages.py:315 acfm/ui/profile_words.py:15
+#: acfm/ui/profile_words.py:57 acfm/ui/tools.py:70
 msgid "Thermal guard"
 msgstr "过热保护"
 
-#: acfm/ui/labels.py:233
+#: acfm/ui/labels.py:241
 msgid "Of this program"
 msgstr "来自本程序"
 
-#: acfm/ui/labels.py:234
+#: acfm/ui/labels.py:242
 msgid "Your settings"
 msgstr "您的设置"
 
-#: acfm/ui/labels.py:234
+#: acfm/ui/labels.py:242
 msgid "Mode, turbo or frequency"
 msgstr "模式、睿频或频率"
 
-#: acfm/ui/labels.py:249
+#: acfm/ui/labels.py:257
 msgid "Saving"
 msgstr "省电"
 
-#: acfm/ui/labels.py:250 acfm/ui/profile_words.py:60
+#: acfm/ui/labels.py:258 acfm/ui/profile_words.py:63
 msgid "Cool"
 msgstr "凉爽"
 
-#: acfm/ui/labels.py:251 acfm/ui/profile_words.py:60
-#: acfm/ui/profile_words.py:155
+#: acfm/ui/labels.py:259 acfm/ui/profile_words.py:63
+#: acfm/ui/profile_words.py:160
 msgid "Quiet"
 msgstr "安静"
 
-#: acfm/ui/labels.py:253
+#: acfm/ui/labels.py:261
 msgid "Lively"
 msgstr "较快"
 
-#: acfm/ui/labels.py:254
+#: acfm/ui/labels.py:262
 msgid "Fast"
 msgstr "快速"
 
-#: acfm/ui/labels.py:255
+#: acfm/ui/labels.py:263
 msgid "Highest power"
 msgstr "最高功率"
 
-#: acfm/ui/labels.py:256
+#: acfm/ui/labels.py:264
 msgid "Own setting of the maker"
 msgstr "制造商自定义设置"
 
-#: acfm/ui/labels.py:261 acfm/ui/labels.py:267
+#: acfm/ui/labels.py:269 acfm/ui/labels.py:275
 msgid "at rest"
 msgstr "停转"
 
-#: acfm/ui/labels.py:262
+#: acfm/ui/labels.py:270
 #, python-brace-format
 msgid "{count} rpm"
 msgstr "{count} 转/分"
 
-#: acfm/ui/labels.py:267
+#: acfm/ui/labels.py:275
 #, python-brace-format
 msgid "about {value} %"
 msgstr "约 {value} %"
 
-#: acfm/ui/labels.py:279
+#: acfm/ui/labels.py:287
 msgid "Current ceiling"
 msgstr "当前上限"
 
-#: acfm/ui/labels.py:279
+#: acfm/ui/labels.py:287
 msgid "Frequency range"
 msgstr "频率范围"
 
-#: acfm/ui/pages.py:154
+#: acfm/ui/pages.py:157
 #, python-brace-format
 msgid "Limiting to {value} of top speed"
 msgstr "限制为最高速度的 {value}"
 
-#: acfm/ui/pages.py:159
+#: acfm/ui/pages.py:162
 msgid "Turbo: the program decides"
 msgstr "睿频：由程序决定"
 
-#: acfm/ui/pages.py:160
+#: acfm/ui/pages.py:163
 msgid "Turbo: the processor decides"
 msgstr "睿频：由处理器决定"
 
-#: acfm/ui/pages.py:161
+#: acfm/ui/pages.py:164
 msgid "Turbo is off"
 msgstr "睿频已关闭"
 
-#: acfm/ui/pages.py:168
+#: acfm/ui/pages.py:171
 msgid "Core speed"
 msgstr "核心速度"
 
-#: acfm/ui/pages.py:168
+#: acfm/ui/pages.py:171
 msgid "Each dot is a core. It moves along the scale as the core speeds up."
 msgstr "每个点代表一个核心，速度越快越靠右。"
 
-#: acfm/ui/pages.py:173
+#: acfm/ui/pages.py:176
 msgid "Limits"
 msgstr "限制"
 
-#: acfm/ui/pages.py:173
+#: acfm/ui/pages.py:176
 msgid "They apply in every mode. The thermal guard can go lower."
 msgstr "适用于所有模式。过热保护可以降得更低。"
 
-#: acfm/ui/pages.py:174 acfm/ui/pages.py:207 acfm/ui/power.py:42
-#: acfm/ui/profile_words.py:10 acfm/ui/scenes.py:531 acfm/ui/scenes.py:1093
+#: acfm/ui/pages.py:177 acfm/ui/pages.py:210 acfm/ui/power.py:42
+#: acfm/ui/profile_words.py:10 acfm/ui/scenes.py:531 acfm/ui/scenes.py:1098
 msgid "Turbo boost"
 msgstr "睿频加速"
 
-#: acfm/ui/pages.py:175 acfm/ui/profile_words.py:70
+#: acfm/ui/pages.py:178 acfm/ui/profile_words.py:73
 msgid "By mode"
 msgstr "按模式决定"
 
-#: acfm/ui/pages.py:175 acfm/ui/profile_words.py:70
+#: acfm/ui/pages.py:178 acfm/ui/profile_words.py:73
 msgid "Always on"
 msgstr "始终开启"
 
-#: acfm/ui/pages.py:175 acfm/ui/profile_words.py:70
+#: acfm/ui/pages.py:178 acfm/ui/profile_words.py:73
 msgid "Always off"
 msgstr "始终关闭"
 
-#: acfm/ui/pages.py:178 acfm/ui/profile_words.py:11
+#: acfm/ui/pages.py:181 acfm/ui/profile_words.py:11
 msgid "Highest frequency"
 msgstr "最高频率"
 
-#: acfm/ui/pages.py:179 acfm/ui/pages.py:189
+#: acfm/ui/pages.py:182 acfm/ui/pages.py:192
 msgid "Percent of what the processor can do"
 msgstr "占处理器最大值的百分比"
 
-#: acfm/ui/pages.py:184
+#: acfm/ui/pages.py:187
 msgid "Own limit on battery"
 msgstr "使用电池时单独的上限"
 
-#: acfm/ui/pages.py:185
+#: acfm/ui/pages.py:188
 msgid "Otherwise the same as above"
 msgstr "否则与上面相同"
 
-#: acfm/ui/pages.py:188 acfm/ui/profile_words.py:12
+#: acfm/ui/pages.py:191 acfm/ui/profile_words.py:12
 msgid "Highest frequency on battery"
 msgstr "使用电池时的最高频率"
 
-#: acfm/ui/pages.py:193 acfm/ui/profile_words.py:13
+#: acfm/ui/pages.py:196 acfm/ui/profile_words.py:14
 msgid "Quick reaction"
 msgstr "快速响应"
 
-#: acfm/ui/pages.py:194
+#: acfm/ui/pages.py:197
 msgid "Speeds up at once after waiting for a disk or the network. Only on mains power."
 msgstr "等待磁盘或网络后立即加速。仅在接通电源时。"
 
-#: acfm/ui/pages.py:200 acfm/ui/window.py:53 acfm/ui/window.py:55
-#: acfm/ui/window.py:59 acfm/ui/window.py:248
+#: acfm/ui/pages.py:203 acfm/ui/window.py:52 acfm/ui/window.py:54
+#: acfm/ui/window.py:58 acfm/ui/window.py:242
 msgid "Details"
 msgstr "详细信息"
 
-#: acfm/ui/pages.py:203 acfm/ui/power.py:49
+#: acfm/ui/pages.py:206 acfm/ui/power.py:49
 msgid "Cores and threads"
 msgstr "核心和线程"
 
-#: acfm/ui/pages.py:204
+#: acfm/ui/pages.py:207
 msgid "Kernel driver"
 msgstr "内核驱动"
 
-#: acfm/ui/pages.py:205 acfm/ui/power.py:43
+#: acfm/ui/pages.py:208 acfm/ui/power.py:43
 msgid "Governor"
 msgstr "调频器"
 
-#: acfm/ui/pages.py:206
+#: acfm/ui/pages.py:209
 msgid "Energy preference"
 msgstr "能耗偏好 (EPP)"
 
-#: acfm/ui/pages.py:208 acfm/ui/power.py:52
+#: acfm/ui/pages.py:211 acfm/ui/power.py:52
 msgid "Critical temperature"
 msgstr "临界温度"
 
-#: acfm/ui/pages.py:213
+#: acfm/ui/pages.py:216
 msgid "What holds the processor back"
 msgstr "是什么限制了处理器"
 
-#: acfm/ui/pages.py:214
+#: acfm/ui/pages.py:217
 msgid "Why it does not run at its top speed under load. The strips show when, the percent how much of the busy time."
 msgstr "为什么满载时没有达到最高速度。条纹显示发生的时间，百分比显示占负载时间的比例。"
 
-#: acfm/ui/pages.py:218
+#: acfm/ui/pages.py:221
 msgid "Load by core"
 msgstr "各核心负载"
 
-#: acfm/ui/pages.py:218
+#: acfm/ui/pages.py:221
 msgid "The last minutes, from cold to hot."
 msgstr "最近几分钟：颜色越亮，负载越高。"
 
-#: acfm/ui/pages.py:237 acfm/ui/profile_art.py:314 acfm/ui/profile_words.py:84
-#: acfm/ui/profile_words.py:94
+#: acfm/ui/pages.py:240 acfm/ui/profile_art.py:317 acfm/ui/profile_words.py:89
+#: acfm/ui/profile_words.py:99
 msgid "None"
 msgstr "无"
 
-#: acfm/ui/pages.py:266
+#: acfm/ui/pages.py:271
 msgid "What decides the mode"
 msgstr "模式由什么决定"
 
-#: acfm/ui/pages.py:267
-msgid "The bright line is in force now. A listed program comes first."
-msgstr "亮线是当前生效的规则。列表中的程序优先。"
+#: acfm/ui/pages.py:272
+msgid "The bright line is in force now. The higher a reason stands, the more it counts."
+msgstr "亮线表示当前生效的规则。位置越高的原因越优先。"
 
-#: acfm/ui/pages.py:270
+#: acfm/ui/pages.py:275
 msgid "These rules are waiting"
 msgstr "这些规则正在等待"
 
-#: acfm/ui/pages.py:271
+#: acfm/ui/pages.py:276
 msgid "You chose a mode yourself, so it stays the same on mains and on battery."
 msgstr "您手动选择了模式，因此使用电源和电池时都保持不变。"
 
-#: acfm/ui/pages.py:273
+#: acfm/ui/pages.py:278
 msgid "Switch to Automatic"
 msgstr "切换到自动"
 
-#: acfm/ui/pages.py:282
+#: acfm/ui/pages.py:287
 msgid "All these settings in one file: for another computer, for later, or for others. You always see what would change before a profile is used."
 msgstr "这些设置都在一个文件里：用于另一台电脑、留待以后或分享给别人。使用配置文件之前，您总能看到会改变什么。"
 
-#: acfm/ui/pages.py:288
+#: acfm/ui/pages.py:293
 msgid "Automatic mode"
 msgstr "自动模式"
 
-#: acfm/ui/pages.py:288
+#: acfm/ui/pages.py:293
 msgid "Used when the mode is set to Automatic."
 msgstr "选择“自动”模式时生效。"
 
-#: acfm/ui/pages.py:289 acfm/ui/profile_words.py:9 acfm/ui/scenes.py:826
-#: extension/extension.js:352
+#: acfm/ui/pages.py:294 acfm/ui/profile_words.py:9 acfm/ui/scenes.py:831
+#: extension/extension.js:357
 msgid "On mains power"
 msgstr "使用外接电源时"
 
-#: acfm/ui/pages.py:290 acfm/ui/profile_words.py:10 acfm/ui/scenes.py:827
+#: acfm/ui/pages.py:295 acfm/ui/profile_words.py:10 acfm/ui/scenes.py:832
 msgid "On battery"
 msgstr "使用电池时"
 
-#: acfm/ui/pages.py:296
+#: acfm/ui/pages.py:299 acfm/ui/profile_words.py:13
+msgid "Power Saver at a low battery"
+msgstr "电量低时节能"
+
+#: acfm/ui/pages.py:300
+msgid "In every mode. A mode that you choose after that stays."
+msgstr "适用于任何模式。之后选择的模式会保持。"
+
+#: acfm/ui/pages.py:304
+msgid "At this charge or less, %"
+msgstr "电量不高于此值时，%"
+
+#: acfm/ui/pages.py:316
 msgid "Lowers the frequency step by step while the processor stays too hot. Works even when this window is closed."
 msgstr "处理器过热时逐步降低频率。关闭此窗口后仍然有效。"
 
-#: acfm/ui/pages.py:298
+#: acfm/ui/pages.py:318
 msgid "Protect from overheating"
 msgstr "防止过热"
 
-#: acfm/ui/pages.py:303 acfm/ui/profile_words.py:14
+#: acfm/ui/pages.py:323 acfm/ui/profile_words.py:15
 msgid "Own temperature limit"
 msgstr "自定义温度上限"
 
-#: acfm/ui/pages.py:306
+#: acfm/ui/pages.py:326
 msgid "Limit, °C"
 msgstr "上限，°C"
 
-#: acfm/ui/pages.py:312 acfm/ui/power.py:509 acfm/ui/profile_words.py:15
-#: acfm/ui/profile_words.py:54
+#: acfm/ui/pages.py:332 acfm/ui/power.py:509 acfm/ui/profile_words.py:16
+#: acfm/ui/profile_words.py:57
 msgid "Programs"
 msgstr "程序"
 
-#: acfm/ui/pages.py:313
+#: acfm/ui/pages.py:333
 msgid "Automatic mode switches to Performance while one of them is running."
 msgstr "其中任一程序运行时，自动模式会切换到“性能”。"
 
-#: acfm/ui/pages.py:314 acfm/ui/profile_words.py:15
+#: acfm/ui/pages.py:334 acfm/ui/profile_words.py:16
 msgid "Watch for programs"
 msgstr "监视程序"
 
-#: acfm/ui/pages.py:318
+#: acfm/ui/pages.py:338
 msgid "Add a process name"
 msgstr "添加进程名称"
 
-#: acfm/ui/pages.py:324 acfm/ui/profile_words.py:17 acfm/ui/profile_words.py:55
+#: acfm/ui/pages.py:344 acfm/ui/profile_words.py:18 acfm/ui/profile_words.py:58
 msgid "Warnings"
 msgstr "警告"
 
-#: acfm/ui/pages.py:325
+#: acfm/ui/pages.py:345
 msgid "As a notification of the desktop, also when this window is closed."
 msgstr "以桌面通知的形式,窗口关闭时也会提醒。"
 
-#: acfm/ui/pages.py:328 acfm/ui/profile_words.py:92
+#: acfm/ui/pages.py:348 acfm/ui/profile_words.py:97
 msgid "Too hot"
 msgstr "过热"
 
-#: acfm/ui/pages.py:328
+#: acfm/ui/pages.py:348
 msgid "Just below the critical temperature"
 msgstr "略低于临界温度"
 
-#: acfm/ui/pages.py:329 acfm/ui/profile_words.py:92
+#: acfm/ui/pages.py:349 acfm/ui/profile_words.py:97
 msgid "Fan has stopped"
 msgstr "风扇停转"
 
-#: acfm/ui/pages.py:329
+#: acfm/ui/pages.py:349
 msgid "Although the processor is warm"
 msgstr "而处理器是热的"
 
-#: acfm/ui/pages.py:330 acfm/ui/profile_words.py:93
+#: acfm/ui/pages.py:350 acfm/ui/profile_words.py:98
 msgid "Battery drains fast"
 msgstr "电池消耗过快"
 
-#: acfm/ui/pages.py:331
+#: acfm/ui/pages.py:351
 msgid "Much more than usual on this computer, for five minutes"
 msgstr "连续五分钟远高于此电脑的平时水平"
 
-#: acfm/ui/pages.py:384
+#: acfm/ui/pages.py:418
 #, python-brace-format
 msgid "Starts at {value}"
 msgstr "达到 {value} 时启动"
 
-#: acfm/ui/pages.py:398
+#: acfm/ui/pages.py:432
 #, python-brace-format
 msgid "Remove {name}"
 msgstr "移除 {name}"
@@ -2608,7 +2793,7 @@ msgstr "有些笔记本电脑要等风扇转动过一次后才会显示。菜单
 msgid "Mode of the maker"
 msgstr "制造商模式"
 
-#: acfm/ui/power.py:370 acfm/ui/profile_words.py:59
+#: acfm/ui/power.py:370 acfm/ui/profile_words.py:62
 msgid "Follows the mode"
 msgstr "跟随模式"
 
@@ -2676,7 +2861,7 @@ msgstr "关闭"
 msgid "on"
 msgstr "开启"
 
-#: acfm/ui/profile_art.py:49 acfm/ui/profile_words.py:82
+#: acfm/ui/profile_art.py:49 acfm/ui/profile_words.py:87
 #, python-brace-format
 msgid "up to {value} %"
 msgstr "最高 {value} %"
@@ -2694,246 +2879,259 @@ msgstr "没有程序"
 msgid "With the profile"
 msgstr "使用配置文件后"
 
-#: acfm/ui/profile_words.py:13
+#: acfm/ui/profile_words.py:14
 msgid "Cooling mode of the maker"
 msgstr "厂商的散热模式"
 
-#: acfm/ui/profile_words.py:16 acfm/ui/profile_words.py:55
+#: acfm/ui/profile_words.py:17 acfm/ui/profile_words.py:58
 msgid "Charge limit"
 msgstr "充电上限"
 
-#: acfm/ui/profile_words.py:16 acfm/ui/profile_words.py:54
+#: acfm/ui/profile_words.py:17 acfm/ui/profile_words.py:57
 #: acfm/ui/schedule.py:81
 msgid "Schedule"
 msgstr "计划"
 
-#: acfm/ui/profile_words.py:23
+#: acfm/ui/profile_words.py:24
 msgid "Automatic follows the rules below. Any other mode stays on until you change it."
 msgstr "自动模式遵循下面的规则。其他模式会一直保持，直到您更改。"
 
-#: acfm/ui/profile_words.py:25
+#: acfm/ui/profile_words.py:26
 msgid "The mode that Automatic takes while the computer is plugged in."
 msgstr "接通电源时自动模式所用的模式。"
 
-#: acfm/ui/profile_words.py:26
+#: acfm/ui/profile_words.py:27
 msgid "The mode that Automatic takes while the computer runs on its battery."
 msgstr "使用电池时自动模式所用的模式。"
 
-#: acfm/ui/profile_words.py:28
+#: acfm/ui/profile_words.py:29
 msgid "With turbo the processor runs above its normal speed for a while. Without it the computer is cooler and quieter, but slower in heavy work."
 msgstr "开启睿频时，处理器会在一段时间内超过正常速度运行。关闭后电脑更凉、更安静，但繁重任务会变慢。"
 
-#: acfm/ui/profile_words.py:30
+#: acfm/ui/profile_words.py:31
 msgid "The processor never runs faster than this share of its highest frequency. Lower means cooler and slower, in every mode."
 msgstr "处理器绝不会超过其最高频率的这一比例。数值越低，在任何模式下都更凉、更慢。"
 
-#: acfm/ui/profile_words.py:32
+#: acfm/ui/profile_words.py:33
 msgid "The same limit while the computer runs on its battery."
 msgstr "电脑使用电池时的同一上限。"
 
-#: acfm/ui/profile_words.py:33
+#: acfm/ui/profile_words.py:34
+msgid "At this charge or less the computer saves energy, whichever mode is set. A mode that you choose after that stays."
+msgstr "电量不高于此值时，无论设置了哪种模式，电脑都会节能。之后选择的模式会保持。"
+
+#: acfm/ui/profile_words.py:36
 msgid "Whether the processor itself or the program decides when turbo goes on."
 msgstr "由处理器自己还是由程序决定何时开启睿频。"
 
-#: acfm/ui/profile_words.py:35
+#: acfm/ui/profile_words.py:38
 msgid "How the maker's own control handles fans and power. Quiet modes let the computer get warmer."
 msgstr "厂商自带的控制如何处理风扇和功率。安静模式下电脑会更热。"
 
-#: acfm/ui/profile_words.py:37
+#: acfm/ui/profile_words.py:40
 msgid "After waiting for a disk or the network the processor speeds up sooner. Uses a little more power, only on mains."
 msgstr "等待磁盘或网络之后，处理器会更早提速。耗电略多，仅在接通电源时有效。"
 
-#: acfm/ui/profile_words.py:39
+#: acfm/ui/profile_words.py:42
 msgid "Lowers the frequency step by step when the processor gets too hot."
 msgstr "处理器过热时逐步降低频率。"
 
-#: acfm/ui/profile_words.py:40
+#: acfm/ui/profile_words.py:43
 msgid "The temperature at which the thermal guard begins to work."
 msgstr "过热保护开始工作的温度。"
 
-#: acfm/ui/profile_words.py:41
+#: acfm/ui/profile_words.py:44
 msgid "Automatic switches to Performance while a program of the list runs."
 msgstr "列表中的程序运行时，自动模式会切换到性能模式。"
 
-#: acfm/ui/profile_words.py:42
+#: acfm/ui/profile_words.py:45
 msgid "The list of programs for which Automatic switches to Performance."
 msgstr "会让自动模式切换到性能模式的程序列表。"
 
-#: acfm/ui/profile_words.py:43
+#: acfm/ui/profile_words.py:46
 msgid "Charging stops here, so that the battery lasts for more years. One charge then lasts for less time."
 msgstr "充电到此为止，让电池能用更多年。相应地，每次充电的使用时间会缩短。"
 
-#: acfm/ui/profile_words.py:45
+#: acfm/ui/profile_words.py:48
 msgid "Times of the day at which Automatic takes a mode of its own."
 msgstr "自动模式使用专门模式的时段。"
 
-#: acfm/ui/profile_words.py:46
+#: acfm/ui/profile_words.py:49
 msgid "Notifications about heat, a stopped fan and a battery that drains fast."
 msgstr "关于过热、风扇停转和电池快速耗电的通知。"
 
-#: acfm/ui/profile_words.py:53
+#: acfm/ui/profile_words.py:56
 msgid "Modes on mains and on battery"
 msgstr "接通电源和使用电池时的模式"
 
-#: acfm/ui/profile_words.py:53
+#: acfm/ui/profile_words.py:56
 msgid "Speed, turbo and cooling mode"
 msgstr "速度、睿频和散热模式"
 
-#: acfm/ui/profile_words.py:59
+#: acfm/ui/profile_words.py:62
 msgid "Not touched"
 msgstr "不改动"
 
-#: acfm/ui/profile_words.py:60
+#: acfm/ui/profile_words.py:63
 msgid "Low power"
 msgstr "低功率"
 
-#: acfm/ui/profile_words.py:61
+#: acfm/ui/profile_words.py:64
 msgid "Balanced, faster"
 msgstr "平衡，更快"
 
-#: acfm/ui/profile_words.py:62
+#: acfm/ui/profile_words.py:65
 msgid "Most power"
 msgstr "最大功率"
 
-#: acfm/ui/profile_words.py:74
+#: acfm/ui/profile_words.py:77
 msgid "As on mains"
 msgstr "与接通电源时相同"
 
-#: acfm/ui/profile_words.py:76
+#: acfm/ui/profile_words.py:79
+#, python-brace-format
+msgid "at {value} % or less"
+msgstr "不高于 {value} %"
+
+#: acfm/ui/profile_words.py:79
+msgid "Never"
+msgstr "从不"
+
+#: acfm/ui/profile_words.py:81
 msgid "The processor"
 msgstr "处理器"
 
-#: acfm/ui/profile_words.py:76
+#: acfm/ui/profile_words.py:81
 msgid "The program"
 msgstr "程序"
 
-#: acfm/ui/profile_words.py:80
+#: acfm/ui/profile_words.py:85
 msgid "Chosen by the program"
 msgstr "由程序选择"
 
-#: acfm/ui/profile_words.py:82
+#: acfm/ui/profile_words.py:87
 msgid "Full charge"
 msgstr "充满"
 
-#: acfm/ui/profile_words.py:90
+#: acfm/ui/profile_words.py:95
 msgid "Empty"
 msgstr "空"
 
-#: acfm/ui/profile_words.py:100
+#: acfm/ui/profile_words.py:105
 msgid "This computer does not allow a charge limit."
 msgstr "这台电脑不支持充电上限。"
 
-#: acfm/ui/profile_words.py:101
+#: acfm/ui/profile_words.py:106
 msgid "This computer has no battery."
 msgstr "这台电脑没有电池。"
 
-#: acfm/ui/profile_words.py:102
+#: acfm/ui/profile_words.py:107
 msgid "This processor has no turbo that can be switched."
 msgstr "这款处理器没有可切换的睿频。"
 
-#: acfm/ui/profile_words.py:103
+#: acfm/ui/profile_words.py:108
 msgid "This computer has no cooling mode of that name."
 msgstr "这台电脑没有该名称的散热模式。"
 
-#: acfm/ui/profile_words.py:104
+#: acfm/ui/profile_words.py:109
 msgid "Above the critical temperature of this processor. The present limit stays."
 msgstr "高于这款处理器的临界温度。保留当前的上限。"
 
-#: acfm/ui/profile_words.py:111
+#: acfm/ui/profile_words.py:116
 msgid "The profile switches the thermal guard off. The processor then protects itself only at its critical temperature."
 msgstr "该配置文件会关闭过热保护。此后处理器只有在达到临界温度时才会自我保护。"
 
-#: acfm/ui/profile_words.py:113
+#: acfm/ui/profile_words.py:118
 msgid "The thermal guard would begin later than now, so the processor may get hotter."
 msgstr "过热保护会比现在更晚启动，因此处理器可能更热。"
 
-#: acfm/ui/profile_words.py:115
+#: acfm/ui/profile_words.py:120
 msgid "The processor would be limited to less than half of its speed. The computer may feel slow."
 msgstr "处理器会被限制在不到一半的速度。电脑可能会变慢。"
 
-#: acfm/ui/profile_words.py:117
+#: acfm/ui/profile_words.py:122
 msgid "You would no longer be warned about overheating."
 msgstr "您将不再收到过热警告。"
 
-#: acfm/ui/profile_words.py:124
+#: acfm/ui/profile_words.py:129
 msgid "The program finds this by itself."
 msgstr "程序会自行判断。"
 
-#: acfm/ui/profile_words.py:125
+#: acfm/ui/profile_words.py:130
 msgid "Set by the mode."
 msgstr "由模式决定。"
 
-#: acfm/ui/profile_words.py:126
+#: acfm/ui/profile_words.py:131
 msgid "Used only on mains, to save the battery."
 msgstr "仅在接通电源时使用，以节省电池。"
 
-#: acfm/ui/profile_words.py:127
+#: acfm/ui/profile_words.py:132
 msgid "The program keeps the cooling mode that you choose with the Fn key."
 msgstr "程序会保留您用 Fn 键选择的散热模式。"
 
-#: acfm/ui/profile_words.py:128
+#: acfm/ui/profile_words.py:133
 msgid "The processor chooses its lowest frequency itself. A higher one would only heat it."
 msgstr "处理器自行选择最低频率。调高只会让它发热。"
 
-#: acfm/ui/profile_words.py:130
+#: acfm/ui/profile_words.py:135
 msgid "This computer does not let programs limit the frequency."
 msgstr "这台电脑不允许程序限制频率。"
 
-#: acfm/ui/profile_words.py:136
+#: acfm/ui/profile_words.py:141
 #, python-brace-format
 msgid "In the file: {frequency}. For your processor this is {percent}."
 msgstr "文件中为 {frequency}。对您的处理器来说是 {percent}。"
 
-#: acfm/ui/profile_words.py:142
+#: acfm/ui/profile_words.py:147
 msgid "The file is too large for a profile."
 msgstr "文件太大，不可能是配置文件。"
 
-#: acfm/ui/profile_words.py:143
+#: acfm/ui/profile_words.py:148
 msgid "The file is not a text file."
 msgstr "该文件不是文本文件。"
 
-#: acfm/ui/profile_words.py:144
+#: acfm/ui/profile_words.py:149
 msgid "This is not a profile of auto-cpufreq mod or auto-cpufreq."
 msgstr "这不是 auto-cpufreq mod 或 auto-cpufreq 的配置文件。"
 
-#: acfm/ui/profile_words.py:145
+#: acfm/ui/profile_words.py:150
 msgid "The profile was made by a newer version. Update the program first."
 msgstr "该配置文件由更新的版本制作。请先更新程序。"
 
-#: acfm/ui/profile_words.py:146
+#: acfm/ui/profile_words.py:151
 msgid "The profile has no setting that this program knows."
 msgstr "该配置文件中没有本程序认识的设置。"
 
-#: acfm/ui/profile_words.py:147
+#: acfm/ui/profile_words.py:152
 #, python-brace-format
 msgid "The profile has a value that is not allowed: {detail}"
 msgstr "该配置文件含有不允许的值：{detail}"
 
-#: acfm/ui/profile_words.py:155
+#: acfm/ui/profile_words.py:160
 msgid "No turbo and little heat, so the fan rests. For reading and for the night."
 msgstr "不开睿频，发热少，风扇可以休息。适合阅读和夜间。"
 
-#: acfm/ui/profile_words.py:157
+#: acfm/ui/profile_words.py:162
 msgid "Games"
 msgstr "游戏"
 
-#: acfm/ui/profile_words.py:157
+#: acfm/ui/profile_words.py:162
 msgid "Full speed on mains. The fan may get loud."
 msgstr "接通电源时全速运行。风扇可能较吵。"
 
-#: acfm/ui/profile_words.py:158
+#: acfm/ui/profile_words.py:163
 msgid "On the road"
 msgstr "外出"
 
-#: acfm/ui/profile_words.py:158
+#: acfm/ui/profile_words.py:163
 msgid "On battery: Power Saver and speed up to 70 %."
 msgstr "使用电池时：节能模式，速度最高 70 %。"
 
-#: acfm/ui/profile_words.py:163
+#: acfm/ui/profile_words.py:168
 msgid "Another person made this profile for another computer. It can make yours slower, hotter or louder, or shorten the time on battery. The program checks the values, but cannot know whether they suit your computer. The authors of the program are not liable for the results."
 msgstr "该配置文件由他人为另一台电脑制作。它可能让您的电脑更慢、更热、更吵，或缩短电池使用时间。程序会检查数值，但无法知道它们是否适合您的电脑。程序作者不对后果负责。"
 
-#: acfm/ui/profile_words.py:170
+#: acfm/ui/profile_words.py:175
 msgid "I have looked at the changes and take full responsibility for using this profile on my computer"
 msgstr "我已查看这些变化，并对在我的电脑上使用该配置文件承担全部责任"
 
@@ -2993,7 +3191,7 @@ msgstr "打开配置文件"
 msgid "This file cannot be used"
 msgstr "无法使用该文件"
 
-#: acfm/ui/profiles.py:176 acfm/ui/profiles.py:467 acfm/ui/window.py:231
+#: acfm/ui/profiles.py:176 acfm/ui/profiles.py:467 acfm/ui/window.py:225
 msgid "Close"
 msgstr "关闭"
 
@@ -3139,8 +3337,8 @@ msgstr "已复制"
 msgid "The page holds only the beginning. The whole report is copied: paste it there with Ctrl+V."
 msgstr "页面只能容纳开头部分。完整报告已复制：请在那里用 Ctrl+V 粘贴。"
 
-#: acfm/ui/scenes.py:124 acfm/ui/scenes.py:363 acfm/ui/scenes.py:1091
-#: acfm/ui/tools.py:293 acfm/ui/window.py:398
+#: acfm/ui/scenes.py:124 acfm/ui/scenes.py:363 acfm/ui/scenes.py:1096
+#: acfm/ui/settings.py:343 acfm/ui/tools.py:293
 msgid "CPU load"
 msgstr "处理器负载"
 
@@ -3156,8 +3354,8 @@ msgstr "过热保护正在限制频率"
 msgid "The thermal guard is off"
 msgstr "过热保护已关闭"
 
-#: acfm/ui/scenes.py:188 acfm/ui/scenes.py:364 acfm/ui/tools.py:294
-#: acfm/ui/window.py:397 extension/extension.js:216
+#: acfm/ui/scenes.py:188 acfm/ui/scenes.py:364 acfm/ui/settings.py:342
+#: acfm/ui/tools.py:294 extension/extension.js:221
 msgid "Frequency"
 msgstr "频率"
 
@@ -3180,7 +3378,7 @@ msgstr "{count} 分钟前"
 msgid "{count} s ago"
 msgstr "{count} 秒前"
 
-#: acfm/ui/scenes.py:546 acfm/ui/scenes.py:954
+#: acfm/ui/scenes.py:546 acfm/ui/scenes.py:959
 #, python-brace-format
 msgid "base {value}"
 msgstr "基础 {value}"
@@ -3198,94 +3396,102 @@ msgstr "当前：没有限制"
 msgid "{value} Wh used since the window was opened"
 msgstr "打开窗口以来已用 {value} Wh"
 
-#: acfm/ui/scenes.py:822
+#: acfm/ui/scenes.py:821
+msgid "Another program asks for it"
+msgstr "其他程序请求"
+
+#: acfm/ui/scenes.py:823 extension/extension.js:44
+msgid "Battery is low"
+msgstr "电量低"
+
+#: acfm/ui/scenes.py:827
 msgid "A listed program runs"
 msgstr "列表中的程序正在运行"
 
-#: acfm/ui/scenes.py:824
+#: acfm/ui/scenes.py:829
 msgid "Time of the schedule"
 msgstr "计划时间"
 
-#: acfm/ui/scenes.py:946 acfm/ui/usage.py:235 acfm/ui/usage.py:237
+#: acfm/ui/scenes.py:951 acfm/ui/usage.py:235 acfm/ui/usage.py:237
 #, python-brace-format
 msgid "now {value}"
 msgstr "当前 {value}"
 
-#: acfm/ui/scenes.py:1006
+#: acfm/ui/scenes.py:1011
 msgid "miscalculated"
 msgstr "计算出错"
 
-#: acfm/ui/scenes.py:1020
+#: acfm/ui/scenes.py:1025
 msgid "Work and speed over a few seconds"
 msgstr "几秒内的工作与速度"
 
-#: acfm/ui/scenes.py:1054
+#: acfm/ui/scenes.py:1059
 msgid "work"
 msgstr "工作"
 
-#: acfm/ui/scenes.py:1054
+#: acfm/ui/scenes.py:1059
 msgid "speed"
 msgstr "速度"
 
-#: acfm/ui/scenes.py:1109
+#: acfm/ui/scenes.py:1114
 msgid "turbo from here"
 msgstr "从此处开启睿频"
 
-#: acfm/ui/scenes.py:1147
+#: acfm/ui/scenes.py:1152
 msgid "Short task"
 msgstr "短任务"
 
-#: acfm/ui/scenes.py:1147 acfm/ui/scenes.py:1149 acfm/ui/scenes.py:1150
+#: acfm/ui/scenes.py:1152 acfm/ui/scenes.py:1154 acfm/ui/scenes.py:1155
 msgid "less is better"
 msgstr "越少越好"
 
-#: acfm/ui/scenes.py:1147
+#: acfm/ui/scenes.py:1152
 msgid "ms"
 msgstr "毫秒"
 
-#: acfm/ui/scenes.py:1148
+#: acfm/ui/scenes.py:1153
 msgid "Long work"
 msgstr "长时间工作"
 
-#: acfm/ui/scenes.py:1148
+#: acfm/ui/scenes.py:1153
 msgid "more is better"
 msgstr "越多越好"
 
-#: acfm/ui/scenes.py:1148
+#: acfm/ui/scenes.py:1153
 msgid "tasks/s"
 msgstr "任务/秒"
 
-#: acfm/ui/scenes.py:1149
+#: acfm/ui/scenes.py:1154
 msgid "Energy for the same work"
 msgstr "相同工作的能量"
 
-#: acfm/ui/scenes.py:1149
+#: acfm/ui/scenes.py:1154
 msgid "mJ"
 msgstr "mJ"
 
-#: acfm/ui/scenes.py:1150
+#: acfm/ui/scenes.py:1155
 msgid "Highest temperature"
 msgstr "最高温度"
 
-#: acfm/ui/scenes.py:1359
+#: acfm/ui/scenes.py:1364
 #, python-brace-format
 msgid "guard {value}"
 msgstr "保护 {value}"
 
-#: acfm/ui/scenes.py:1360
+#: acfm/ui/scenes.py:1365
 #, python-brace-format
 msgid "hottest so far {value}"
 msgstr "目前最高 {value}"
 
-#: acfm/ui/scenes.py:1377
+#: acfm/ui/scenes.py:1382
 msgid "No fan sensor"
 msgstr "没有风扇传感器"
 
-#: acfm/ui/scenes.py:1385
+#: acfm/ui/scenes.py:1390
 msgid "quieter and cooler"
 msgstr "更安静更凉"
 
-#: acfm/ui/scenes.py:1386
+#: acfm/ui/scenes.py:1391
 msgid "faster and louder"
 msgstr "更快更响"
 
@@ -3336,6 +3542,168 @@ msgstr "仅接通电源时"
 #: acfm/ui/schedule.py:164
 msgid "Remove this time"
 msgstr "删除此时间"
+
+#: acfm/ui/settings.py:44
+msgid "Appearance"
+msgstr "外观"
+
+#: acfm/ui/settings.py:45
+msgid "Readings"
+msgstr "读数"
+
+#: acfm/ui/settings.py:49
+msgid "Processor and battery"
+msgstr "处理器和电池"
+
+#: acfm/ui/settings.py:61
+msgid "Find a setting"
+msgstr "查找设置"
+
+#: acfm/ui/settings.py:127
+msgid "Nothing found"
+msgstr "未找到任何内容"
+
+#: acfm/ui/settings.py:213
+msgid "Language"
+msgstr "语言"
+
+#: acfm/ui/settings.py:213
+msgid "For the window, the help and the widget"
+msgstr "用于窗口、帮助和小部件"
+
+#: acfm/ui/settings.py:214 acfm/ui/settings.py:225
+msgid "Same as the system"
+msgstr "跟随系统"
+
+#: acfm/ui/settings.py:223
+msgid "Style"
+msgstr "样式"
+
+#: acfm/ui/settings.py:223
+msgid "Light or dark window"
+msgstr "浅色或深色窗口"
+
+#: acfm/ui/settings.py:225
+msgid "Light"
+msgstr "浅色"
+
+#: acfm/ui/settings.py:225
+msgid "Dark"
+msgstr "深色"
+
+#: acfm/ui/settings.py:237
+msgid "Window opacity"
+msgstr "窗口不透明度"
+
+#: acfm/ui/settings.py:237
+msgid "With less than 100 % the desktop shines through"
+msgstr "低于 100% 时会透出桌面"
+
+#: acfm/ui/settings.py:242
+msgid "System colour"
+msgstr "系统颜色"
+
+#: acfm/ui/settings.py:242
+msgid "Aurora"
+msgstr "极光"
+
+#: acfm/ui/settings.py:242
+msgid "Ruby"
+msgstr "红宝石"
+
+#: acfm/ui/settings.py:243
+msgid "Emerald"
+msgstr "祖母绿"
+
+#: acfm/ui/settings.py:243
+msgid "Amber"
+msgstr "琥珀"
+
+#: acfm/ui/settings.py:245
+msgid "Palette"
+msgstr "调色板"
+
+#: acfm/ui/settings.py:303
+msgid "Refresh every, seconds"
+msgstr "刷新间隔（秒）"
+
+#: acfm/ui/settings.py:304
+msgid "More often shows short peaks, less often uses less energy"
+msgstr "频率高可看到短暂峰值，频率低则更省电"
+
+#: acfm/ui/settings.py:315
+msgid "Only for this window. The service watches the temperature every two seconds, also when the window is closed."
+msgstr "仅用于此窗口。即使窗口关闭，服务也会每两秒检查一次温度。"
+
+#: acfm/ui/settings.py:327
+msgid "Show in the top bar"
+msgstr "在顶栏中显示"
+
+#: acfm/ui/settings.py:328
+msgid "Without it the tile in the quick settings stays"
+msgstr "关闭后，快速设置中的磁贴仍会保留"
+
+#: acfm/ui/settings.py:331
+msgid "Position"
+msgstr "位置"
+
+#: acfm/ui/settings.py:331
+msgid "Where in the top bar"
+msgstr "在顶栏中的位置"
+
+#: acfm/ui/settings.py:332
+msgid "Left"
+msgstr "左侧"
+
+#: acfm/ui/settings.py:332
+msgid "Center"
+msgstr "中间"
+
+#: acfm/ui/settings.py:332
+msgid "Right"
+msgstr "右侧"
+
+#: acfm/ui/settings.py:339
+msgid "Menu opacity"
+msgstr "菜单不透明度"
+
+#: acfm/ui/settings.py:339
+msgid "The menu that opens with a click"
+msgstr "点击后打开的菜单"
+
+#: acfm/ui/settings.py:340
+msgid "Readings in the top bar"
+msgstr "顶栏中的读数"
+
+#: acfm/ui/settings.py:341
+msgid "All of them are in the menu. Choose here what is always in sight."
+msgstr "菜单中包含全部读数。在此选择始终可见的读数。"
+
+#: acfm/ui/settings.py:352
+msgid "Log out and in again to see the widget"
+msgstr "请注销并重新登录以显示小组件"
+
+#: acfm/ui/settings.py:373
+msgid "What is set now"
+msgstr "当前设置"
+
+#: acfm/ui/settings.py:374
+msgid "Click a line to open the page on which it is changed."
+msgstr "点击一行可打开更改它的页面。"
+
+#: acfm/ui/settings_art.py:121
+#, python-brace-format
+msgid "{count} readings in a minute"
+msgstr "每分钟 {count} 次读数"
+
+#: acfm/ui/settings_art.py:137
+#, python-brace-format
+msgid "{number} s"
+msgstr "{number} 秒"
+
+#: acfm/ui/settings_art.py:166
+msgid "The widget is off"
+msgstr "小部件已关闭"
 
 #: acfm/ui/tools.py:37
 msgid "Stress test"
@@ -3442,7 +3810,7 @@ msgstr "用于电子表格的 CSV 表格"
 msgid "Lowest, average and highest:"
 msgstr "最低、平均和最高："
 
-#: acfm/ui/tools.py:300 acfm/ui/window.py:195
+#: acfm/ui/tools.py:300 acfm/ui/window.py:202
 msgid "Some settings were not accepted by the system"
 msgstr "系统未接受部分设置"
 
@@ -3500,144 +3868,52 @@ msgstr "程序共用 {value}"
 msgid "processor time {time}"
 msgstr "处理器时间 {time}"
 
-#: acfm/ui/window.py:48 acfm/ui/window.py:273
-msgid "Preferences"
-msgstr "首选项"
-
-#: acfm/ui/window.py:66
+#: acfm/ui/window.py:65
 msgid "It controls the processor and has to run in the background."
 msgstr "它负责控制处理器，必须在后台运行。"
 
-#: acfm/ui/window.py:67
+#: acfm/ui/window.py:66
 msgid "Start the Service"
 msgstr "启动服务"
 
-#: acfm/ui/window.py:83
+#: acfm/ui/window.py:82
 msgid "Main menu"
 msgstr "主菜单"
 
-#: acfm/ui/window.py:189
+#: acfm/ui/window.py:196
 #, python-brace-format
 msgid "Another program also controls the processor: {names}"
 msgstr "另一个程序也在控制处理器：{names}"
 
-#: acfm/ui/window.py:194
+#: acfm/ui/window.py:201
 msgid "This system does not let programs control the processor frequency"
 msgstr "此系统不允许程序控制处理器频率"
 
-#: acfm/ui/window.py:237
+#: acfm/ui/window.py:231
 msgid "Two programs at once"
 msgstr "两个程序同时运行"
 
-#: acfm/ui/window.py:238
+#: acfm/ui/window.py:232
 msgid "They undo each other's settings. Turn the other one off with this command:"
 msgstr "它们会互相覆盖设置。请用以下命令关闭另一个："
 
-#: acfm/ui/window.py:243
+#: acfm/ui/window.py:237
 msgid "The kernel has no frequency driver here. This is normal in a virtual machine. On a real computer, check that CPPC or SpeedStep is enabled in the BIOS."
 msgstr "此处的内核没有频率驱动。在虚拟机中这是正常的。在真实计算机上，请检查 BIOS 中是否启用了 CPPC 或 SpeedStep。"
 
-#: acfm/ui/window.py:260 acfm/ui/window.py:268
+#: acfm/ui/window.py:254 acfm/ui/window.py:262
 msgid "The service did not start"
 msgstr "服务未能启动"
 
-#: acfm/ui/window.py:275
-msgid "Appearance"
-msgstr "外观"
-
-#: acfm/ui/window.py:279
-msgid "Language"
-msgstr "语言"
-
-#: acfm/ui/window.py:280 acfm/ui/window.py:290
-msgid "Same as the system"
-msgstr "跟随系统"
-
-#: acfm/ui/window.py:289
-msgid "Style"
-msgstr "样式"
-
-#: acfm/ui/window.py:290
-msgid "Light"
-msgstr "浅色"
-
-#: acfm/ui/window.py:290
-msgid "Dark"
-msgstr "深色"
-
-#: acfm/ui/window.py:301
-msgid "System colour"
-msgstr "系统颜色"
-
-#: acfm/ui/window.py:301
-msgid "Aurora"
-msgstr "极光"
-
-#: acfm/ui/window.py:301
-msgid "Ruby"
-msgstr "红宝石"
-
-#: acfm/ui/window.py:302
-msgid "Emerald"
-msgstr "祖母绿"
-
-#: acfm/ui/window.py:302
-msgid "Amber"
-msgstr "琥珀"
-
-#: acfm/ui/window.py:303
-msgid "Palette"
-msgstr "调色板"
-
-#: acfm/ui/window.py:326
-msgid "Window opacity"
-msgstr "窗口不透明度"
-
-#: acfm/ui/window.py:328
-msgid "Readings"
-msgstr "读数"
-
-#: acfm/ui/window.py:331
-msgid "Refresh every, seconds"
-msgstr "刷新间隔（秒）"
-
-#: acfm/ui/window.py:385
-msgid "Show in the top bar"
-msgstr "在顶栏中显示"
-
-#: acfm/ui/window.py:389
-msgid "Position"
-msgstr "位置"
-
-#: acfm/ui/window.py:390
-msgid "Left"
-msgstr "左侧"
-
-#: acfm/ui/window.py:390
-msgid "Center"
-msgstr "中间"
-
-#: acfm/ui/window.py:390
-msgid "Right"
-msgstr "右侧"
-
-#: acfm/ui/window.py:396
-msgid "Menu opacity"
-msgstr "菜单不透明度"
-
-#: acfm/ui/window.py:408
-msgid "Log out and in again to see the widget"
-msgstr "请注销并重新登录以显示小组件"
-
-#: extension/extension.js:218 extension/art.js:282
+#: extension/extension.js:223 extension/art.js:282
 msgid "Load"
 msgstr "负载"
 
-#: extension/extension.js:260 extension/extension.js:370
+#: extension/extension.js:265 extension/extension.js:375
 msgid "Open auto-cpufreq mod"
 msgstr "打开 auto-cpufreq mod"
 
-#: extension/extension.js:354
+#: extension/extension.js:359
 msgid "full in {time}"
 msgstr "{time} 后充满"
 
@@ -3652,6 +3928,9 @@ msgstr "处理器电源管理"
 #: data/io.github.VanSerhii.AutoCpufreqMod.desktop.in:7
 msgid "cpu;processor;frequency;power;battery;temperature;governor;"
 msgstr "cpu;处理器;频率;电源;电池;温度;"
+
+#~ msgid "The bright line is in force now. A listed program comes first."
+#~ msgstr "亮线是当前生效的规则。列表中的程序优先。"
 
 #~ msgid "“Open a file” reads such profiles, and also auto-cpufreq.conf of the program auto-cpufreq. Frequencies in kHz from there are left out, because they belong to one processor."
 #~ msgstr "“打开文件”可读取这种配置文件，也可读取 auto-cpufreq 程序的 auto-cpufreq.conf。其中以 kHz 表示的频率不会导入，因为它们只适用于某一款处理器。"

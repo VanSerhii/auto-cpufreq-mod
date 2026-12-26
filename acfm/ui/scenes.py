@@ -818,7 +818,12 @@ class RuleMap(Canvas):
             return
         plan = [rule for rule in settings["schedule"] if rule["on"]]
         current = planned(plan, now["sample"]["on_ac"], time.localtime())
+        asked = [("hold", "acfm-widget-symbolic", _("Another program asks for it"),
+                  now["profile"].replace("-battery", ""), True)] if now["reason"] == "hold" else []
+        low = [("low", "battery-low-symbolic", _("Battery is low"), "power-saver",
+                bool(settings["low_percent"]))] if now["sample"]["batteries"] else []
         rules = [
+            *low, *asked,
             ("app", "acfm-tools-symbolic", _("A listed program runs"), "performance",
              settings["app_rules"]),
             ("schedule", "alarm-symbolic", _("Time of the schedule"),
@@ -829,12 +834,13 @@ class RuleMap(Canvas):
         ]
         modes = ("performance", "balanced", "power-saver")
         icons = {m: f"power-profile-{m}-symbolic" for m in modes}
-        starts = [height * (0.12 + 0.253 * i) for i in range(4)]
+        starts = [height * (0.12 + 0.76 * i / (len(rules) - 1)) for i in range(len(rules))]
         rows = [height * (0.17 + 0.33 * i) for i in range(3)]
         left, right = 38, width - 38
-        text = width * 0.27
+        text = width * (0.27 if width >= 620 else 0.3)
+        size = 10.5 if width >= 620 else 9.5
         a, b = left + 30 + text, right - 30 - text * 0.9
-        if width < 560:
+        if width < 500:
             a, b = left + 34, right - 34
         for (key, icon, title, target, on), y in zip(rules, starts):
             active = now["reason"] == key
@@ -851,8 +857,8 @@ class RuleMap(Canvas):
                              color if active else fade(paint.ink, 0.28))
             paint.dot(left, y, 21, fade(color, 0.2))
             paint.icon(icon, left, y, 18, color)
-            if width >= 560:
-                paint.text(title, left + 32, y - 9 * paint.text_scale, 10.5,
+            if width >= 500:
+                paint.text(title, left + 32, y - 9 * paint.text_scale, size,
                            paint.ink if active else fade(paint.ink, 0.62 if on else 0.35),
                            600 if active else 400, width=text)
         running = now["profile"].replace("-battery", "")
@@ -862,8 +868,8 @@ class RuleMap(Canvas):
             paint.dot(right, y, 21, paint.accent if active else fade(color, 0.2))
             paint.icon(icons[mode], right, y, 18, WHITE if active and not paint.dark
                        else rgba("#101418") if active else color)
-            if width >= 560:
-                paint.text(labels.profile(mode), right - 32, y - 9 * paint.text_scale, 10.5,
+            if width >= 500:
+                paint.text(labels.profile(mode), right - 32, y - 9 * paint.text_scale, size,
                            paint.ink if active else paint.dim, 600 if active else 400, 1,
                            text)
 

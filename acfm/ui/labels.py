@@ -14,16 +14,24 @@ def profile(name):
     }.get(name, name)
 
 
+def asked_by(app):
+    """org.gnome.Builder: Builder"""
+    return app.removesuffix(".desktop").rpartition(".")[2] or _("a program")
+
+
 def reason(snapshot):
-    name = profile(snapshot["profile"])
+    name, asked = profile(snapshot["profile"]), snapshot.get("asked_by", "")
     return {
+        "low": _("{profile}, because the battery is low"),
+        "hold": _("{profile}, asked for by {app}"),
         "manual": _("{profile}, chosen by you"),
         "app": _("{profile}, because {app} is running"),
         "schedule": _("{profile}, by the schedule"),
         "ac": _("{profile}, on mains power"),
         "battery": _("{profile}, on battery"),
         "fixed": _("Frequency fixed in the expert section"),
-    }.get(snapshot["reason"], "{profile}").format(profile=name, app=snapshot["app"])
+    }.get(snapshot["reason"], "{profile}").format(
+        profile=name, app=asked_by(asked) if snapshot["reason"] == "hold" else snapshot["app"])
 
 
 def core_kind(name):

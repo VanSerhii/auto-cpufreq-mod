@@ -10,6 +10,7 @@ def title(key):
         "battery_profile": _("On battery"), "turbo": _("Turbo boost"),
         "max_percent": _("Highest frequency"), "method": _("Who controls the speed"),
         "battery_percent": _("Highest frequency on battery"),
+        "low_percent": _("Power Saver at a low battery"),
         "platform": _("Cooling mode of the maker"), "quick": _("Quick reaction"),
         "guard": _("Thermal guard"), "guard_limit": _("Own temperature limit"),
         "app_rules": _("Watch for programs"), "apps": _("Programs"),
@@ -30,6 +31,8 @@ def explain(key):
         "max_percent": _("The processor never runs faster than this share of its highest "
                          "frequency. Lower means cooler and slower, in every mode."),
         "battery_percent": _("The same limit while the computer runs on its battery."),
+        "low_percent": _("At this charge or less the computer saves energy, whichever mode is "
+                         "set. A mode that you choose after that stays."),
         "method": _("Whether the processor itself or the program decides when turbo goes "
                     "on."),
         "platform": _("How the maker's own control handles fans and power. Quiet modes let "
@@ -72,6 +75,8 @@ def value(key, what):
         return labels.percent(what)
     if key == "battery_percent":
         return labels.percent(what) if what else _("As on mains")
+    if key == "low_percent":
+        return _("at {value} % or less").format(value=what) if what else _("Never")
     if key == "method":
         return {"kernel": _("The processor"), "watch": _("The program")}[what]
     if key == "platform":

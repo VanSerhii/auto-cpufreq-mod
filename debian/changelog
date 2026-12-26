@@ -1,3 +1,15 @@
+auto-cpufreq-mod (1:1.2) resolute; urgency=medium
+
+  * The power mode in the settings of Ubuntu controls the program. It answers in
+    place of power-profiles-daemon, also to programs that ask for a mode.
+  * Power Saver at a low battery, at 20 percent or less unless you choose another
+    charge. A mode chosen after that stays.
+  * New versions can come together with the updates of Ubuntu: a switch in About.
+  * New preferences: topics, a search, live pictures, and all that is set now.
+  * The tile of GNOME for the power mode is hidden while the widget is there.
+
+ -- VanSerhii <VanSerhii@users.noreply.github.com>  Sat, 26 Dec 2026 12:00:00 +0100
+
 auto-cpufreq-mod (1:1.1) resolute; urgency=medium
 
   * Profiles: save the settings to a file, use them on another computer and share

@@ -263,6 +263,9 @@ def draw_value(paint, key, value, old, x, width, height):
         paint.text(text, x + 56, y - 9 * paint.text_scale, 10.5, paint.ink, 600)
     elif key == "max_percent" or key == "battery_percent" and value:
         _bar(paint, x, y, width, value / 100, old / 100 if old else None, text, paint.accent)
+    elif key == "low_percent" and value:
+        _bar(paint, x, y, width, value / 100, old / 100 if old else None, text,
+             mode_color(paint, "power-saver"))
     elif key == "charge_limit":
         _bar(paint, x, y, width, (value or 100) / 100, (old or 100) / 100
              if old is not None else None, labels.percent(value or 100), mix(paint.accent, rgba("#33b36b"), 0.7))

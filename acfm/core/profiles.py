@@ -32,6 +32,8 @@ LINES = (
     ("modes", "mode", "mode", "auto, power-saver, balanced or performance"),
     ("modes", "on_mains", "ac_profile", "For auto: power-saver, balanced or performance"),
     ("modes", "on_battery", "battery_profile", ""),
+    ("modes", "saver_below", "low_percent",
+     "Power Saver at this charge or less, 5 to 50 percent; 0 = never"),
     ("speed", "turbo", "turbo", "auto, on or off"),
     ("speed", "highest_percent", "max_percent", "Highest frequency, 20 to 100 percent"),
     ("speed", "highest_percent_on_battery", "battery_percent",
@@ -50,7 +52,7 @@ LINES = (
 PORTABLE = (*(line[2] for line in LINES), "schedule", "alerts")
 # What a person can leave out when saving a profile.
 PARTS = {
-    "modes": ("mode", "ac_profile", "battery_profile"),
+    "modes": ("mode", "ac_profile", "battery_profile", "low_percent"),
     "speed": ("turbo", "max_percent", "battery_percent", "method", "platform", "quick"),
     "guard": ("guard", "guard_limit"),
     "programs": ("app_rules", "apps"),
@@ -358,7 +360,7 @@ def _compare(key, before, after, facts, snapshot):
     critical = facts.get("temp_critical")
     if key == "charge_limit" and not facts.get("charge"):
         change.reason = "no-charge-limit"
-    elif key == "battery_percent" and not facts.get("laptop"):
+    elif key in ("battery_percent", "low_percent") and not facts.get("laptop"):
         change.reason = "no-battery"
     elif key in ("turbo", "method") and not facts.get("has_turbo"):
         change.reason = "no-turbo"
