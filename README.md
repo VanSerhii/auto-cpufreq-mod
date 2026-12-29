@@ -4,7 +4,7 @@
 
 Программа для Ubuntu: переключает режимы процессора Intel и AMD, показывает датчики и следит за перегревом.
 
-[Скачать](https://github.com/VanSerhii/auto-cpufreq-mod/releases/latest) · [English](#english)
+[Скачать](https://github.com/VanSerhii/auto-cpufreq-mod/releases/latest) · [Видео на YouTube](https://www.youtube.com/@VanSerhii) · [English](#english)
 
 </div>
 
@@ -198,7 +198,7 @@ sudo auto-cpufreq-mod --import чужой.acfm  # включить после п
 
 A program for Ubuntu that switches the modes of Intel and AMD processors, shows the sensors and guards against overheating.
 
-[Download](https://github.com/VanSerhii/auto-cpufreq-mod/releases/latest)
+[Download](https://github.com/VanSerhii/auto-cpufreq-mod/releases/latest) · [Videos on YouTube](https://www.youtube.com/@VanSerhii)
 
 </div>
 
