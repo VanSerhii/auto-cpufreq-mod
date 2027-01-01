@@ -9,3 +9,7 @@ endif
 
 override_dh_python3:
 	dh_python3 /usr/lib/auto-cpufreq-mod
+
+# The service for Dell starts only when the user asks for it, never with the package.
+override_dh_installsystemd:
+	dh_installsystemd auto-cpufreq-mod.service

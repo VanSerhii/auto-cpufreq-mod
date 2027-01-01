@@ -4,7 +4,7 @@ import os
 import tempfile
 from pathlib import Path
 
-from ..hw.board import DRIVERS as BOARD_DRIVERS
+from ..hw.board import DELL, DRIVERS
 from ..hw.platform import NAMES as PLATFORM_NAMES
 
 MODES = ("auto", "power-saver", "balanced", "performance")
@@ -79,7 +79,7 @@ def _apps(value):
 
 
 def _drivers(value):
-    if not isinstance(value, list) or not all(name in BOARD_DRIVERS for name in value):
+    if not isinstance(value, list) or not all(name in (*DRIVERS, DELL) for name in value):
         raise InvalidSetting("unknown driver")
     return list(dict.fromkeys(value))
 

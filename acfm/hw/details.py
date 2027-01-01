@@ -8,7 +8,7 @@ import re
 from .board import computer, real
 from .cpu import CPU_DIR
 from .identity import identify
-from .sensors import POWERCAP
+from .sensors import FAN_SECONDS, POWERCAP, SLOW_CHIPS
 from .wiring import explain, layout
 
 KEEP = 1.0
@@ -25,6 +25,7 @@ class Details:
         self.is_no_limit = is_no_limit or (lambda _watts: False)
         self.fs, self.cpu, self.msr, self.clock = fs, cpu, msr, clock
         self._energy, self._idle, self._answer = {}, None, (None, {})
+        self._slow = {}
         self._cores = self._topology()
         self._graphics = self._find_graphics()
 
@@ -206,25 +207,37 @@ class Details:
                           "main": not number, "label": "", "critical": None})
         for chip in self.fs.glob("/sys/class/hwmon/hwmon*"):
             name = self.fs.read(f"{chip}/name", "?")
-            known = layout(self.fs, chip)
-            for path in self.fs.glob(f"{chip}/*_input") + self.fs.glob(
-                    f"{chip}/power*_average"):
-                stem = path.rsplit("/", 1)[1].rpartition("_")[0]
-                kind = re.match(r"[a-z]+", stem)[0]
-                value = self.fs.read_int(path)
-                if kind not in UNITS or value is None or kind == "fan" and controller:
-                    continue
-                value /= UNITS[kind]
-                if kind == "temp" and not -30 < value < 150:
-                    continue  # A sensor that is not connected.
-                label = self.fs.read(f"{chip}/{stem}_label", "")
-                meaning = ""
-                if kind != "in" or not label:  # The driver has scaled that one.
-                    meaning, value = explain(known, stem, value)
-                critical = self.fs.read_int(f"{chip}/{stem}_crit")
-                found.append({
-                    "chip": name, "kind": kind, "value": value, "meaning": meaning,
-                    "main": [path] == main,
-                    "label": label,
-                    "critical": critical / 1000 if kind == "temp" and critical else None})
+            if name not in SLOW_CHIPS:
+                found += self._chip(chip, name, main, controller)
+                continue
+            now = self.clock()
+            then, kept = self._slow.get(chip, (None, []))
+            if then is None or not 0 <= now - then < FAN_SECONDS:
+                kept = self._chip(chip, name, main, controller)
+                self._slow[chip] = now, kept
+            found += kept
+        return found
+
+    def _chip(self, chip, name, main, controller):
+        found, known = [], layout(self.fs, chip)
+        for path in self.fs.glob(f"{chip}/*_input") + self.fs.glob(
+                f"{chip}/power*_average"):
+            stem = path.rsplit("/", 1)[1].rpartition("_")[0]
+            kind = re.match(r"[a-z]+", stem)[0]
+            value = self.fs.read_int(path)
+            if kind not in UNITS or value is None or kind == "fan" and controller:
+                continue
+            value /= UNITS[kind]
+            if kind == "temp" and not -30 < value < 150:
+                continue  # A sensor that is not connected.
+            label = self.fs.read(f"{chip}/{stem}_label", "")
+            meaning = ""
+            if kind != "in" or not label:  # The driver has scaled that one.
+                meaning, value = explain(known, stem, value)
+            critical = self.fs.read_int(f"{chip}/{stem}_crit")
+            found.append({
+                "chip": name, "kind": kind, "value": value, "meaning": meaning,
+                "main": [path] == main,
+                "label": label,
+                "critical": critical / 1000 if kind == "temp" and critical else None})
         return found

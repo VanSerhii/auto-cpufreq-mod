@@ -12,6 +12,7 @@ CPU_CHIPS = ("coretemp", "k10temp", "zenpower", "k8temp", "fam15h_power", "via_c
 MAIN_TEMP_LABELS = ("package id", "tdie", "tctl")
 POWERCAP = "/sys/class/powercap"
 FAN_SECONDS = 6
+SLOW_CHIPS = ("dell_smm",)  # Each question stops the whole system for a moment.
 # Watts from which a power limit is no limit at all.
 NO_LIMIT, NO_LIMIT_PORTABLE, NO_LIMIT_SHARE = 500, 170, 2.5
 

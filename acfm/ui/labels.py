@@ -146,7 +146,14 @@ def sensor_label(label):
         "AVCC": ("+3.3 " + _("V"), _("Supply of the sensor chip")),
         "Package id 0": (_("Whole processor"), ""),
         "Tctl": (_("Whole processor"), _("The value that controls the fan")),
-        "Composite": (_("Whole drive"), "")}.get(label, (label, ""))
+        "Composite": (_("Whole drive"), ""),
+        # Dell
+        "Processor Fan": (_("Fan of the processor"), ""),
+        "CPU Fan": (_("Fan of the processor"), ""),
+        "Power Supply Fan": (_("Fan of the power supply"), ""),
+        "Chipset Fan": (_("Fan of the chipset"), ""),
+        "CPU": (_("Processor"), ""), "GPU": (_("Graphics"), ""),
+        "SODIMM": (_("Memory"), "")}.get(label, (label, ""))
 
 
 def sensor_kind(kind):

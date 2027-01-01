@@ -316,11 +316,15 @@ class FanPage(Page):
             self.client.update(board_drivers=[])
             return
 
+        laptop = (self.fan.facts or {}).get("laptop")
+
         def done(found):
             self.board.spinner.set_visible(False)
             self.board.button.set_sensitive(True)
             if found is False:
                 self.board.set_subtitle(
+                    _("Nothing found. The firmware of this computer does not answer the "
+                      "driver.") if laptop else
                     _("Nothing found. Linux has no driver for this board, or its "
                       "firmware does not let go of the sensors."))
 
@@ -337,6 +341,12 @@ class FanPage(Page):
             self.board.set_subtitle(_("Driver {name} is loaded at each start.").format(
                 name=", ".join(drivers)))
             self.board.button.set_label(_("Do not load any more"))
+        elif (self.fan.facts or {}).get("board_dell"):
+            self.board.set_title(_("Find the fan of this Dell"))
+            self.board.set_subtitle(
+                _("Linux has a driver for the fans of Dell, but loads it by itself only on "
+                  "some models. The program tries it here. It only reads the speed."))
+            self.board.button.set_label(_("Find"))
         else:
             self.board.set_title(_("Find the sensors of the board"))
             self.board.set_subtitle(
@@ -403,8 +413,8 @@ class FanPage(Page):
     @staticmethod
     def _fan_name(sensor, number):
         known = labels.sensor_meaning(sensor["meaning"])
-        return known[0] if known else sensor["label"] or _("Fan {number}").format(
-            number=number)
+        name = known[0] if known else labels.sensor_label(sensor["label"])[0]
+        return name or _("Fan {number}").format(number=number)
 
     def on_details(self, details):
         """One group for each chip; built again only when a sensor comes or goes."""

@@ -356,6 +356,9 @@ def topics():
                 "radio.")])],
          [_("No fan on a desktop computer? “Find the sensors of the board” looks for its "
             "driver."),
+          _("No fan on a Dell, laptop or desktop? “Find the fan of this Dell” loads the "
+            "driver of Linux for Dell also on models that are not on its list. It stays only "
+            "if the firmware of the computer answers."),
           _("Many laptops tell the speed of their fan only to their own controller. The "
             "program finds the place in the tables of the firmware and only reads there. A "
             "percentage means that this laptop does not tell the turns."),

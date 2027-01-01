@@ -3,7 +3,7 @@ import pytest
 
 from acfm.core.engine import Engine
 from acfm.core.settings import InvalidSetting, SettingsStore, validate
-from acfm.hw.board import DRIVERS, Board, computer, load
+from acfm.hw.board import DELL, DRIVERS, Board, computer, load
 from machines import MACHINES, FakeMsr, KernelSysfs, board_chip, build, nuvoton, put
 from test_engine import Clock
 
@@ -169,3 +169,95 @@ def test_the_report_has_the_raw_numbers(tmp_path):
     assert "in2=2030" in second and "in7=3380 (3VSB)" in second and "fan1=981" in second
     board_chip(tmp_path)
     assert board_inputs(KernelSysfs(tmp_path))[0].endswith("names known")
+
+
+def dell(root, maker="Dell Inc.", **machine):
+    """A computer whose firmware counts the turns, but whose model Linux does not know."""
+    build(root, **{**DESKTOP, **machine})
+    put(root, "sys/class/dmi/id/sys_vendor", maker)
+    put(root, "sys/class/dmi/id/product_name", "OptiPlex 3050")
+
+
+def dell_chip(root, speed=1480):
+    chip = "sys/class/hwmon/hwmon21"
+    put(root, f"{chip}/name", "dell_smm")
+    put(root, f"{chip}/fan1_label", "Processor Fan")
+    put(root, f"{chip}/fan1_input", speed)
+    put(root, f"{chip}/temp1_input", 48000)
+
+
+def start_dell(root, answers=True):
+    tried = []
+
+    def driver(name):
+        tried.append(name)
+        if name == DELL and answers:
+            dell_chip(root)
+
+    fs, clock = KernelSysfs(root), Clock()
+    return Engine(SettingsStore(root / "settings.json"), fs, clock, FakeMsr(fs),
+                  Board(fs, driver)), tried, clock
+
+
+@pytest.mark.parametrize("machine, maker", [
+    ({}, "Dell Inc."), ({**MACHINES["intel-hwp-laptop"], "fan": None}, "Dell Inc."),
+    ({**MACHINES["intel-hwp-laptop"], "fan": None}, "Alienware")])
+def test_the_fan_of_a_dell(tmp_path, machine, maker):
+    dell(tmp_path, maker=maker, **machine)
+    engine, tried, _clock = start_dell(tmp_path)
+    facts = engine.capabilities()
+    assert facts["board_search"] and facts["board_dell"] and tried == []  # Only on request
+    assert engine.find_board_sensors() and tried == [DELL]
+    assert engine.capabilities()["has_fan"]
+    assert engine.snapshot()["sample"]["fan"] == 1480
+    assert engine.store.values["board_drivers"] == [DELL]
+
+
+def test_the_dell_driver_comes_back_after_a_restart(tmp_path):
+    dell(tmp_path)
+    engine, _tried, _clock = start_dell(tmp_path)
+    engine.find_board_sensors()
+    assert start_dell(tmp_path)[1] == []  # It is still there: nothing is unloaded.
+    for file in (tmp_path / "sys/class/hwmon/hwmon21").iterdir():
+        file.unlink()
+    (tmp_path / "sys/class/hwmon/hwmon21").rmdir()
+    assert start_dell(tmp_path)[1] == [DELL]
+
+
+def test_a_dell_that_does_not_answer(tmp_path):
+    dell(tmp_path / "a")
+    engine, tried, _clock = start_dell(tmp_path / "a", answers=False)
+    assert not engine.find_board_sensors()
+    assert tried[0] == DELL and sorted(tried[1:]) == sorted(DRIVERS)
+    dell(tmp_path / "b", **{**MACHINES["intel-hwp-laptop"], "fan": None})
+    engine, tried, _clock = start_dell(tmp_path / "b", answers=False)
+    assert not engine.find_board_sensors() and tried == [DELL]  # No chips in laptops
+    assert engine.store.values["board_drivers"] == []
+
+
+def test_the_firmware_of_a_dell_is_asked_rarely(tmp_path):
+    dell(tmp_path)
+    dell_chip(tmp_path)
+    engine, _tried, clock = start_dell(tmp_path)
+    read = lambda: [s["value"] for s in engine.details.read()["sensors"]
+                    if (s["chip"], s["kind"]) == ("dell_smm", "fan")]
+    assert read() == [1480]
+    dell_chip(tmp_path, 2000)
+    clock.now += 2
+    assert read() == [1480]
+    clock.now += 5
+    assert read() == [2000]
+
+
+def test_the_dell_driver_is_never_forced(monkeypatch):
+    import pathlib
+    from acfm.hw import board
+    asked = []
+    monkeypatch.setattr(board.subprocess, "run", lambda command, **_k: asked.append(command))
+    load(DELL)
+    assert asked == [["systemctl", "restart", "auto-cpufreq-mod-dell.service"]]
+    unit = pathlib.Path(__file__).parents[1] / "data" / "auto-cpufreq-mod-dell.service"
+    lines = [line for line in unit.read_text().splitlines() if line.startswith("Exec")]
+    assert lines[-1].endswith("modprobe dell_smm_hwmon ignore_dmi=1")
+    assert not any("force" in line for line in lines)
+    assert validate({"board_drivers": [DELL]}) == {"board_drivers": [DELL]}

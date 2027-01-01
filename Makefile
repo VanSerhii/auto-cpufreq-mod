@@ -42,6 +42,7 @@ install: all
 	install -m644 acfm/ui/*.py $(LIB)/acfm/ui/
 	install -Dm755 data/$(NAME) $(DESTDIR)$(PREFIX)/bin/$(NAME)
 	install -Dm755 data/$(NAME)-daemon $(DESTDIR)$(PREFIX)/libexec/$(NAME)-daemon
+	install -Dm644 data/$(NAME)-dell.service $(DESTDIR)$(PREFIX)/lib/systemd/system/$(NAME)-dell.service
 	install -Dm755 data/$(NAME)-update $(DESTDIR)$(PREFIX)/libexec/$(NAME)-update
 	install -Dm755 data/$(NAME)-source $(DESTDIR)$(PREFIX)/libexec/$(NAME)-source
 	install -Dm644 data/$(NAME).sources $(SHARE)/$(NAME)/$(NAME).sources

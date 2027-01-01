@@ -1,3 +1,12 @@
+auto-cpufreq-mod (1:1.3~beta1) resolute; urgency=medium
+
+  * The fan of Dell computers that Linux does not know: a button loads the driver
+    of the kernel for them, and it stays only if the firmware answers.
+  * The firmware of a Dell is asked every six seconds at most, because each
+    question stops the computer for a moment.
+
+ -- VanSerhii <VanSerhii@users.noreply.github.com>  Fri, 01 Jan 2027 20:30:00 +0100
+
 auto-cpufreq-mod (1:1.2) resolute; urgency=medium
 
   * The power mode in the settings of Ubuntu controls the program. It answers in

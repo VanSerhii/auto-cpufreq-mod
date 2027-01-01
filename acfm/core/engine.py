@@ -330,7 +330,7 @@ class Engine:
 
     def find_board_sensors(self):
         """Loads the driver that knows the chip of this board. True if there is one."""
-        name = self.board.search()
+        name = self.board.search(self.sensors.portable or is_laptop(self.fs))
         if name:
             self.store.update({"board_drivers": [name]})
             self.sensors.find_fans()
@@ -393,6 +393,7 @@ class Engine:
             "sensor_chips": self.sensors.chips(),
             "board_search": self.board.can_search(
                 self.sensors.portable or is_laptop(self.fs), self.sensors.has_fan),
+            "board_dell": self.board.dell,
             "reasons": [*self.limits.names, "guard", "settings"],
         }
 

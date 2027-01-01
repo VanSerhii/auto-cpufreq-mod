@@ -123,6 +123,8 @@ sudo auto-cpufreq-mod --import чужой.acfm  # включить после п
 
 Если ноутбук не сообщает обороты Linux, программа ищет их в контроллере по таблицам BIOS. Это работает на части моделей HP и Lenovo IdeaPad / Legion и на некоторых ASUS, Toshiba, Gigabyte и Sony. Для 439 названий моделей известен только процент от полной скорости. В контроллер программа ничего не записывает.
 
+**Dell.** Обороты знает BIOS, и в Linux есть для этого драйвер, но сам он загружается только на моделях из своего списка. На остальных, например OptiPlex 3050, включите его кнопкой «Найти вентилятор этого Dell» на странице «Питание» → «Вентилятор». Если BIOS не ответит, ничего не изменится.
+
 ### История
 
 ![История](docs/history.webp)
@@ -279,7 +281,7 @@ sudo auto-cpufreq-mod --import theirs.acfm   # use it, after your consent
 - Battery: cells, wear, time left. A charge limit if the laptop supports one.
 - Energy use by program.
 - History of a day, a week and a month.
-- Fan and all sensors. On some laptops the fan speed is read from the controller; for 439 model names only as a percentage. Nothing is written to the controller.
+- Fan and all sensors. On some laptops the fan speed is read from the controller; for 439 model names only as a percentage. Nothing is written to the controller. On a Dell that Linux does not know, “Find the fan of this Dell” (Power → Fan) tries the kernel driver `dell_smm_hwmon` with `ignore_dmi`.
 - Warnings: overheating, a stopped fan, fast battery drain.
 - GNOME widget: readings, charts and modes in the top bar, and a “Processor” tile with the modes in the quick settings.
 - A frequency limit, with its own value on battery.

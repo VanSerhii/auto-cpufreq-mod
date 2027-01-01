@@ -1,0 +1,12 @@
+# Started only by the program, after the user has asked for the fan of a Dell.
+[Unit]
+Description=Fan and sensors of a Dell computer (auto-cpufreq mod)
+Documentation=https://docs.kernel.org/hwmon/dell-smm-hwmon.html
+
+[Service]
+Type=oneshot
+# Without the parameter the driver may be there already, but without a sensor.
+ExecStart=-/sbin/modprobe -r dell_smm_hwmon
+# Skips the list of models only. The firmware still has to answer as a Dell, and
+# the models that freeze are still spared.
+ExecStart=-/sbin/modprobe dell_smm_hwmon ignore_dmi=1
