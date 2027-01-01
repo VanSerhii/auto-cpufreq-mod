@@ -1,9 +1,11 @@
-auto-cpufreq-mod (1:1.3~beta1) resolute; urgency=medium
+auto-cpufreq-mod (1:1.3~beta2) resolute; urgency=medium
 
   * The fan of Dell computers that Linux does not know: a button loads the driver
     of the kernel for them, and it stays only if the firmware answers.
   * The firmware of a Dell is asked every six seconds at most, because each
     question stops the computer for a moment.
+  * Fan at full speed, on Dell computers that allow it. Switched off, or when the
+    program ends, the computer controls its fan itself again.
 
  -- VanSerhii <VanSerhii@users.noreply.github.com>  Fri, 01 Jan 2027 20:30:00 +0100
 

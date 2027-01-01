@@ -31,6 +31,7 @@ DEFAULTS = {
     # after midnight, "days" 0 = Monday, "profile", "mains"}]. The first that fits wins.
     "schedule": [],
     "alerts": {"hot": True, "fan": True, "drain": True},
+    "fan_full": False,   # The fan at full speed, where it can be given back
     "board_drivers": [],  # Found by the search for the sensors of the board
     # For professionals. Nothing here works until the risk has been accepted.
     "expert": False,
@@ -131,6 +132,7 @@ CHECKS = {
     "quick": _flag,
     "charge_limit": _number(50, 95, also=(0,)),
     "charge_once": _flag,
+    "fan_full": _flag,
     "board_drivers": _drivers,
     "expert": _flag,
     "fixed": _numbers(("", "performance", "efficiency", "low-power"),

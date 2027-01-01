@@ -15,6 +15,7 @@ from ..hw.details import Details
 from ..hw.limits import LimitReasons
 from ..hw.msr import Msr
 from ..hw.overclock import MAX_STEPS, Overclock
+from ..hw.fan_boost import FanBoost
 from ..hw.platform import Platform
 from ..hw.sensors import Sensors
 from ..hw.sysfs import Sysfs
@@ -127,6 +128,7 @@ class Engine:
         self.watcher = TurboWatcher()
         self.charge = ChargeLimit(self.fs)
         self.platform = Platform(self.fs)
+        self.fan = FanBoost(self.fs, clock, store.values["fan_full"])
         self.holds = {}  # {cookie: {"profile", "reason", "app"}}, asked for over D-Bus
         self.asked = None
         self.low_refused = False  # The user chose another mode at a low battery.
@@ -213,6 +215,7 @@ class Engine:
             and self.decision.profile != "power-saver")
         self.problems += self.platform.apply(
             settings["platform"], self.decision.profile, self.guard.active)
+        self.problems += self.fan.apply(settings["fan_full"])
         wanted, self.oc_pause = self._overclock_now(now)
         self.problems += self.overclock.apply(wanted)
         self.problems += self.charge.apply(self._charge_now())
@@ -317,6 +320,8 @@ class Engine:
         if (changes.get("fixed") or changes.get("overclock")) and not (
                 changes.get("expert", self.store.values["expert"])):
             raise InvalidSetting("The risk has not been accepted")
+        if changes.get("fan_full") and not self.fan.paths:
+            raise InvalidSetting("fan_full: this fan cannot be controlled")
         if changes.get("expert") is False:
             changes = {**changes, "fixed": {}, "overclock": {}}
         if "overclock" in changes:
@@ -334,6 +339,7 @@ class Engine:
         if name:
             self.store.update({"board_drivers": [name]})
             self.sensors.find_fans()
+            self.fan.find()
             self.tick()
         return bool(name)
 
@@ -388,6 +394,7 @@ class Engine:
             "platform_match": {mode: self.platform.match(mode)
                                for mode in ("power-saver", "balanced", "performance")},
             "has_fan": self.sensors.has_fan,
+            "fan_full": bool(self.fan.paths),
             "fan_source": self.sensors.laptop_fan.source,
             "laptop": is_laptop(self.fs),
             "sensor_chips": self.sensors.chips(),
@@ -401,5 +408,5 @@ class Engine:
         self.journal.close()
         # The charge limit stays, or the battery would fill up while the computer
         # is off. Only removing the program takes it back.
-        return (self.overclock.apply({}) + self.platform.restore()
+        return (self.fan.restore() + self.overclock.apply({}) + self.platform.restore()
                 + self.cpu.restore())

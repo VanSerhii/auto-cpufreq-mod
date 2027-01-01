@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 from acfm.hw.cpu import clean_model
-from machines import MACHINES, build, past, programs
+from machines import MACHINES, build, past, programs, put
 
 ROOT = Path(__file__).parent.parent
 STEPS = '''
@@ -340,6 +340,20 @@ app.connect_after("activate", begin)
 app.run([])
 '''
 
+FULL = '''
+def steps():
+    window = app.window
+    fan = window.pages["power"].fan
+    yield lambda: window.states.get_visible_child_name() == "ready"
+    yield lambda: fan.settings and fan.full_group.get_visible()
+    assert not fan.full.get_active()
+    fan.full.set_active(True)
+    yield lambda: os.path.exists(settings) and saved("fan_full")
+    fan.full.set_active(False)
+    yield lambda: not saved("fan_full")
+
+'''
+
 BOARD = '''
 def steps():
     window = app.window
@@ -415,6 +429,17 @@ def test_window(tmp_path, name):
 
 
 @needs_display
+def test_fan_at_full_speed(tmp_path):
+    machine, script = tmp_path / "machine", tmp_path / "steps.py"
+    build(machine, **MACHINES["intel-desktop"])
+    put(machine, "sys/class/hwmon/hwmon4/name", "dell_smm")
+    put(machine, "sys/class/hwmon/hwmon4/pwm1_enable", 2)
+    script.write_text((STEPS[:STEPS.index("def steps():")] + FULL
+                       + STEPS[STEPS.index("def drive():"):]).format(
+        root=str(ROOT), settings=str(machine / "settings.json")))
+    talk(tmp_path, machine, script)
+
+
 def test_board_button(tmp_path):
     machine, script = tmp_path / "machine", tmp_path / "steps.py"
     build(machine, **{**MACHINES["intel-desktop"], "fan": None})

@@ -307,7 +307,14 @@ class FanPage(Page):
         self.board.add_suffix(self.board.button)
         self.board_group = self.group()
         self.board_group.add(self.board)
-        for child in (words, self.fan, self.fans, self.maker_group, self.board_group):
+        self.full = Adw.SwitchRow(title=_("Fan at full speed"), subtitle=_(
+            "Cooler, but loud. Switched off, the computer controls its fan itself again."))
+        self.full.connect("notify::active", lambda *_a: self.save(
+            fan_full=self.full.get_active()))
+        self.full_group = self.group()
+        self.full_group.add(self.full)
+        for child in (words, self.fan, self.fans, self.full_group, self.maker_group,
+                      self.board_group):
             self.cooling.append(child)
 
     def _on_board(self, _button):
@@ -371,6 +378,7 @@ class FanPage(Page):
                        "On some laptops it appears once the fan has turned. “Report a "
                        "problem” in the menu tells what is needed to add this one.")
                        if facts.get("laptop") else ""))
+        self.full_group.set_visible(bool(facts.get("fan_full")))
         self.maker_group.set_visible(bool(facts["platform"]))
         if self.maker:
             self.maker_group.remove(self.maker)
@@ -385,6 +393,7 @@ class FanPage(Page):
     def on_settings(self, settings):
         self.settings = settings
         self._show_board()
+        self.full.set_active(settings["fan_full"])
         if self.maker:
             values = ("auto", "keep", *self.fan.facts["platform"])
             self.maker.show_value(settings["platform"] if settings["platform"] in values

@@ -359,6 +359,9 @@ def topics():
           _("No fan on a Dell, laptop or desktop? “Find the fan of this Dell” loads the "
             "driver of Linux for Dell also on models that are not on its list. It stays only "
             "if the firmware of the computer answers."),
+          _("“Fan at full speed” is there on the Dell computers that allow it. It stays on "
+            "also with the window closed and after a restart. When you switch it off or "
+            "remove the program, the computer controls the fan itself again."),
           _("Many laptops tell the speed of their fan only to their own controller. The "
             "program finds the place in the tables of the firmware and only reads there. A "
             "percentage means that this laptop does not tell the turns."),
