@@ -7,7 +7,7 @@ from gi.repository import Gdk, Gsk, Gtk
 from . import labels
 from .art import (Canvas, Living, arc, box, fade, heat, heat_stops, mix, picture, point, put,
                   rgba, rounded)
-from .scenes import draw_fan, fan_pace
+from .scenes import PowerFlow, draw_fan, fan_pace
 
 WHITE, GOLD = rgba("#ffffff"), rgba("#c9a558")
 DARK, CHIP = rgba("#16181d"), rgba("#2a2e37")
@@ -23,7 +23,7 @@ CHIPS = {"cpu": ("coretemp", "k10temp", "zenpower", "fam15h"),
 SUPPLIES = {"12v": 12, "5v": 5, "3v3": 3.3, "standby": 3.3, "standby5": 5}
 
 
-WHOLE = ("Package id 0", "Tctl", "Tdie")
+WHOLE = ("Package id 0", "Tctl", "Tdie", "Composite")
 
 
 def part_of(sensor):
@@ -38,11 +38,14 @@ def part_of(sensor):
     return "fan" if sensor["kind"].startswith("fan") and found != "gpu" else found
 
 
-def part_name(part, disks=()):
+def part_name(part, disks=(), rows=()):
     if part.startswith("disk:"):
         kind = next((d["kind"] for d in disks if "disk:" + d["name"] == part), "")
         return {"nvme": _("NVMe drive"), "ssd": _("SSD drive"),
                 "hdd": _("Hard disk")}.get(kind, _("Disk"))
+    chips = {labels.sensor_chip(row["chip"]) for row in rows}
+    if part in ("net", "power") and len(chips) == 1:
+        return chips.pop()  # Wi-Fi, or only the battery
     return {"cpu": _("Processor"), "fan": _("Fan"), "disk": _("Disk"), "board": _("Board"),
             "net": _("Network"), "gpu": _("Graphics"), "memory": _("Memory"),
             "power": _("Mains and battery")}[part]
@@ -80,7 +83,7 @@ def main_first(sensors):
     order = {"temp": 0, "fan": 1} if part == "gpu" else {
         "fan": 0, "fan_percent": 0, "temp": 1}
     return sorted(sensors, key=lambda s: (
-        not (part == "cpu" and s["label"] in WHOLE), order.get(s["kind"], 2),
+        s["label"] not in WHOLE, order.get(s["kind"], 2),
         -s["value"] if s["kind"] in order else 0))
 
 
@@ -112,7 +115,7 @@ class ComputerMap(Living):
     def __init__(self, chosen=None):
         super().__init__(height=340, min_width=300)
         self.parts, self.part, self.places, self.disks = {}, None, {}, ()
-        self.laptop, self.on_ac, self.rotors = False, True, []
+        self.laptop, self.on_ac, self.rotors, self.charge = False, True, [], 100
         self.chosen = chosen or (lambda _part: None)
         press = Gtk.GestureClick()
         press.connect("released", self._on_press)
@@ -142,7 +145,8 @@ class ComputerMap(Living):
         rows = math.ceil(others / 2)
         return max(260, rows * self.ROW + 50) if width >= self.WIDE else 190 + rows * self.ROW
 
-    def update(self, parts, on_ac=True, laptop=False, disks=()):
+    def update(self, parts, on_ac=True, laptop=False, disks=(), charge=100):
+        self.charge = charge
         self.disks = disks
         if list(parts) != list(self.parts):
             self.queue_resize()
@@ -160,7 +164,7 @@ class ComputerMap(Living):
                 speeds["blades"] = fan_pace(turns, laptop)
         self.live(speeds if on_ac else {})
         self.describe(", ".join(
-            f"{part_name(part, disks)}: {labels.reading(rows[0]['kind'], rows[0]['value'])}"
+            f"{part_name(part, disks, rows)}: {labels.reading(rows[0]['kind'], rows[0]['value'])}"
             for part, rows in ((p, main_first(r)) for p, r in parts.items())))
 
     # ---- the drawing --------------------------------------------------------
@@ -309,11 +313,11 @@ class ComputerMap(Living):
         x = left + (98 if small else 104)
         room = left + width - x - 6
         more = about_disk(part, self.disks) or ", ".join(
-            labels.reading(s["kind"], s["value"]) for s in rows[1:3])
+            labels.reading(s["kind"], s["value"]) for s in rows[1:3] if not s.get("doubtful"))
         top += 0 if more else 11
         value = labels.reading(rows[0]["kind"], self.values.get(part, rows[0]["value"]))
         silent = rows[0]["kind"] == "none"
-        paint.text(part_name(part, self.disks), x, top + 9, 9.5, paint.dim, 500, 0, room)
+        paint.text(part_name(part, self.disks, rows), x, top + 9, 9.5, paint.dim, 500, 0, room)
         paint.text(value, x, top + (26 if small else 24), 
                    11 if silent else 12 if small else 15, paint.dim if silent else paint.ink,
                    500 if silent else 600, 0, room)
@@ -427,8 +431,10 @@ class ComputerMap(Living):
                            fade(WHITE, 0.45), 2.5)
             paint.dot(fx, cy, 4, tone)
 
-    @staticmethod
-    def _power(paint, cx, cy, _tone):
+    def _power(self, paint, cx, cy, _tone):
+        if all(row["chip"].startswith("BAT") for row in self.parts["power"]):
+            PowerFlow._battery(paint, cx, cy + 2, 32, 54, self.charge / 100)
+            return
         paint.dot(cx, cy, 30, fade(paint.accent, 0.2))
         paint.icon("acfm-plug-symbolic", cx, cy, 28, paint.accent)
 
@@ -492,7 +498,7 @@ class SensorLanes(Canvas):
         for part, rows, left, top, wide in self._places(width)[0]:
             card = rounded(left, top, wide, self._tall(rows), 14)
             paint.fill(card, fade(paint.ink, 0.06))
-            used, _h = paint.text(part_name(part, self.disks), left + 18, top + 13, 11.5,
+            used, _h = paint.text(part_name(part, self.disks, rows), left + 18, top + 13, 11.5,
                                   paint.ink, 700)
             chips = about_disk(part, self.disks) or ", ".join(dict.fromkeys(s["chip"] for s in rows if s["chip"] != "controller"))
             paint.text(chips, left + wide - 18, top + 15, 8.5, paint.dim, 400, 1,

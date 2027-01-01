@@ -151,6 +151,9 @@ def sensor_label(label):
     core = label.removeprefix("Core ")
     if core != label and core.isdigit():
         return _("Core {number}").format(number=core), ""
+    place = label.removeprefix("Sensor ")
+    if place != label and place.isdigit():
+        return _("Place {number} in the drive").format(number=place), ""
     return {
         "3VSB": (_("Standby 3.3 V"), _("Works even when the computer is off")),
         "Vbat": (_("Battery of the BIOS"), _("Change it below about 2.7 V")),

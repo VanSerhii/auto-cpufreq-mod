@@ -76,3 +76,18 @@ def test_temperatures_from_udisks():
         f"{home}/block_devices/sdb": block("b"), f"{home}/drives/b": drive(0.0),
         f"{home}/block_devices/loop0": {f"{name}.Block": {"Drive": "/"}},
         f"{home}/Manager": {}}) == {"sda": 31.0}
+
+
+def test_names_and_doubts_on_a_laptop():
+    from acfm.ui.sensor_art import main_first, part_name, split_parts
+    from acfm.ui.sensors import prepared
+    drive = [{"name": "nvme0n1", "kind": "nvme", "model": "", "bytes": 1}]
+    parts = split_parts(prepared([
+        reading("nvme", "temp", 31, "Sensor 2", "nvme0n1"),
+        reading("nvme", "temp", 29, "Composite", "nvme0n1"),
+        reading("acpitz", "temp", 28), reading("acpitz", "temp", 10),
+        reading("iwlwifi_1", "temp", 36), reading("BAT1", "power", 10.4)])[0], drive)
+    assert part_name("net", drive, parts["net"]) == "Wi-Fi"
+    assert part_name("power", drive, parts["power"]) == "Battery"
+    assert main_first(parts["disk:nvme0n1"])[0]["value"] == 29  # The whole drive
+    assert [s["doubtful"] for s in parts["board"]] == [False, True]

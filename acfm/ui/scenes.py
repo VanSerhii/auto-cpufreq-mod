@@ -789,9 +789,10 @@ class PowerFlow(Canvas):
                    paint.dim)
         body = rounded(x, y, width, height, width * 0.2)
         paint.fill(body, paint.faint)
-        paint.to.push_fill(body, Gsk.FillRule.WINDING)
         color = rgba("#e5484d") if level < 0.15 else paint.accent
-        paint.to.append_color(color, box(x, y + height * (1 - level), width, height * level))
+        # Not a colour inside push_fill: GTK then colours the whole shape.
+        paint.to.push_clip(box(x, y + height * (1 - level), width, height * level))
+        paint.fill(body, color)
         paint.to.pop()
         paint.stroke(body, 1.5, paint.dim)
 

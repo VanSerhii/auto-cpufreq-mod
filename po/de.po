@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: auto-cpufreq-mod\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 21:42+0100\n"
+"POT-Creation-Date: 2027-01-01 21:57+0100\n"
 "PO-Revision-Date: 2026-12-23 20:30+0100\n"
 "Last-Translator: VanSerhii\n"
 "Language-Team: German\n"
@@ -302,13 +302,13 @@ msgstr "Alle Einstellungen zurücksetzen?"
 
 #: acfm/ui/about.py:250 acfm/ui/expert.py:159 acfm/ui/journal.py:417
 #: acfm/ui/profiles.py:215 acfm/ui/profiles.py:296 acfm/ui/profiles.py:467
-#: acfm/ui/sensors.py:186 acfm/ui/tools.py:219
+#: acfm/ui/sensors.py:194 acfm/ui/tools.py:219
 msgid "Cancel"
 msgstr "Abbrechen"
 
 #: acfm/ui/battery.py:125 acfm/ui/battery.py:580 acfm/ui/chip.py:455
-#: acfm/ui/labels.py:133 acfm/ui/labels.py:134 acfm/ui/labels.py:157
-#: acfm/ui/labels.py:187 acfm/ui/power.py:137
+#: acfm/ui/labels.py:133 acfm/ui/labels.py:134 acfm/ui/labels.py:160
+#: acfm/ui/labels.py:190 acfm/ui/power.py:137
 msgid "V"
 msgstr "V"
 
@@ -362,16 +362,16 @@ msgstr "Jetzt"
 msgid "Charge"
 msgstr "Ladestand"
 
-#: acfm/ui/battery.py:446 acfm/ui/journal.py:146 acfm/ui/labels.py:173
+#: acfm/ui/battery.py:446 acfm/ui/journal.py:146 acfm/ui/labels.py:176
 #: extension/extension.js:222
 msgid "Power draw"
 msgstr "Leistungsaufnahme"
 
-#: acfm/ui/battery.py:446 acfm/ui/labels.py:172
+#: acfm/ui/battery.py:446 acfm/ui/labels.py:175
 msgid "Current"
 msgstr "Strom"
 
-#: acfm/ui/battery.py:447 acfm/ui/expert.py:237 acfm/ui/labels.py:172
+#: acfm/ui/battery.py:447 acfm/ui/expert.py:237 acfm/ui/labels.py:175
 msgid "Voltage"
 msgstr "Spannung"
 
@@ -380,8 +380,8 @@ msgid "Voltage of one cell"
 msgstr "Spannung einer Zelle"
 
 #: acfm/ui/battery.py:448 acfm/ui/chip.py:458 acfm/ui/journal.py:143
-#: acfm/ui/labels.py:161 acfm/ui/labels.py:172 acfm/ui/power.py:41
-#: acfm/ui/scenes.py:170 acfm/ui/scenes.py:367 acfm/ui/sensor_art.py:72
+#: acfm/ui/labels.py:164 acfm/ui/labels.py:175 acfm/ui/power.py:41
+#: acfm/ui/scenes.py:170 acfm/ui/scenes.py:367 acfm/ui/sensor_art.py:75
 #: acfm/ui/settings.py:344 acfm/ui/tools.py:291 extension/extension.js:220
 #: extension/art.js:282
 msgid "Temperature"
@@ -548,7 +548,7 @@ msgstr "Nach ihrer Kapazität arbeiten je {count} runde Zellen nebeneinander."
 msgid "Ah"
 msgstr "Ah"
 
-#: acfm/ui/battery.py:586 acfm/ui/labels.py:187
+#: acfm/ui/battery.py:586 acfm/ui/labels.py:190
 msgid "A"
 msgstr "A"
 
@@ -1225,7 +1225,7 @@ msgid "No turbo, little heat, quiet fans."
 msgstr "Kein Turbo, wenig Wärme, leise Lüfter."
 
 #: acfm/ui/help.py:325 acfm/ui/labels.py:11 acfm/ui/labels.py:12
-#: acfm/ui/labels.py:281 acfm/ui/profile_words.py:64 extension/extension.js:37
+#: acfm/ui/labels.py:284 acfm/ui/profile_words.py:64 extension/extension.js:37
 msgid "Balanced"
 msgstr "Ausgewogen"
 
@@ -1281,8 +1281,8 @@ msgstr ""
 "Schnelleinstellungen."
 
 #: acfm/ui/help.py:341 acfm/ui/labels.py:94 acfm/ui/labels.py:95
-#: acfm/ui/labels.py:145 acfm/ui/labels.py:167 acfm/ui/power.py:417
-#: acfm/ui/sensor_art.py:46 acfm/ui/sensor_art.py:293 acfm/ui/window.py:36
+#: acfm/ui/labels.py:145 acfm/ui/labels.py:170 acfm/ui/power.py:417
+#: acfm/ui/sensor_art.py:49 acfm/ui/sensor_art.py:297 acfm/ui/window.py:36
 #: extension/extension.js:369 extension/extension.js:372
 msgid "Processor"
 msgstr "Prozessor"
@@ -2058,7 +2058,7 @@ msgstr "Tipp"
 msgid "Open this page"
 msgstr "Diese Seite öffnen"
 
-#: acfm/ui/journal.py:78 acfm/ui/labels.py:308 acfm/ui/profile_words.py:9
+#: acfm/ui/journal.py:78 acfm/ui/labels.py:311 acfm/ui/profile_words.py:9
 #: acfm/ui/schedule.py:155
 msgid "Mode"
 msgstr "Modus"
@@ -2319,7 +2319,7 @@ msgid "SSD"
 msgstr "SSD"
 
 #: acfm/ui/labels.py:95 acfm/ui/labels.py:113 acfm/ui/sensor_art.py:45
-#: acfm/ui/sensor_art.py:46
+#: acfm/ui/sensor_art.py:49
 msgid "Disk"
 msgstr "Festplatte"
 
@@ -2331,18 +2331,18 @@ msgstr "WLAN"
 msgid "Chipset"
 msgstr "Chipsatz"
 
-#: acfm/ui/labels.py:98 acfm/ui/labels.py:99 acfm/ui/labels.py:167
-#: acfm/ui/sensor_art.py:47
+#: acfm/ui/labels.py:98 acfm/ui/labels.py:99 acfm/ui/labels.py:170
+#: acfm/ui/sensor_art.py:50
 msgid "Graphics"
 msgstr "Grafik"
 
 #: acfm/ui/labels.py:99 acfm/ui/labels.py:104 acfm/ui/labels.py:146
-#: acfm/ui/sensor_art.py:46
+#: acfm/ui/sensor_art.py:49
 msgid "Board"
 msgstr "Hauptplatine"
 
-#: acfm/ui/labels.py:99 acfm/ui/labels.py:100 acfm/ui/labels.py:168
-#: acfm/ui/sensor_art.py:47
+#: acfm/ui/labels.py:99 acfm/ui/labels.py:100 acfm/ui/labels.py:171
+#: acfm/ui/sensor_art.py:50
 msgid "Memory"
 msgstr "Arbeitsspeicher"
 
@@ -2354,7 +2354,7 @@ msgstr "Netz"
 msgid "USB-C"
 msgstr "USB-C"
 
-#: acfm/ui/labels.py:101 acfm/ui/sensor_art.py:47
+#: acfm/ui/labels.py:101 acfm/ui/sensor_art.py:50
 msgid "Network"
 msgstr "Netzwerk"
 
@@ -2412,11 +2412,11 @@ msgstr "Speichermodule"
 msgid "DDR3: 1.5 V, DDR4: 1.2 V, DDR5: 1.1 V; more with XMP"
 msgstr "DDR3: 1,5 V, DDR4: 1,2 V, DDR5: 1,1 V; mit XMP mehr"
 
-#: acfm/ui/labels.py:135 acfm/ui/labels.py:155
+#: acfm/ui/labels.py:135 acfm/ui/labels.py:158
 msgid "Standby 3.3 V"
 msgstr "Bereitschaft 3,3 V"
 
-#: acfm/ui/labels.py:135 acfm/ui/labels.py:136 acfm/ui/labels.py:155
+#: acfm/ui/labels.py:135 acfm/ui/labels.py:136 acfm/ui/labels.py:158
 msgid "Works even when the computer is off"
 msgstr "Arbeitet auch bei ausgeschaltetem Computer"
 
@@ -2424,19 +2424,19 @@ msgstr "Arbeitet auch bei ausgeschaltetem Computer"
 msgid "Standby 5 V"
 msgstr "Standby 5 V"
 
-#: acfm/ui/labels.py:137 acfm/ui/labels.py:156
+#: acfm/ui/labels.py:137 acfm/ui/labels.py:159
 msgid "Battery of the BIOS"
 msgstr "BIOS-Batterie"
 
-#: acfm/ui/labels.py:137 acfm/ui/labels.py:156
+#: acfm/ui/labels.py:137 acfm/ui/labels.py:159
 msgid "Change it below about 2.7 V"
 msgstr "Unter etwa 2,7 V wechseln"
 
-#: acfm/ui/labels.py:138 acfm/ui/labels.py:157
+#: acfm/ui/labels.py:138 acfm/ui/labels.py:160
 msgid "Supply of the sensor chip"
 msgstr "Versorgung des Sensorchips"
 
-#: acfm/ui/labels.py:139 acfm/ui/labels.py:163 acfm/ui/labels.py:164
+#: acfm/ui/labels.py:139 acfm/ui/labels.py:166 acfm/ui/labels.py:167
 msgid "Fan of the processor"
 msgstr "Prozessorlüfter"
 
@@ -2448,11 +2448,11 @@ msgstr "Zweiter Lüfter des Prozessors"
 msgid "Pump of the water cooling"
 msgstr "Pumpe der Wasserkühlung"
 
-#: acfm/ui/labels.py:142 acfm/ui/labels.py:165
+#: acfm/ui/labels.py:142 acfm/ui/labels.py:168
 msgid "Fan of the power supply"
 msgstr "Lüfter des Netzteils"
 
-#: acfm/ui/labels.py:143 acfm/ui/labels.py:166
+#: acfm/ui/labels.py:143 acfm/ui/labels.py:169
 msgid "Fan of the chipset"
 msgstr "Lüfter des Chipsatzes"
 
@@ -2469,251 +2469,256 @@ msgstr "Spannungswandler"
 msgid "Core {number}"
 msgstr "Kern {number}"
 
-#: acfm/ui/labels.py:158 acfm/ui/labels.py:159
+#: acfm/ui/labels.py:156
+#, python-brace-format
+msgid "Place {number} in the drive"
+msgstr "Sensor {number} im Laufwerk"
+
+#: acfm/ui/labels.py:161 acfm/ui/labels.py:162
 msgid "Whole processor"
 msgstr "Ganzer Prozessor"
 
-#: acfm/ui/labels.py:159
+#: acfm/ui/labels.py:162
 msgid "The value that controls the fan"
 msgstr "Der Wert, nach dem sich der Lüfter richtet"
 
-#: acfm/ui/labels.py:160
+#: acfm/ui/labels.py:163
 msgid "Whole drive"
 msgstr "Ganzes Laufwerk"
 
-#: acfm/ui/labels.py:161
+#: acfm/ui/labels.py:164
 msgid "new every ten minutes"
 msgstr "alle 10 Minuten neu"
 
-#: acfm/ui/labels.py:167
+#: acfm/ui/labels.py:170
 msgid "as the BIOS measures it"
 msgstr "laut BIOS"
 
-#: acfm/ui/labels.py:173 acfm/ui/labels.py:308 acfm/ui/power.py:420
-#: acfm/ui/sensor_art.py:46
+#: acfm/ui/labels.py:176 acfm/ui/labels.py:311 acfm/ui/power.py:420
+#: acfm/ui/sensor_art.py:49
 msgid "Fan"
 msgstr "Lüfter"
 
-#: acfm/ui/labels.py:178
+#: acfm/ui/labels.py:181
 msgid "no sensor"
 msgstr "kein Sensor"
 
-#: acfm/ui/labels.py:191 acfm/ui/labels.py:195
+#: acfm/ui/labels.py:194 acfm/ui/labels.py:198
 msgid "Wh"
 msgstr "Wh"
 
-#: acfm/ui/labels.py:199
+#: acfm/ui/labels.py:202
 msgid "Mon"
 msgstr "Mo"
 
-#: acfm/ui/labels.py:199
+#: acfm/ui/labels.py:202
 msgid "Tue"
 msgstr "Di"
 
-#: acfm/ui/labels.py:199
+#: acfm/ui/labels.py:202
 msgid "Wed"
 msgstr "Mi"
 
-#: acfm/ui/labels.py:199
+#: acfm/ui/labels.py:202
 msgid "Thu"
 msgstr "Do"
 
-#: acfm/ui/labels.py:199
+#: acfm/ui/labels.py:202
 msgid "Fri"
 msgstr "Fr"
 
-#: acfm/ui/labels.py:199
+#: acfm/ui/labels.py:202
 msgid "Sat"
 msgstr "Sa"
 
-#: acfm/ui/labels.py:199
+#: acfm/ui/labels.py:202
 msgid "Sun"
 msgstr "So"
 
-#: acfm/ui/labels.py:204
+#: acfm/ui/labels.py:207
 #, python-brace-format
 msgid "{count} s"
 msgstr "{count} s"
 
-#: acfm/ui/labels.py:212 extension/extension.js:80
+#: acfm/ui/labels.py:215 extension/extension.js:80
 msgid "The processor is very hot"
 msgstr "Der Prozessor ist sehr heiß"
 
-#: acfm/ui/labels.py:213 extension/extension.js:81
+#: acfm/ui/labels.py:216 extension/extension.js:81
 #, python-brace-format
 msgid "{value}. Check that air can get in and out."
 msgstr "{value}. Prüfen Sie, ob die Luft frei strömen kann."
 
-#: acfm/ui/labels.py:215 extension/extension.js:83
+#: acfm/ui/labels.py:218 extension/extension.js:83
 msgid "The fan has stopped"
 msgstr "Der Lüfter steht"
 
-#: acfm/ui/labels.py:216 extension/extension.js:84
+#: acfm/ui/labels.py:219 extension/extension.js:84
 #, python-brace-format
 msgid "The processor is at {value} and the fan does not turn."
 msgstr "Der Prozessor hat {value} und der Lüfter dreht sich nicht."
 
-#: acfm/ui/labels.py:218 extension/extension.js:89
+#: acfm/ui/labels.py:221 extension/extension.js:89
 #, python-brace-format
 msgid "{now} instead of the usual {usual}."
 msgstr "{now} statt der üblichen {usual}."
 
-#: acfm/ui/labels.py:221 extension/extension.js:92
+#: acfm/ui/labels.py:224 extension/extension.js:92
 #, python-brace-format
 msgid "Most of it goes to {name}."
 msgstr "Das meiste verbraucht {name}."
 
-#: acfm/ui/labels.py:222 extension/extension.js:91
+#: acfm/ui/labels.py:225 extension/extension.js:91
 msgid "The battery drains unusually fast"
 msgstr "Der Akku leert sich ungewöhnlich schnell"
 
-#: acfm/ui/labels.py:231 extension/extension.js:69
+#: acfm/ui/labels.py:234 extension/extension.js:69
 #, python-brace-format
 msgid "{minutes} min"
 msgstr "{minutes} min"
 
-#: acfm/ui/labels.py:233 extension/extension.js:71
+#: acfm/ui/labels.py:236 extension/extension.js:71
 msgid "over 100 h"
 msgstr "über 100 h"
 
-#: acfm/ui/labels.py:234 extension/extension.js:72
+#: acfm/ui/labels.py:237 extension/extension.js:72
 #, python-brace-format
 msgid "{hours} h {minutes} min"
 msgstr "{hours} h {minutes} min"
 
-#: acfm/ui/labels.py:242
+#: acfm/ui/labels.py:245
 msgid "On"
 msgstr "Ein"
 
-#: acfm/ui/labels.py:242
+#: acfm/ui/labels.py:245
 msgid "Off"
 msgstr "Aus"
 
-#: acfm/ui/labels.py:247
+#: acfm/ui/labels.py:250
 msgid "Charging"
 msgstr "Wird geladen"
 
-#: acfm/ui/labels.py:248
+#: acfm/ui/labels.py:251
 msgid "Discharging"
 msgstr "Wird entladen"
 
-#: acfm/ui/labels.py:249
+#: acfm/ui/labels.py:252
 msgid "Full"
 msgstr "Voll"
 
-#: acfm/ui/labels.py:250
+#: acfm/ui/labels.py:253
 msgid "Not charging"
 msgstr "Wird nicht geladen"
 
-#: acfm/ui/labels.py:251
+#: acfm/ui/labels.py:254
 msgid "Unknown"
 msgstr "Unbekannt"
 
-#: acfm/ui/labels.py:257
+#: acfm/ui/labels.py:260
 msgid "Heat"
 msgstr "Hitze"
 
-#: acfm/ui/labels.py:257
+#: acfm/ui/labels.py:260
 msgid "It protects itself from overheating"
 msgstr "Er schützt sich vor Überhitzung"
 
-#: acfm/ui/labels.py:258 acfm/ui/power.py:42
+#: acfm/ui/labels.py:261 acfm/ui/power.py:42
 msgid "Lasting power"
 msgstr "Dauerleistung"
 
-#: acfm/ui/labels.py:258
+#: acfm/ui/labels.py:261
 msgid "The limit for long work"
 msgstr "Die Grenze für lange Arbeit"
 
-#: acfm/ui/labels.py:259 acfm/ui/power.py:43
+#: acfm/ui/labels.py:262 acfm/ui/power.py:43
 msgid "Short-term power"
 msgstr "Kurzzeitige Leistung"
 
-#: acfm/ui/labels.py:259
+#: acfm/ui/labels.py:262
 msgid "The limit for the first seconds"
 msgstr "Die Grenze für die ersten Sekunden"
 
-#: acfm/ui/labels.py:260
+#: acfm/ui/labels.py:263
 msgid "Power supply of the board"
 msgstr "Stromversorgung der Platine"
 
-#: acfm/ui/labels.py:260
+#: acfm/ui/labels.py:263
 msgid "Current or hot voltage regulators"
 msgstr "Strom oder heiße Spannungswandler"
 
-#: acfm/ui/labels.py:261
+#: acfm/ui/labels.py:264
 msgid "Several busy cores"
 msgstr "Mehrere aktive Kerne"
 
-#: acfm/ui/labels.py:261
+#: acfm/ui/labels.py:264
 msgid "Normal: the top turbo is for one or two"
 msgstr "Normal: Höchster Turbo nur für ein bis zwei"
 
-#: acfm/ui/labels.py:262 acfm/ui/pages.py:315 acfm/ui/profile_words.py:15
+#: acfm/ui/labels.py:265 acfm/ui/pages.py:315 acfm/ui/profile_words.py:15
 #: acfm/ui/profile_words.py:57 acfm/ui/tools.py:70
 msgid "Thermal guard"
 msgstr "Überhitzungsschutz"
 
-#: acfm/ui/labels.py:262
+#: acfm/ui/labels.py:265
 msgid "Of this program"
 msgstr "Von diesem Programm"
 
-#: acfm/ui/labels.py:263
+#: acfm/ui/labels.py:266
 msgid "Your settings"
 msgstr "Ihre Einstellungen"
 
-#: acfm/ui/labels.py:263
+#: acfm/ui/labels.py:266
 msgid "Mode, turbo or frequency"
 msgstr "Modus, Turbo oder Frequenz"
 
-#: acfm/ui/labels.py:278
+#: acfm/ui/labels.py:281
 msgid "Saving"
 msgstr "Sparsam"
 
-#: acfm/ui/labels.py:279 acfm/ui/profile_words.py:63
+#: acfm/ui/labels.py:282 acfm/ui/profile_words.py:63
 msgid "Cool"
 msgstr "Kühl"
 
-#: acfm/ui/labels.py:280 acfm/ui/profile_words.py:63
+#: acfm/ui/labels.py:283 acfm/ui/profile_words.py:63
 #: acfm/ui/profile_words.py:160
 msgid "Quiet"
 msgstr "Leise"
 
-#: acfm/ui/labels.py:282
+#: acfm/ui/labels.py:285
 msgid "Lively"
 msgstr "Lebhaft"
 
-#: acfm/ui/labels.py:283
+#: acfm/ui/labels.py:286
 msgid "Fast"
 msgstr "Schnell"
 
-#: acfm/ui/labels.py:284
+#: acfm/ui/labels.py:287
 msgid "Highest power"
 msgstr "Höchste Leistung"
 
-#: acfm/ui/labels.py:285
+#: acfm/ui/labels.py:288
 msgid "Own setting of the maker"
 msgstr "Eigene Einstellung des Herstellers"
 
-#: acfm/ui/labels.py:290 acfm/ui/labels.py:296
+#: acfm/ui/labels.py:293 acfm/ui/labels.py:299
 msgid "at rest"
 msgstr "steht still"
 
-#: acfm/ui/labels.py:291
+#: acfm/ui/labels.py:294
 #, python-brace-format
 msgid "{count} rpm"
 msgstr "{count} U/min"
 
-#: acfm/ui/labels.py:296
+#: acfm/ui/labels.py:299
 #, python-brace-format
 msgid "about {value} %"
 msgstr "etwa {value} %"
 
-#: acfm/ui/labels.py:308
+#: acfm/ui/labels.py:311
 msgid "Current ceiling"
 msgstr "Aktuelle Obergrenze"
 
-#: acfm/ui/labels.py:308
+#: acfm/ui/labels.py:311
 msgid "Frequency range"
 msgstr "Frequenzbereich"
 
@@ -3761,7 +3766,7 @@ msgstr "Einstellungen vor dem letzten Profil"
 msgid "“{name}” is in use"
 msgstr "„{name}“ wird verwendet"
 
-#: acfm/ui/profiles.py:249 acfm/ui/sensors.py:169
+#: acfm/ui/profiles.py:249 acfm/ui/sensors.py:177
 msgid "Undo"
 msgstr "Rückgängig"
 
@@ -4071,37 +4076,41 @@ msgstr "SSD-Laufwerk"
 msgid "Hard disk"
 msgstr "Festplatte"
 
-#: acfm/ui/sensor_art.py:48
+#: acfm/ui/sensor_art.py:51
 msgid "Mains and battery"
 msgstr "Netz und Akku"
 
-#: acfm/ui/sensor_art.py:54
+#: acfm/ui/sensor_art.py:57
 msgid "TB"
 msgstr "TB"
 
-#: acfm/ui/sensor_art.py:54
+#: acfm/ui/sensor_art.py:57
 msgid "GB"
 msgstr "GB"
 
-#: acfm/ui/sensors.py:86
+#: acfm/ui/sensors.py:89
 #, python-brace-format
 msgid "Zone of the BIOS {number}"
 msgstr "BIOS-Zone {number}"
 
-#: acfm/ui/sensors.py:87
+#: acfm/ui/sensors.py:90
 msgid "its maker does not tell where it is"
 msgstr "der Hersteller sagt nicht, wo sie ist"
 
-#: acfm/ui/sensors.py:89
+#: acfm/ui/sensors.py:92
+msgid "colder than any room: not a real measurement"
+msgstr "kälter als jeder Raum: keine echte Messung"
+
+#: acfm/ui/sensors.py:94
 #, python-brace-format
 msgid "critical {value}"
 msgstr "kritisch {value}"
 
-#: acfm/ui/sensors.py:103
+#: acfm/ui/sensors.py:109
 msgid "All sensors"
 msgstr "Alle Sensoren"
 
-#: acfm/ui/sensors.py:104
+#: acfm/ui/sensors.py:110
 msgid ""
 "Press a part to see only its sensors. The light band on a scale shows the "
 "lowest and highest value since the window was opened."
@@ -4110,11 +4119,11 @@ msgstr ""
 "einer Skala zeigt den niedrigsten und höchsten Wert, seit das Fenster offen "
 "ist."
 
-#: acfm/ui/sensors.py:150
+#: acfm/ui/sensors.py:158
 msgid "Voltages without a name"
 msgstr "Spannungen ohne Namen"
 
-#: acfm/ui/sensors.py:151
+#: acfm/ui/sensors.py:159
 msgid ""
 "The maker of the board does not tell what they are, and their numbers can be "
 "far from the real voltage."
@@ -4122,7 +4131,7 @@ msgstr ""
 "Der Hersteller der Hauptplatine verrät nicht, was sie sind, und die Zahlen "
 "können weit von der echten Spannung abweichen."
 
-#: acfm/ui/sensors.py:154
+#: acfm/ui/sensors.py:162
 msgid ""
 "This board is not in the list yet. Send a problem report from the menu, and "
 "the names can be added."
@@ -4130,27 +4139,27 @@ msgstr ""
 "Dieses Board steht noch nicht in der Liste. Senden Sie über das Menü einen "
 "Problembericht, dann können die Namen ergänzt werden."
 
-#: acfm/ui/sensors.py:167 acfm/ui/sensors.py:187
+#: acfm/ui/sensors.py:175 acfm/ui/sensors.py:195
 msgid "Find"
 msgstr "Suchen"
 
-#: acfm/ui/sensors.py:168
+#: acfm/ui/sensors.py:176
 msgid "Find all sensors"
 msgstr "Alle Sensoren suchen"
 
-#: acfm/ui/sensors.py:170
+#: acfm/ui/sensors.py:178
 msgid "Added sensors"
 msgstr "Hinzugefügte Sensoren"
 
-#: acfm/ui/sensors.py:172
+#: acfm/ui/sensors.py:180
 msgid "Allow again"
 msgstr "Wieder erlauben"
 
-#: acfm/ui/sensors.py:181
+#: acfm/ui/sensors.py:189
 msgid "Look for sensors?"
 msgstr "Nach Sensoren suchen?"
 
-#: acfm/ui/sensors.py:182
+#: acfm/ui/sensors.py:190
 msgid ""
 "Save your open files first. The drivers come from Linux and only look for "
 "their own chip, but on a few computers this makes the system freeze."
@@ -4159,7 +4168,7 @@ msgstr ""
 "suchen nur ihren eigenen Chip, aber auf einigen Computern friert das System "
 "dabei ein."
 
-#: acfm/ui/sensors.py:184
+#: acfm/ui/sensors.py:192
 msgid ""
 "If that happens, restart the computer. The program leaves out the driver "
 "that it was trying, and everything works as before."
@@ -4167,7 +4176,7 @@ msgstr ""
 "Starten Sie den Computer dann neu. Das Programm lässt den Treiber weg, den "
 "es gerade ausprobiert hat, und alles läuft wie vorher."
 
-#: acfm/ui/sensors.py:212
+#: acfm/ui/sensors.py:220
 msgid ""
 "Tries the drivers of Linux that Ubuntu does not load by itself: for fans, "
 "voltages and disks."
@@ -4175,22 +4184,22 @@ msgstr ""
 "Probiert die Linux-Treiber aus, die Ubuntu nicht von selbst lädt: für "
 "Lüfter, Spannungen und Laufwerke."
 
-#: acfm/ui/sensors.py:219
+#: acfm/ui/sensors.py:227
 #, python-brace-format
 msgid "{step} of {total}: {name}"
 msgstr "{step} von {total}: {name}"
 
-#: acfm/ui/sensors.py:222
+#: acfm/ui/sensors.py:230
 #, python-brace-format
 msgid "Found: {names}"
 msgstr "Gefunden: {names}"
 
-#: acfm/ui/sensors.py:224
+#: acfm/ui/sensors.py:232
 msgid "Nothing more found. All that Linux can read here is shown already."
 msgstr ""
 "Nichts weiter gefunden. Alles, was Linux hier lesen kann, wird schon gezeigt."
 
-#: acfm/ui/sensors.py:226
+#: acfm/ui/sensors.py:234
 msgid ""
 "Nothing found. Linux has no driver for this computer, or its firmware does "
 "not let go of the sensors."
@@ -4198,17 +4207,17 @@ msgstr ""
 "Nichts gefunden. Linux hat keinen Treiber für diesen Computer, oder sein "
 "BIOS gibt die Sensoren nicht frei."
 
-#: acfm/ui/sensors.py:237
+#: acfm/ui/sensors.py:245
 #, python-brace-format
 msgid "Loaded at each start: {names}"
 msgstr "Wird bei jedem Start geladen: {names}"
 
-#: acfm/ui/sensors.py:240
+#: acfm/ui/sensors.py:248
 #, python-brace-format
 msgid "Left out: {names}"
 msgstr "Weggelassen: {names}"
 
-#: acfm/ui/sensors.py:242
+#: acfm/ui/sensors.py:250
 msgid ""
 "The computer stopped or reported an error while this driver was starting. It "
 "is not loaded any more."

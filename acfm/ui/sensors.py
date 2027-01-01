@@ -17,6 +17,9 @@ def action_row(label, run):
     return row
 
 
+COLD = 15  # Degrees. Some BIOSes fill a zone with a fixed number.
+
+
 class DiskHeat:
     """The temperatures that Ubuntu itself knows from the self-test of SATA disks
     (UDisks2). It asks a disk every ten minutes and never wakes it up for that."""
@@ -85,9 +88,12 @@ def prepared(sensors):
         if sensor["chip"] == "acpitz":
             title = _("Zone of the BIOS {number}").format(number=count.get(kind, 1))
             words = _("its maker does not tell where it is")
+            if sensor["value"] < COLD:
+                words = _("colder than any room: not a real measurement")
         if sensor["critical"]:
             words = _("critical {value}").format(value=labels.degrees(sensor["critical"]))
         found = {**sensor, "title": title, "words": words,
+                 "doubtful": sensor["chip"] == "acpitz" and sensor["value"] < COLD,
                  "id": f"{sensor['chip']}|{index}|{sensor['label']}"}
         hidden = sensor["kind"] == "in" and not (sensor["label"] or sensor["meaning"])
         (nameless if hidden else named).append(found)
@@ -99,7 +105,7 @@ class SensorsPage(Page):
         super().__init__(client)
         self.settings, self.facts, self.on_ac = None, {}, True
         self.parts, self.shape, self.values = {}, None, []
-        self.disks, self.heat = [], DiskHeat()
+        self.disks, self.heat, self.charge = [], DiskHeat(), 100
         self.heading(_("All sensors"), _(
             "Press a part to see only its sensors. The light band on a scale shows the "
             "lowest and highest value since the window was opened."))
@@ -114,6 +120,8 @@ class SensorsPage(Page):
 
     def on_snapshot(self, snapshot):
         self.on_ac = snapshot["sample"]["on_ac"]
+        batteries = snapshot["sample"]["batteries"]
+        self.charge = (batteries[0]["percent"] or 0) if batteries else 100
         self._show_search(snapshot["search"])
 
     def on_details(self, details):
@@ -126,7 +134,7 @@ class SensorsPage(Page):
             widget.set_visible(bool(self.parts))
         if self.parts:
             self.map.update(self.parts, self.on_ac, bool(self.facts.get("laptop")),
-                            self.disks)
+                            self.disks, self.charge)
             self._show_lanes()
         self._show_nameless(nameless, any(s["kind"] == "in" and s["meaning"] for s in named))
 

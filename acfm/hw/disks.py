@@ -19,7 +19,7 @@ def disks(fs):
         model = fs.read(f"/sys/class/nvme/{nvme[1]}/model" if nvme
                         else f"{path}/device/model") or ""
         found.append({
-            "name": name, "bytes": size, "model": " ".join(model.split()),
+            "name": name, "bytes": size, "model": " ".join(model.split()).rstrip("-"),
             "kind": "nvme" if nvme else
             "hdd" if fs.read(f"{path}/queue/rotational") == "1" else "ssd"})
     return found
