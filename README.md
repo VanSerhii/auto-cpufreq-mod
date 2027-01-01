@@ -315,6 +315,10 @@ A new version: raise it in `acfm/__init__.py`, the metainfo file and `debian/cha
 
 </details>
 
+Если программа пригодилась, поставьте звезду или [напишите, чего не хватает](https://github.com/VanSerhii/auto-cpufreq-mod/issues).
+
+If you find the program useful, star the repository or [tell me what is missing](https://github.com/VanSerhii/auto-cpufreq-mod/issues).
+
 ## Лицензия · License
 
 GPL-3.0-or-later. Программа написана с нуля, идея взята из [auto-cpufreq](https://github.com/AdnanHodzic/auto-cpufreq) Аднана Ходжича. · Written from scratch, inspired by [auto-cpufreq](https://github.com/AdnanHodzic/auto-cpufreq) by Adnan Hodzic.
