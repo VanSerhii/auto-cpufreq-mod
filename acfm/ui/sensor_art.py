@@ -23,33 +23,65 @@ CHIPS = {"cpu": ("coretemp", "k10temp", "zenpower", "fam15h"),
 SUPPLIES = {"12v": 12, "5v": 5, "3v3": 3.3, "standby": 3.3, "standby5": 5}
 
 
+WHOLE = ("Package id 0", "Tctl", "Tdie")
+
+
 def part_of(sensor):
-    """Which part of the computer a sensor belongs to."""
+    """Which part of the computer a sensor belongs to. Each disk is one of its own."""
+    if sensor.get("disk"):
+        return "disk:" + sensor["disk"]
     found = next((part for part, chips in CHIPS.items()
                   if sensor["chip"].startswith(chips)), "board")
+    if found == "board" and sensor["kind"] == "temp" and (
+            sensor["label"] == "CPU" or sensor["meaning"] == "cpu"):
+        return "cpu"  # The firmware measures it, too.
     return "fan" if sensor["kind"].startswith("fan") and found != "gpu" else found
 
 
-def part_name(part):
+def part_name(part, disks=()):
+    if part.startswith("disk:"):
+        kind = next((d["kind"] for d in disks if "disk:" + d["name"] == part), "")
+        return {"nvme": _("NVMe drive"), "ssd": _("SSD drive"),
+                "hdd": _("Hard disk")}.get(kind, _("Disk"))
     return {"cpu": _("Processor"), "fan": _("Fan"), "disk": _("Disk"), "board": _("Board"),
             "net": _("Network"), "gpu": _("Graphics"), "memory": _("Memory"),
             "power": _("Mains and battery")}[part]
 
 
-def split_parts(sensors):
-    """{part: [sensors]}, in a fixed order."""
-    found = {}
+def size_text(count):
+    """As it stands on the disk: in powers of ten."""
+    giga = count / 1e9
+    return f"{giga / 1000:.3g} " + _("TB") if giga >= 1000 else f"{giga:.0f} " + _("GB")
+
+
+def about_disk(part, disks):
+    """'512 GB, name of the model', or ''."""
+    return next((", ".join(t for t in (size_text(d["bytes"]), d["model"]) if t)
+                 for d in disks if "disk:" + d["name"] == part), "")
+
+
+def split_parts(sensors, disks=()):
+    """{part: [sensors]}, in a fixed order. A disk is there also without a sensor."""
+    found = {"disk:" + disk["name"]: [] for disk in disks}
     for sensor in sensors:
         found.setdefault(part_of(sensor), []).append(sensor)
-    return {part: found[part] for part in PARTS if part in found}
+    for part, rows in found.items():
+        if not rows:
+            rows.append({"chip": "", "kind": "none", "value": 0, "critical": None,
+                         "label": "", "meaning": "", "id": part,
+                         "title": _("Temperature"), "words": ""})
+    order = lambda part: (PARTS.index(part.partition(":")[0]), part)
+    return {part: found[part] for part in sorted(found, key=order)}
 
 
 def main_first(sensors):
     """What a part shows in large: its hottest place, its fan, or else its first number."""
-    order = {"temp": 0, "fan": 1} if part_of(sensors[0]) == "gpu" else {
+    part = part_of(sensors[0])
+    order = {"temp": 0, "fan": 1} if part == "gpu" else {
         "fan": 0, "fan_percent": 0, "temp": 1}
-    return sorted(sensors, key=lambda s: (order.get(s["kind"], 2), -s["value"]
-                                          if s["kind"] in order else 0))
+    return sorted(sensors, key=lambda s: (
+        not (part == "cpu" and s["label"] in WHOLE), order.get(s["kind"], 2),
+        -s["value"] if s["kind"] in order else 0))
 
 
 def warm(sensor):
@@ -79,7 +111,7 @@ class ComputerMap(Living):
 
     def __init__(self, chosen=None):
         super().__init__(height=340, min_width=300)
-        self.parts, self.part, self.places = {}, None, {}
+        self.parts, self.part, self.places, self.disks = {}, None, {}, ()
         self.laptop, self.on_ac, self.rotors = False, True, []
         self.chosen = chosen or (lambda _part: None)
         press = Gtk.GestureClick()
@@ -110,7 +142,8 @@ class ComputerMap(Living):
         rows = math.ceil(others / 2)
         return max(260, rows * self.ROW + 50) if width >= self.WIDE else 190 + rows * self.ROW
 
-    def update(self, parts, on_ac=True, laptop=False):
+    def update(self, parts, on_ac=True, laptop=False, disks=()):
+        self.disks = disks
         if list(parts) != list(self.parts):
             self.queue_resize()
             if self.part not in parts:
@@ -127,7 +160,7 @@ class ComputerMap(Living):
                 speeds["blades"] = fan_pace(turns, laptop)
         self.live(speeds if on_ac else {})
         self.describe(", ".join(
-            f"{part_name(part)}: {labels.reading(rows[0]['kind'], rows[0]['value'])}"
+            f"{part_name(part, disks)}: {labels.reading(rows[0]['kind'], rows[0]['value'])}"
             for part, rows in ((p, main_first(r)) for p, r in parts.items())))
 
     # ---- the drawing --------------------------------------------------------
@@ -174,6 +207,8 @@ class ComputerMap(Living):
         self.moving(paint, self._turn)
 
     def _tone(self, paint, part):
+        if self.parts[part][0]["kind"] == "none":
+            return rgba("#77818e")
         hot = next((s for s in main_first(self.parts[part]) if s["kind"] == "temp"), None)
         return heat(0.18 + 0.72 * warm(hot)) if hot else paint.accent
 
@@ -267,16 +302,21 @@ class ComputerMap(Living):
         cx, cy = left + 52, top + height / 2
         if rows[0]["kind"] == "temp":
             paint.glow(cx, cy, 50, 42, fade(tone, 0.34))
-        getattr(self, f"_{part}", self._board)(paint, cx, cy, tone)
+        kind = next((d["kind"] for d in self.disks if "disk:" + d["name"] == part),
+                    "nvme" if part.startswith("disk") else part)
+        getattr(self, f"_{kind}", self._board)(paint, cx, cy, tone)
         small = width < 250
         x = left + (98 if small else 104)
         room = left + width - x - 6
-        more = ", ".join(labels.reading(s["kind"], s["value"]) for s in rows[1:3])
+        more = about_disk(part, self.disks) or ", ".join(
+            labels.reading(s["kind"], s["value"]) for s in rows[1:3])
         top += 0 if more else 11
         value = labels.reading(rows[0]["kind"], self.values.get(part, rows[0]["value"]))
-        paint.text(part_name(part), x, top + 9, 9.5, paint.dim, 500, 0, room)
-        paint.text(value, x, top + (26 if small else 24), 12 if small else 15, paint.ink, 600, 0,
-                   room)
+        silent = rows[0]["kind"] == "none"
+        paint.text(part_name(part, self.disks), x, top + 9, 9.5, paint.dim, 500, 0, room)
+        paint.text(value, x, top + (26 if small else 24), 
+                   11 if silent else 12 if small else 15, paint.dim if silent else paint.ink,
+                   500 if silent else 600, 0, room)
         if more:
             paint.text(more, x, top + 54, 9, paint.dim, 400, 0, room)
 
@@ -288,7 +328,7 @@ class ComputerMap(Living):
                  paint.accent if turning else fade(paint.ink, 0.35), self.laptop)
 
     @staticmethod
-    def _stick(paint, cx, cy, width, height, tone, chips, foot):
+    def _stick(paint, cx, cy, width, height, tone, chips):
         x, y = cx - width / 2, cy - height / 2
         for index in range(int((width - 10) // 6)):
             paint.fill(rounded(x + 6 + index * 6, y + height - 3, 3.5, 8, 1), GOLD)
@@ -301,15 +341,70 @@ class ComputerMap(Living):
             paint.fill(rounded(x + 6 + index * step, y + 7, step - 4, height - 15, 2), DARK)
             paint.fill(rounded(x + 9 + index * step, y + 10, step * 0.35, 2, 1),
                        fade(WHITE, 0.3))
-        if foot:
-            paint.dot(x + width - 2, cy, 4, fade(GOLD, 0.9))
 
-    def _disk(self, paint, cx, cy, tone):
-        self._stick(paint, cx, cy, 78, 34, tone, 3, True)
+    @staticmethod
+    def _nvme(paint, cx, cy, tone):
+        """A flat M.2 stick: contacts at one end, a screw at the other."""
+        x, y, width, height = cx - 41, cy - 15, 82, 30
+        for index in range(8):  # With the gap that fits into the slot
+            if index != 5:
+                paint.fill(rounded(x - 5, y + 2.5 + index * 3.3, 8, 2.2, 0.6), GOLD)
+        body = rounded(x, y, width, height, 3)
+        paint.fill_gradient(body, box(x, y, width, height), (x, y), (x, y + height),
+                            [(0, rgba("#1d5a45")), (1, rgba("#123a2d"))])
+        paint.stroke(body, 1, fade(WHITE, 0.22))
+        for left, wide in ((7, 13), (24, 21), (49, 21)):
+            paint.fill(rounded(x + left, y + 5, wide, height - 10, 2), DARK)
+        paint.fill(rounded(x + 24, y + 5, 46, height - 10, 2), mix(tone, DARK, 0.62))
+        paint.text("NVMe", x + 47, cy - 7 * paint.text_scale, 7.5, WHITE, 700, 0.5)
+        paint.dot(x + width, cy, 5, GOLD)
+        paint.dot(x + width, cy, 2.4, DARK)
+
+    @staticmethod
+    def _case(paint, x, y, width, height, top, low):
+        """A closed drive with screws and the two plugs of SATA below."""
+        for left, wide in ((0.16, 0.42), (0.64, 0.22)):
+            paint.fill(rounded(x + left * width, y + height - 2, wide * width, 7, 1.5), DARK)
+            for index in range(int(wide * width // 4)):
+                paint.fill(rounded(x + left * width + 2 + index * 4, y + height + 1, 2, 4, 0.5),
+                           GOLD)
+        body = rounded(x, y, width, height, 6)
+        paint.fill_gradient(body, box(x, y, width, height), (x, y), (x + width, y + height),
+                            [(0, top), (1, low)])
+        paint.stroke(body, 1, fade(WHITE, 0.25))
+        for dx in (5, width - 5):
+            for dy in (5, height - 5):
+                paint.dot(x + dx, y + dy, 1.8, fade(WHITE, 0.45))
+
+    def _ssd(self, paint, cx, cy, tone):
+        x, y = cx - 27, cy - 34
+        self._case(paint, x, y, 54, 63, rgba("#4b505c"), rgba("#23262e"))
+        paint.fill(rounded(x + 7, y + 14, 40, 34, 3), mix(tone, DARK, 0.5))
+        paint.fill(rounded(x + 7, y + 42, 40, 6, 1.5), tone)
+        paint.text("SSD", cx, y + 27 - 9 * paint.text_scale, 9.5, WHITE, 800, 0.5)
+
+    def _hdd(self, paint, cx, cy, tone):
+        """Open, with its disk and the arm that reads it."""
+        x, y = cx - 28, cy - 35
+        self._case(paint, x, y, 56, 65, rgba("#9aa0aa"), rgba("#5b606b"))
+        px, py = cx, y + 27
+        paint.dot(px, py, 23, rgba("#3a3e47"))
+        paint.fill_gradient(rounded(px - 21, py - 21, 42, 42, 21), box(px - 21, py - 21, 42, 42),
+                            (px - 21, py - 21), (px + 21, py + 21),
+                            [(0, rgba("#f2f4f7")), (0.45, rgba("#a8aeb9")),
+                             (0.55, rgba("#dfe3e9")), (1, rgba("#7d838f"))])
+        for radius in (9, 13, 17):
+            paint.stroke(arc(px, py, radius, 0, 1), 0.7, fade(DARK, 0.25))
+        paint.dot(px, py, 5.5, rgba("#4a4e58"))
+        paint.dot(px, py, 2.2, tone)
+        paint.line(x + 47, y + 55, px + 6, py + 9, rgba("#2b2e36"), 4)
+        paint.line(px + 6, py + 9, px + 2, py + 11, tone, 3)
+        paint.dot(x + 47, y + 55, 5.5, rgba("#2b2e36"))
+        paint.dot(x + 47, y + 55, 2, fade(WHITE, 0.6))
 
     def _memory(self, paint, cx, cy, tone):
-        self._stick(paint, cx, cy - 11, 78, 25, tone, 6, False)
-        self._stick(paint, cx, cy + 19, 78, 25, tone, 6, False)
+        self._stick(paint, cx, cy - 11, 78, 25, tone, 6)
+        self._stick(paint, cx, cy + 19, 78, 25, tone, 6)
 
     def _net(self, paint, cx, cy, tone):
         for radius in (14, 23, 32):
@@ -360,10 +455,11 @@ class SensorLanes(Canvas):
 
     def __init__(self):
         super().__init__(height=200, min_width=280)
-        self.groups, self.seen = [], {}
+        self.groups, self.seen, self.disks = [], {}, ()
 
-    def update(self, parts):
+    def update(self, parts, disks=()):
         """`parts` is {part: [sensors]}; each sensor knows its `id`, `title`, `words`."""
+        self.disks = disks
         shape = [(part, [s["id"] for s in rows]) for part, rows in parts.items()]
         if shape != [(part, [s["id"] for s in rows]) for part, rows in self.groups]:
             self.queue_resize()
@@ -396,9 +492,11 @@ class SensorLanes(Canvas):
         for part, rows, left, top, wide in self._places(width)[0]:
             card = rounded(left, top, wide, self._tall(rows), 14)
             paint.fill(card, fade(paint.ink, 0.06))
-            paint.text(part_name(part), left + 18, top + 13, 11.5, paint.ink, 700)
-            chips = ", ".join(dict.fromkeys(s["chip"] for s in rows if s["chip"] != "controller"))
-            paint.text(chips, left + wide - 18, top + 15, 8.5, paint.dim, 400, 1, wide * 0.5)
+            used, _h = paint.text(part_name(part, self.disks), left + 18, top + 13, 11.5,
+                                  paint.ink, 700)
+            chips = about_disk(part, self.disks) or ", ".join(dict.fromkeys(s["chip"] for s in rows if s["chip"] != "controller"))
+            paint.text(chips, left + wide - 18, top + 15, 8.5, paint.dim, 400, 1,
+                       wide - used - 50)
             for index, sensor in enumerate(rows):
                 self._lane(paint, sensor, left + 18, top + self.HEAD + index * self.LANE,
                            wide - 36)
@@ -426,6 +524,8 @@ class SensorLanes(Canvas):
         if sensor["words"] and room - named > 70:
             paint.text(sensor["words"], left + named + 10, top + 2, 8.5, paint.dim, 400, 0,
                        room - named - 10)
+        if kind == "none":
+            return
         y, thick = top + 29, 7
         area = box(left, y - thick, width, 2 * thick)
         bar = lambda x0, x1, tall=thick: rounded(

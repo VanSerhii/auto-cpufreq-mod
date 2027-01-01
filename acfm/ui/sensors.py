@@ -1,7 +1,7 @@
 """All sensors of the computer, and the search for those that Ubuntu leaves asleep."""
 from gettext import gettext as _
 
-from gi.repository import Adw, GLib, Gtk
+from gi.repository import Adw, Gio, GLib, Gtk
 
 from . import labels
 from .pages import Page, fact_row
@@ -15,6 +15,57 @@ def action_row(label, run):
     row.button.connect("clicked", lambda _button: run())
     row.add_suffix(row.button)
     return row
+
+
+class DiskHeat:
+    """The temperatures that Ubuntu itself knows from the self-test of SATA disks
+    (UDisks2). It asks a disk every ten minutes and never wakes it up for that."""
+
+    NAME, EVERY = "org.freedesktop.UDisks2", 60_000_000
+
+    def __init__(self):
+        self.found, self._asked = {}, None
+
+    def ask(self):
+        now = GLib.get_monotonic_time()
+        if self._asked is None or now - self._asked >= self.EVERY:
+            self._asked = now
+            Gio.bus_get(Gio.BusType.SYSTEM, None, self._connected)
+
+    def _connected(self, _source, result):
+        try:
+            bus = Gio.bus_get_finish(result)
+        except GLib.Error:
+            return
+        bus.call(self.NAME, "/org/freedesktop/UDisks2", "org.freedesktop.DBus.ObjectManager",
+                 "GetManagedObjects", None, None, Gio.DBusCallFlags.NONE, 10_000, None,
+                 self._got)
+
+    def _got(self, bus, result):
+        try:
+            self.found = self.read(bus.call_finish(result).unpack()[0])
+        except GLib.Error:
+            self.found = {}
+
+    def read(self, objects):
+        """{"sda": degrees}. UDisks2 counts in kelvin, and 0 means unknown."""
+        found = {}
+        for path, sides in objects.items():
+            drive = sides.get(f"{self.NAME}.Block", {}).get("Drive")
+            kelvin = objects.get(drive, {}).get(f"{self.NAME}.Drive.Ata", {}).get(
+                "SmartTemperature", 0)
+            if 250 < kelvin < 400:
+                found[path.rsplit("/", 1)[1]] = kelvin - 273.15
+        return found
+
+
+def with_disks(sensors, disks, heat):
+    """Adds what Ubuntu knows about disks that have no sensor of their own."""
+    known = {s["disk"] for s in sensors}
+    return sensors + [
+        {"chip": "udisks2", "kind": "temp", "value": heat[disk["name"]], "label": "udisks2",
+         "meaning": "", "main": False, "critical": None, "disk": disk["name"]}
+        for disk in disks if disk["name"] not in known and disk["name"] in heat]
 
 
 def prepared(sensors):
@@ -31,6 +82,9 @@ def prepared(sensors):
             title, words = labels.sensor_kind(sensor["kind"]), ""
             if plain.count(kind) > 1:
                 title += f" {count[kind]}"
+        if sensor["chip"] == "acpitz":
+            title = _("Zone of the BIOS {number}").format(number=count.get(kind, 1))
+            words = _("its maker does not tell where it is")
         if sensor["critical"]:
             words = _("critical {value}").format(value=labels.degrees(sensor["critical"]))
         found = {**sensor, "title": title, "words": words,
@@ -45,6 +99,7 @@ class SensorsPage(Page):
         super().__init__(client)
         self.settings, self.facts, self.on_ac = None, {}, True
         self.parts, self.shape, self.values = {}, None, []
+        self.disks, self.heat = [], DiskHeat()
         self.heading(_("All sensors"), _(
             "Press a part to see only its sensors. The light band on a scale shows the "
             "lowest and highest value since the window was opened."))
@@ -62,12 +117,16 @@ class SensorsPage(Page):
         self._show_search(snapshot["search"])
 
     def on_details(self, details):
-        named, nameless = prepared(details.get("sensors") or [])
-        self.parts = split_parts(named)
+        self.disks = details.get("disks") or []
+        self.heat.ask()
+        named, nameless = prepared(with_disks(
+            details.get("sensors") or [], self.disks, self.heat.found))
+        self.parts = split_parts(named, self.disks)
         for widget in (self.map, self.lanes):
             widget.set_visible(bool(self.parts))
         if self.parts:
-            self.map.update(self.parts, self.on_ac, bool(self.facts.get("laptop")))
+            self.map.update(self.parts, self.on_ac, bool(self.facts.get("laptop")),
+                            self.disks)
             self._show_lanes()
         self._show_nameless(nameless, any(s["kind"] == "in" and s["meaning"] for s in named))
 
@@ -76,7 +135,8 @@ class SensorsPage(Page):
 
     def _show_lanes(self):
         part = self.map.part
-        self.lanes.update({part: self.parts[part]} if part in self.parts else self.parts)
+        self.lanes.update({part: self.parts[part]} if part in self.parts else self.parts,
+                          self.disks)
 
     def _show_nameless(self, sensors, some_known):
         """Numbers that nobody can explain stay folded away."""

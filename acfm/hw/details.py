@@ -7,6 +7,7 @@ import re
 
 from .board import computer, real
 from .cpu import CPU_DIR
+from .disks import chips, disks
 from .identity import identify
 from .sensors import FAN_SECONDS, POWERCAP, SLOW_CHIPS
 from .wiring import explain, layout
@@ -25,7 +26,7 @@ class Details:
         self.is_no_limit = is_no_limit or (lambda _watts: False)
         self.fs, self.cpu, self.msr, self.clock = fs, cpu, msr, clock
         self._energy, self._idle, self._answer = {}, None, (None, {})
-        self._slow = {}
+        self._slow, self._disk_chips = {}, {}
         self._cores = self._topology()
         self._graphics = self._find_graphics()
 
@@ -115,7 +116,7 @@ class Details:
                 "uncore_khz": next(filter(None, (
                     self.fs.read_int(f"{p}/current_freq_khz") for p in self.fs.glob(
                         f"{CPU_DIR}/intel_uncore_frequency/package_*"))), None),
-                "limits": self._limits(), "sensors": self._sensors()})
+                "limits": self._limits(), **self._all_sensors()})
         return self._answer[1]
 
     def _volts(self):
@@ -196,6 +197,11 @@ class Details:
                     found[name] = min(found.get(name, 1e9), value / 1e6)
         return found
 
+    def _all_sensors(self):
+        found = disks(self.fs)
+        self._disk_chips = chips(self.fs, found)
+        return {"disks": found, "sensors": self._sensors()}
+
     def _sensors(self):
         """Every sensor of every driver, just as Linux names them."""
         found, main = [], self.sensors.fans if self.sensors else []
@@ -204,7 +210,7 @@ class Details:
             found.append({"chip": "controller",
                           "kind": "fan_percent" if self.sensors.fan_in_percent else "fan",
                           "value": speed, "meaning": "" if number else "cpu_fan",
-                          "main": not number, "label": "", "critical": None})
+                          "main": not number, "label": "", "disk": "", "critical": None})
         for chip in self.fs.glob("/sys/class/hwmon/hwmon*"):
             name = self.fs.read(f"{chip}/name", "?")
             if name not in SLOW_CHIPS:
@@ -238,7 +244,7 @@ class Details:
             found.append({
                 "chip": name, "kind": kind, "value": value, "meaning": meaning,
                 "main": [path] == main,
-                "label": label,
+                "label": label, "disk": self._disk_chips.get(chip.rsplit("/", 1)[1], ""),
                 "highest": self.fs.read_int(f"{chip}/{stem}_max") if kind == "fan" else None,
                 "critical": critical / 1000 if kind == "temp" and critical else None})
         return found

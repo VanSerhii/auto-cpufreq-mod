@@ -158,12 +158,13 @@ def sensor_label(label):
         "Package id 0": (_("Whole processor"), ""),
         "Tctl": (_("Whole processor"), _("The value that controls the fan")),
         "Composite": (_("Whole drive"), ""),
+        "udisks2": (_("Temperature"), _("new every ten minutes")),
         # Dell
         "Processor Fan": (_("Fan of the processor"), ""),
         "CPU Fan": (_("Fan of the processor"), ""),
         "Power Supply Fan": (_("Fan of the power supply"), ""),
         "Chipset Fan": (_("Fan of the chipset"), ""),
-        "CPU": (_("Processor"), ""), "GPU": (_("Graphics"), ""),
+        "CPU": (_("Processor"), _("as the BIOS measures it")), "GPU": (_("Graphics"), ""),
         "SODIMM": (_("Memory"), "")}.get(label, (label, ""))
 
 
@@ -173,6 +174,8 @@ def sensor_kind(kind):
 
 
 def reading(kind, value):
+    if kind == "none":
+        return _("no sensor")
     if kind == "temp":
         return degrees(value)
     if kind == "fan":

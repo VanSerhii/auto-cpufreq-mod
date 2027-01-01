@@ -175,12 +175,14 @@ def _cooling():
 
 def _sensors():
     scene = ComputerMap()
+    disks = [{"name": "nvme0n1", "kind": "nvme", "model": "", "bytes": 512e9}]
     row = lambda chip, kind, value, critical=None: {
         "chip": chip, "kind": kind, "value": value, "critical": critical,
-        "label": "", "meaning": ""}
+        "label": "", "meaning": "", "disk": "nvme0n1" if chip == "nvme" else ""}
     scene.update(split_parts([
         row("coretemp", "temp", 58, 80), row("dell_smm", "fan", 1450),
-        row("nvme", "temp", 42, 95), row("acpitz", "temp", 30), row("iwlwifi_1", "temp", 50)]))
+        row("nvme", "temp", 42, 95), row("acpitz", "temp", 30), row("iwlwifi_1", "temp", 50)],
+        disks), disks=disks)
     wide = lambda w: w >= scene.WIDE
     return scene, [
         lambda w, h: (w / 2 + 67, h / 2 - 67) if wide(w) else (w / 2 + 67, 33),
