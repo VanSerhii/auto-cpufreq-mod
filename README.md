@@ -6,6 +6,8 @@
 
 [Скачать](https://github.com/VanSerhii/auto-cpufreq-mod/releases/latest) · [Видео на YouTube](https://www.youtube.com/@VanSerhii) · [English](#english)
 
+<a href="https://youtu.be/eij40y3JfIY"><img src="docs/youtube-ru.webp" alt="Видео: auto-cpufreq mod за 2 минуты" width="560"></a>
+
 </div>
 
 ## Установка
@@ -199,6 +201,8 @@ sudo auto-cpufreq-mod --import чужой.acfm  # включить после п
 A program for Ubuntu that switches the modes of Intel and AMD processors, shows the sensors and guards against overheating.
 
 [Download](https://github.com/VanSerhii/auto-cpufreq-mod/releases/latest) · [Videos on YouTube](https://www.youtube.com/@VanSerhii)
+
+<a href="https://youtu.be/LS3a5H6kP-k"><img src="docs/youtube-en.webp" alt="Video: auto-cpufreq mod in 2 minutes" width="560"></a>
 
 </div>
 
