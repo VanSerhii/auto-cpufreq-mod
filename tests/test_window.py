@@ -150,7 +150,13 @@ def steps():
     assert power.chip.scene.facts and power.chip.apart.get_active()
     power.chip.apart.set_active(False)
     power.choose("fan")
-    yield lambda: power.fan.sensors.get_visible() or not power.chip.details["sensors"]
+    power.choose("sensors")
+    sensors = power.sensors
+    yield lambda: sensors.parts and sensors.lanes.groups
+    sensors.map.choose(list(sensors.parts)[0])
+    assert len(sensors.lanes.groups) == 1
+    sensors.map.choose(None)
+    assert len(sensors.lanes.groups) == len(sensors.parts)
     power.choose("programs")
     import machines
     amount = iter(range(200, 100000, 5))
@@ -357,26 +363,28 @@ def steps():
 BOARD = '''
 def steps():
     window = app.window
-    fan = window.pages["power"].fan
+    fan, found = window.pages["power"].fan, window.pages["power"].sensors
     yield lambda: window.states.get_visible_child_name() == "ready"
     window.stack.set_visible_child_name("power")
     window.pages["power"].choose("fan")
-    yield lambda: fan.fan.facts and fan.settings and fan.board_group.get_visible()
+    yield lambda: fan.more_group.get_visible()
+    fan.more.button.emit("clicked")
+    yield lambda: fan.fan.facts and found.settings and found.board_group.get_visible()
     assert fan.fan.facts["board_search"] and not fan.fan.facts["has_fan"]
-    assert fan.look.get_visible() and not fan.board.get_visible()
-    fan.look.button.emit("clicked")
-    yield lambda: fan.question.get_mapped()
-    fan.question.emit("response", "find")
-    fan.question.force_close()
-    yield lambda: fan.picture.get_visible() and fan.picture.search["running"]
+    assert found.look.get_visible() and not found.board.get_visible()
+    found.look.button.emit("clicked")
+    yield lambda: found.question.get_mapped()
+    found.question.emit("response", "find")
+    found.question.force_close()
+    yield lambda: found.picture.get_visible() and found.picture.search["running"]
     yield lambda: os.path.exists(settings) and saved("board_drivers") == ["it87"]
     yield lambda: fan.fan.facts["has_fan"] and fan.fans.get_visible()
-    yield lambda: fan.settings["board_drivers"] == ["it87"] and not fan.searching
-    yield lambda: not fan.fan.facts["board_search"] and fan.board.get_visible()
-    assert not fan.look.get_visible() and "it87" in fan.board.get_subtitle()
-    fan.board.button.emit("clicked")
+    yield lambda: found.settings["board_drivers"] == ["it87"] and not found.searching
+    yield lambda: not fan.fan.facts["board_search"] and found.board.get_visible()
+    assert not found.look.get_visible() and "it87" in found.board.get_subtitle()
+    found.board.button.emit("clicked")
     yield lambda: saved("board_drivers") == []
-    yield lambda: not fan.board_group.get_visible()
+    yield lambda: not found.board_group.get_visible()
 
 '''
 

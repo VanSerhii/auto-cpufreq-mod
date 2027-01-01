@@ -1,8 +1,8 @@
-"""Power, in three parts: the processor, the battery, and the fan with all sensors."""
+"""Power: the processor, the battery, the fan and the sensors."""
 import time
 from gettext import gettext as _
 
-from gi.repository import Adw, GLib, Gtk
+from gi.repository import Adw, Gtk
 
 from ..core.history import flatten
 from . import labels
@@ -10,7 +10,8 @@ from .battery import BatterySection
 from .chip import ChipScene
 from .journal import HistoryPage
 from .pages import Page, fact_row
-from .scenes import CoolingPicture, FanRow, PowerFlow, SearchPicture, StackBar, Timeline, fan_turns
+from .scenes import CoolingPicture, FanRow, PowerFlow, StackBar, Timeline, fan_turns
+from .sensors import SensorsPage, action_row
 from .usage import ProgramsPage
 
 
@@ -265,27 +266,12 @@ class BatteryPage(Page):
 
 
 class FanPage(Page):
-    """The fan, the modes of the maker, and every sensor of the computer."""
+    """The fan, and the modes of the maker."""
 
     def __init__(self, client):
         super().__init__(client)
-        self.settings, self.shown, self.on_ac = None, None, True
+        self.settings, self.on_ac = None, True
         self._build_cooling()
-        self.sensors = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14,
-                               visible=False)
-        words = self.heading(_("All sensors"), _(
-            "Everything that the drivers of Linux measure in this computer."))
-        self.content.remove(words)
-        self.sensors.append(words)
-        self.sensor_columns = Gtk.Box(spacing=26, homogeneous=True)
-        self.sides = [Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18,
-                              valign=Gtk.Align.START) for _side in range(2)]
-        for side in self.sides:
-            self.sensor_columns.append(side)
-        self.columns.append(self.sensor_columns)
-        self.sensors.append(self.sensor_columns)
-        self.add(self.sensors)
-        self.values = []
 
     def _build_cooling(self):
         """The maker's own mode and the fan, or what is known without them."""
@@ -298,17 +284,12 @@ class FanPage(Page):
         self.maker_group, self.maker = self.group(), None
         self.fans = FanRow()
         self.fans.set_visible(False)
-        self.look = self._row(_("Find"), self._ask_search)
-        self.look.set_title(_("Find all sensors"))
-        self.board = self._row(_("Undo"), lambda: self.client.update(board_drivers=[]))
-        self.board.set_title(_("Added sensors"))
-        self.left_out = self._row(
-            _("Allow again"), lambda: self.client.update(blocked_drivers=[]))
-        self.picture = SearchPicture()
-        self.board_group = self.group()
-        for row in (self.look, self.board, self.left_out):
-            self.board_group.add(row)
-        self.searching, self.searched = 0, False  # While this window is open
+        self.more = action_row(_("Search"), lambda: self.open_sensors())
+        self.more.set_title(_("No fan to be seen?"))
+        self.more.set_subtitle(_("In “Sensors” the program can look for more of them."))
+        self.more_group = self.group()
+        self.more_group.add(self.more)
+        self.open_sensors = lambda: None  # Set by the page around this one
         self.full = Adw.SwitchRow(title=_("Fan at full speed"), subtitle=_(
             "Cooler, but loud. Switched off, the computer controls its fan itself again."))
         self.full.connect("notify::active", lambda *_a: self.save(
@@ -316,81 +297,8 @@ class FanPage(Page):
         self.full_group = self.group()
         self.full_group.add(self.full)
         for child in (words, self.fan, self.fans, self.full_group, self.maker_group,
-                      self.board_group, self.picture):
+                      self.more_group):
             self.cooling.append(child)
-
-    @staticmethod
-    def _row(label, run):
-        row = Adw.ActionRow()
-        row.button = Gtk.Button(label=label, valign=Gtk.Align.CENTER)
-        row.button.connect("clicked", lambda _button: run())
-        row.add_suffix(row.button)
-        return row
-
-    def _ask_search(self):
-        dialog = Adw.AlertDialog(heading=_("Look for sensors?"), body=_(
-            "Save your open files first. The drivers come from Linux and only look for "
-            "their own chip, but on a few computers this makes the system freeze.") + "\n\n" + _(
-            "If that happens, restart the computer. The program leaves out the driver that "
-            "it was trying, and everything works as before."))
-        dialog.add_response("cancel", _("Cancel"))
-        dialog.add_response("find", _("Find"))
-        dialog.set_response_appearance("find", Adw.ResponseAppearance.SUGGESTED)
-        dialog.connect("response", lambda _d, answer: answer == "find" and self._search())
-        dialog.present(self.get_root())
-        self.question = dialog
-
-    def _search(self):
-        def done(_found):
-            GLib.source_remove(self.searching)
-            self.searching = 0
-            self.look.button.set_sensitive(True)
-            self.client.load_capabilities()
-            self.client.refresh()
-
-        self.searched = True
-        self.look.button.set_sensitive(False)
-        # More often than usual, to show each step.
-        self.searching = GLib.timeout_add(200, lambda: self.client.refresh() or True)
-        self.client.find_board_sensors(done)
-
-    def _show_search(self, search):
-        search = search if self.searched else None
-        self.picture.set_visible(bool(search))
-        if not search:
-            self.look.set_subtitle(
-                _("Tries the drivers of Linux that Ubuntu does not load by itself: for "
-                  "fans, voltages and disks."))
-            return
-        self.picture.update(search)
-        total = len(search["drivers"])
-        if search["running"]:
-            step = min(search["step"], total - 1)
-            words = _("{step} of {total}: {name}").format(
-                step=step + 1, total=total, name=search["drivers"][step])
-        elif search["found"]:
-            words = _("Found: {names}").format(names=", ".join(search["found"]))
-        else:
-            words = _("Nothing found. Linux has no driver for this computer, or its "
-                      "firmware does not let go of the sensors.")
-        self.look.set_subtitle(words)
-
-    def _show_board(self):
-        """The search, what it has found, and what had to be left out."""
-        settings, facts = self.settings or {}, self.fan.facts or {}
-        found = settings.get("board_drivers", [])
-        bad = settings.get("blocked_drivers", [])
-        self.look.set_visible(bool(facts.get("board_search")) or bool(self.searching))
-        self.board.set_visible(bool(found))
-        self.board.set_subtitle(_("Loaded at each start: {names}").format(
-            names=", ".join(found)))
-        self.left_out.set_visible(bool(bad))
-        self.left_out.set_title(_("Left out: {names}").format(names=", ".join(bad)))
-        self.left_out.set_subtitle(
-            _("The computer stopped or reported an error while this driver was starting. "
-              "It is not loaded any more."))
-        self.board_group.set_visible(any(
-            row.get_visible() for row in (self.look, self.board, self.left_out)))
 
     def _show_cooling(self, facts):
         self.fan.facts = facts
@@ -400,6 +308,8 @@ class FanPage(Page):
             facts["platform"] or facts["has_fan"] or facts["temp_source"]))
         self._show_note()
         self.full_group.set_visible(bool(facts.get("fan_full")))
+        self.more_group.set_visible(bool(
+            facts.get("board_search") and not facts["has_fan"]))
         self.maker_group.set_visible(bool(facts["platform"]))
         if self.maker:
             self.maker_group.remove(self.maker)
@@ -428,10 +338,7 @@ class FanPage(Page):
                        if facts.get("laptop") else ""))
 
     def on_settings(self, settings):
-        if self.settings and self.settings["board_drivers"] != settings["board_drivers"]:
-            self.client.load_capabilities()  # There are other sensors now.
         self.settings = settings
-        self._show_board()
         self.full.set_active(settings["fan_full"])
         if self.fan.facts:
             self._show_note()
@@ -442,13 +349,11 @@ class FanPage(Page):
 
     def on_capabilities(self, facts):
         self._show_cooling(facts)
-        self._show_board()
         if self.settings:
             self.show_settings(self.settings)
 
     def on_snapshot(self, snapshot):
         self.on_ac = snapshot["sample"]["on_ac"]
-        self._show_search(snapshot["search"])
         # On some laptops the fan is known only once it has turned.
         if self.fan.facts and not self.fan.facts["has_fan"] and (
                 fan_turns(snapshot["sample"]) is not None):
@@ -483,65 +388,6 @@ class FanPage(Page):
         self.fans.set_visible(bool(others))
         if others:
             self.fans.update(others, self.on_ac)
-        found = {}
-        for sensor in details.get("sensors") or []:
-            found.setdefault(sensor["chip"], []).append(sensor)
-        shape = [(chip, [(s["label"], s["kind"], s["meaning"]) for s in rows])
-                 for chip, rows in found.items()]
-        if shape != self.shown:
-            self.shown = shape
-            self._build_sensors(found)
-        for value, sensor in zip(self.values, (s for rows in found.values() for s in rows)):
-            text = labels.reading(sensor["kind"], sensor["value"])
-            if value.get_label() != text:
-                value.set_label(text)
-        self.sensors.set_visible(bool(found))
-
-    def _build_sensors(self, found):
-        heights = [0, 0]
-        for side in self.sides:
-            while side.get_first_child():
-                side.remove(side.get_first_child())
-        self.values = []
-        for chip, rows in found.items():
-            group = self.group(labels.sensor_chip(chip), chip)
-            nameless = [s for s in rows if s["kind"] == "in" and not (
-                s["label"] or s["meaning"])]
-            hidden = None
-            if nameless:  # Numbers that nobody can explain stay folded away.
-                hidden = Adw.ExpanderRow(
-                    title=_("Voltages without a name"),
-                    subtitle=_("The maker of the board does not tell what they are, and "
-                               "their numbers can be far from the real voltage.")
-                    if any(s["meaning"] for s in rows) else
-                    _("This board is not in the list yet. Send a problem report from the "
-                      "menu, and the names can be added."))
-            kinds = [s["kind"] for s in rows if not (s["label"] or s["meaning"])]
-            count = {}
-            for sensor in rows:
-                kind, name, words = sensor["kind"], "", ""
-                known = labels.sensor_meaning(sensor["meaning"])
-                if known or sensor["label"]:
-                    name, words = known or labels.sensor_label(sensor["label"])
-                else:
-                    count[kind] = count.get(kind, 0) + 1
-                    name = labels.sensor_kind(kind) + (
-                        f" {count[kind]}" if kinds.count(kind) > 1 else "")
-                row = fact_row(GLib.markup_escape_text(name))
-                if sensor["critical"]:
-                    words = _("critical {value}").format(
-                        value=labels.degrees(sensor["critical"]))
-                row.set_subtitle(words)
-                if sensor in nameless:
-                    hidden.add_row(row)
-                else:
-                    group.add(row)
-                self.values.append(row.value)
-            if hidden:
-                group.add(hidden)
-            side = heights.index(min(heights))
-            heights[side] += len(rows) - len(nameless) + bool(nameless) + 1.5
-            self.sides[side].append(group)
 
 
 class PowerPage(Gtk.Box):
@@ -555,8 +401,10 @@ class PowerPage(Gtk.Box):
         self.chip, self.battery, self.fan = (
             ChipPage(client), BatteryPage(client, prefs), FanPage(client))
         self.programs, self.past = ProgramsPage(client), HistoryPage(client)
+        self.sensors = SensorsPage(client)
+        self.fan.open_sensors = lambda: self.choose("sensors")
         self.pages = {"chip": self.chip, "programs": self.programs, "battery": self.battery,
-                      "fan": self.fan, "past": self.past}
+                      "fan": self.fan, "sensors": self.sensors, "past": self.past}
         self.stack = Gtk.Stack(
             hexpand=True, vexpand=True,
             transition_type=Gtk.StackTransitionType.SLIDE_UP_DOWN, transition_duration=260)
@@ -570,6 +418,7 @@ class PowerPage(Gtk.Box):
                 ("programs", _("Programs"), "view-app-grid-symbolic"),
                 ("battery", _("Battery"), "battery-good-symbolic"),
                 ("fan", _("Fan"), "acfm-fan-symbolic"),
+                ("sensors", _("Sensors"), "acfm-sensors-symbolic"),
                 ("past", _("History"), "document-open-recent-symbolic")):
             self.stack.add_named(self.pages[name], name)
             button = Gtk.ToggleButton(css_classes=["flat", "acfm-rail"], group=first)
@@ -622,12 +471,13 @@ class PowerPage(Gtk.Box):
     def _ask(self):
         """All sensors, but only for a page that shows them."""
         if self.get_mapped() and self.stack.get_visible_child_name() in (
-                "chip", "fan"):
+                "chip", "fan", "sensors"):
             self.client.load_details(self._got)
 
     def _got(self, details):
         self.chip.on_details(details)
         self.fan.on_details(details)
+        self.sensors.on_details(details)
 
     def on_snapshot(self, snapshot):
         sample = snapshot["sample"]
@@ -646,8 +496,9 @@ class PowerPage(Gtk.Box):
                 f"{labels.percent(batteries[0]['percent'])}, "
                 f"{labels.battery_status(batteries[0]['status']).lower()}")
         self.buttons["fan"].note.set_label(
-            _("all sensors") if sample["fan"] is None and sample.get("fan_percent") is None
+            _("No fan sensor") if sample["fan"] is None and sample.get("fan_percent") is None
             else labels.fan(sample))
+        self.buttons["sensors"].note.set_label(_("all sensors"))
         self.buttons["programs"].note.set_label(_("who uses the power"))
         self.buttons["past"].note.set_label(_("day, week, month"))
 

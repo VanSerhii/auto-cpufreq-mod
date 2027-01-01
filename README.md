@@ -97,7 +97,7 @@ sudo auto-cpufreq-mod --import чужой.acfm  # включить после п
 - Батарея: ячейки, износ, прогноз времени. Предел зарядки, если ноутбук его поддерживает.
 - Расход энергии по программам.
 - История за день, неделю и месяц.
-- Вентилятор и все датчики компьютера.
+- Вентилятор, и отдельно все датчики: карта компьютера и шкала для каждого показания.
 - Предупреждения: перегрев, остановка вентилятора, быстрый расход батареи.
 - Виджет GNOME: верхняя панель и плитка в быстрых настройках.
 - Предел частоты, отдельно для батареи.
@@ -123,7 +123,7 @@ sudo auto-cpufreq-mod --import чужой.acfm  # включить после п
 
 Если ноутбук не сообщает обороты Linux, программа ищет их в контроллере по таблицам BIOS. Это работает на части моделей HP и Lenovo IdeaPad / Legion и на некоторых ASUS, Toshiba, Gigabyte и Sony. Для 439 названий моделей известен только процент от полной скорости. В контроллер программа ничего не записывает.
 
-**Поиск датчиков.** Многие датчики настольных плат, обороты на части Dell и HP и температуру дисков SATA Ubuntu сама не включает. Кнопка «Найти все датчики» («Питание» → «Вентилятор») пробует подходящие драйверы Linux по одному.
+**Поиск датчиков.** Многие датчики настольных плат, обороты на части Dell и HP и температуру дисков SATA Ubuntu сама не включает. Кнопка «Найти все датчики» («Питание» → «Датчики») пробует подходящие драйверы Linux по одному.
 
 Если поиск заморозил компьютер, перезагрузите его. Программа записывает каждый драйвер до его запуска, поэтому после перезагрузки знает виновника и больше его не загружает. «Отменить» сразу убирает всё, что добавил поиск.
 
@@ -285,7 +285,7 @@ sudo auto-cpufreq-mod --import theirs.acfm   # use it, after your consent
 - Battery: cells, wear, time left. A charge limit if the laptop supports one.
 - Energy use by program.
 - History of a day, a week and a month.
-- Fan and all sensors. On some laptops the fan speed is read from the controller; for 439 model names only as a percentage. Nothing is written to the controller. “Find all sensors” (Power → Fan) tries the kernel drivers that Ubuntu does not load by itself: for the chips of desktop boards, for Dell (`dell_smm_hwmon` with `ignore_dmi`), for HP and for SATA disks. Each name is written to the disk before its driver starts; if the computer freezes, that driver is left out after the restart. “Undo” unloads what was added.
+- Fan and all sensors. On some laptops the fan speed is read from the controller; for 439 model names only as a percentage. Nothing is written to the controller. “Find all sensors” (Power → Sensors) tries the kernel drivers that Ubuntu does not load by itself: for the chips of desktop boards, for Dell (`dell_smm_hwmon` with `ignore_dmi`), for HP and for SATA disks. Each name is written to the disk before its driver starts; if the computer freezes, that driver is left out after the restart. “Undo” unloads what was added.
 - Fan at full speed, on Dell computers that allow it. Switched off, the computer controls the fan again.
 - Warnings: overheating, a stopped fan, fast battery drain.
 - GNOME widget: readings, charts and modes in the top bar, and a “Processor” tile with the modes in the quick settings.

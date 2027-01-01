@@ -15,6 +15,8 @@ acfm/ui/profile_words.py
 acfm/ui/profiles.py
 acfm/ui/report.py
 acfm/ui/scenes.py
+acfm/ui/sensor_art.py
+acfm/ui/sensors.py
 acfm/ui/schedule.py
 acfm/ui/settings.py
 acfm/ui/settings_art.py

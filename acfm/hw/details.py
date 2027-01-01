@@ -239,5 +239,6 @@ class Details:
                 "chip": name, "kind": kind, "value": value, "meaning": meaning,
                 "main": [path] == main,
                 "label": label,
+                "highest": self.fs.read_int(f"{chip}/{stem}_max") if kind == "fan" else None,
                 "critical": critical / 1000 if kind == "temp" and critical else None})
         return found

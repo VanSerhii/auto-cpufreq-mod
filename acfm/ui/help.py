@@ -9,6 +9,7 @@ from ..core.settings import DEFAULTS
 from ..core.tuner import Measured
 from . import labels, prefs
 from .art import Canvas, fade, heat, rgba, rounded
+from .sensor_art import ComputerMap, split_parts
 from .scenes import (CoolingPicture, FrequencyPicker, LimitStrips, Portrait, PowerFlow, RuleMap,
                      SpeedRuler, TestDial, Timeline, TuneChart, MethodPicture)
 from .battery import BatteryPack
@@ -170,6 +171,21 @@ def _cooling():
     return scene, [
         lambda w, h: (196, 26) if w >= 620 else (w / 2 + 76, 26),
         lambda w, h: (270 + (w - 294) / 6 + 24, 48) if w >= 620 else (24 + (w - 48) / 6 + 22, 232)]
+
+
+def _sensors():
+    scene = ComputerMap()
+    row = lambda chip, kind, value, critical=None: {
+        "chip": chip, "kind": kind, "value": value, "critical": critical,
+        "label": "", "meaning": ""}
+    scene.update(split_parts([
+        row("coretemp", "temp", 58, 80), row("dell_smm", "fan", 1450),
+        row("nvme", "temp", 42, 95), row("acpitz", "temp", 30), row("iwlwifi_1", "temp", 50)]))
+    wide = lambda w: w >= scene.WIDE
+    return scene, [
+        lambda w, h: (w / 2 + 67, h / 2 - 67) if wide(w) else (w / 2 + 67, 33),
+        lambda w, h: (28, h / 2 - 90) if wide(w) else (16, 196),
+        lambda w, h: (w / 2 - 110, h / 2 - 50) if wide(w) else (w / 2 - 9, 180)]
 
 
 def _chip():
@@ -344,6 +360,11 @@ def topics():
               _("The fan of the processor. Where there is no sensor, there is no number."),
               _("Modes of the maker, from quiet to fast. Your mode stands below the one it "
                 "switches on.")]),
+          (_sensors, [
+              _("“Sensors” shows the whole computer. In the middle is the processor."),
+              _("A part with its main reading. Press it to see only its sensors."),
+              _("The hotter a part is, the warmer and faster is the light that runs from "
+                "it.")]),
           (_battery, [
               _("The electronics of the battery. The light shows which way the energy runs."),
               _("The cells. Their number follows from the voltage. The dashed line is where "
@@ -354,8 +375,8 @@ def topics():
               _("The programs that work, by their share of the processor."),
               _("What stays without any program: the processor at rest, the screen, the "
                 "radio.")])],
-         [_("No fan, or no temperature of a disk? “Find all sensors” tries the drivers of "
-            "Linux that Ubuntu does not load by itself. On a Dell this works also for models "
+         [_("No fan, or no temperature of a disk? “Find all sensors” in “Sensors” tries the "
+            "drivers of Linux that Ubuntu does not load by itself. On a Dell this works also for models "
             "that are not on the list of Linux."),
           _("If the computer freezes in a search, restart it. The program writes down each "
             "driver before it starts, so it knows which one it was and leaves it out from "
@@ -366,8 +387,8 @@ def topics():
           _("Many laptops tell the speed of their fan only to their own controller. The "
             "program finds the place in the tables of the firmware and only reads there. A "
             "percentage means that this laptop does not tell the turns."),
-          _("On the left are the parts: processor, programs, battery, fan with all sensors, "
-            "and history."),
+          _("On the left are the parts: processor, programs, battery, fan, sensors and "
+            "history."),
           _("“History” shows a day, a week or a month, and how much longer the battery lasts "
             "in Power Saver. The service writes it also while the window is closed."),
           _("If you change the cooling with the Fn key, the program leaves it so until your "
