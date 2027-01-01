@@ -43,6 +43,7 @@ install: all
 	install -Dm755 data/$(NAME) $(DESTDIR)$(PREFIX)/bin/$(NAME)
 	install -Dm755 data/$(NAME)-daemon $(DESTDIR)$(PREFIX)/libexec/$(NAME)-daemon
 	install -Dm644 data/$(NAME)-dell.service $(DESTDIR)$(PREFIX)/lib/systemd/system/$(NAME)-dell.service
+	install -Dm644 data/$(NAME)-unload@.service $(DESTDIR)$(PREFIX)/lib/systemd/system/$(NAME)-unload@.service
 	install -Dm755 data/$(NAME)-update $(DESTDIR)$(PREFIX)/libexec/$(NAME)-update
 	install -Dm755 data/$(NAME)-source $(DESTDIR)$(PREFIX)/libexec/$(NAME)-source
 	install -Dm644 data/$(NAME).sources $(SHARE)/$(NAME)/$(NAME).sources

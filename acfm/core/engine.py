@@ -3,12 +3,13 @@
 Mains and battery profiles, program rules, a mode chosen by hand and the
 thermal guard all meet in decide(), so they cannot overwrite each other.
 """
+import logging
 import time
 from collections import deque
 from dataclasses import dataclass, field
 
 from ..hw.battery import is_laptop
-from ..hw.board import Board
+from ..hw.board import DELL, Board
 from ..hw.charge import ChargeLimit
 from ..hw.cpu import Cpu
 from ..hw.details import Details
@@ -20,6 +21,7 @@ from ..hw.platform import Platform
 from ..hw.sensors import Sensors
 from ..hw.sysfs import Sysfs
 from .alerts import Alerts
+from .driver_watch import DriverWatch
 from .guard import ThermalGuard, default_limit
 from .history import flatten
 from .journal import Journal, discharging
@@ -31,6 +33,8 @@ from .watcher import TurboWatcher
 APP_SCAN_SECONDS = 5
 BUSY_PERCENT = 10  # Below this load nothing really holds the processor back.
 HISTORY_TICKS = 95  # A little over three minutes, for the charts.
+
+log = logging.getLogger("auto-cpufreq-mod")
 
 
 @dataclass(frozen=True)
@@ -104,8 +108,13 @@ class Engine:
                  wall=time.time):
         self.fs = fs or Sysfs()
         self.board = board or Board(self.fs)
+        self.store, self.search = store, None
+        self.watch = DriverWatch(self.fs, store.path.with_name("drivers.json"), clock)
+        if self.watch.guilty:
+            log.warning("Left out after a crash: %s", ", ".join(self.watch.guilty))
+            self._leave_out(self.watch.guilty)
+        self.watch.begin(store.values["board_drivers"])
         self.board.restore(store.values["board_drivers"])
-        self.store = store
         self.clock, self.wall = clock, wall
         self.cpu = Cpu(self.fs)
         self.sensors = Sensors(self.fs, clock, self.board.laptop_fan())
@@ -185,6 +194,7 @@ class Engine:
     def tick(self):
         """Measure, decide and apply. Returns the new snapshot."""
         now = self.clock()
+        self.watch.tick()
         self.sample = self._read_sample()
         self._find_app(now)
         settings = self.store.values
@@ -327,21 +337,80 @@ class Engine:
         if "overclock" in changes:
             self.trial = None
             self.overclock.recovered = False
+        gone = [n for n in self.store.values["board_drivers"]
+                if n not in changes.get("board_drivers", self.store.values["board_drivers"])]
+        if DELL in gone:
+            changes = {**changes, "fan_full": False}
         self.store.update(changes)
+        if gone:
+            self._forget_drivers(gone)
         if "mode" in changes:
             self.low_refused = self._battery_is_low()
         self._app_checked = None
         return self.tick()
 
+    def _plan(self):
+        return self.board.plan(self.sensors.portable or is_laptop(self.fs),
+                               self.sensors.has_fan, self.store.values["blocked_drivers"])
+
+    def _leave_out(self, names):
+        values = self.store.values
+        self.store.update({
+            "board_drivers": [n for n in values["board_drivers"] if n not in names],
+            "blocked_drivers": [*values["blocked_drivers"],
+                                *(n for n in names if n not in values["blocked_drivers"])],
+            "fan_full": values["fan_full"] and DELL not in names})
+
+    def search_sensors(self):
+        """One driver for each step of this generator. Tells its progress in
+        `self.search`, so that the window can show it."""
+        plan = self._plan()
+        self.search = state = {"drivers": [name for _kind, name in plan], "step": 0,
+                               "tried": [], "found": [], "failed": [], "running": True}
+        done = set()
+        try:
+            for step, (kind, name) in enumerate(plan):
+                if kind in done:
+                    continue
+                state["step"] = step
+                yield state
+                if not self.watch.begin([name]):
+                    break
+                found = self.board.attempt(kind, name)
+                state["tried"].append(name)
+                if found:
+                    done.add(kind)
+                    state["found"].append(name)
+                    self.store.update(
+                        {"board_drivers": [*self.store.values["board_drivers"], name]})
+                self.watch.end()
+                self.watch.begin(state["found"])
+                if found is None:
+                    state["failed"].append(name)
+                    self._leave_out([name])
+                    self.board.forget([name])
+            state["step"] = len(plan)
+        finally:
+            state["running"] = False
+            self._sensors_changed()
+        self.tick()
+
     def find_board_sensors(self):
-        """Loads the driver that knows the chip of this board. True if there is one."""
-        name = self.board.search(self.sensors.portable or is_laptop(self.fs))
-        if name:
-            self.store.update({"board_drivers": [name]})
-            self.sensors.find_fans()
-            self.fan.find()
-            self.tick()
-        return bool(name)
+        """The whole search at once. True if there is something new."""
+        for _state in self.search_sensors():
+            pass
+        return bool(self.search["found"])
+
+    def _sensors_changed(self):
+        self.sensors.find_fans()
+        self.fan.find(self.store.values["fan_full"])
+
+    def _forget_drivers(self, names):
+        self.fan.restore()  # While its driver is still there
+        self.watch.end()
+        self.board.forget(names)
+        self.search = None
+        self._sensors_changed()
 
     def snapshot(self):
         decision = self.decision
@@ -371,6 +440,7 @@ class Engine:
             "power": self._power_now(),
             "platform": self.platform.state(),
             "problems": self.problems,
+            "search": self.search,
             "alert": self.alert,
         }
 
@@ -398,14 +468,13 @@ class Engine:
             "fan_source": self.sensors.laptop_fan.source,
             "laptop": is_laptop(self.fs),
             "sensor_chips": self.sensors.chips(),
-            "board_search": self.board.can_search(
-                self.sensors.portable or is_laptop(self.fs), self.sensors.has_fan),
-            "board_dell": self.board.dell,
+            "board_search": bool(self._plan()),
             "reasons": [*self.limits.names, "guard", "settings"],
         }
 
     def close(self):
         self.journal.close()
+        self.watch.end()
         # The charge limit stays, or the battery would fill up while the computer
         # is off. Only removing the program takes it back.
         return (self.fan.restore() + self.overclock.apply({}) + self.platform.restore()

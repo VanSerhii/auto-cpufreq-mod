@@ -4,7 +4,7 @@ import os
 import tempfile
 from pathlib import Path
 
-from ..hw.board import DELL, DRIVERS
+from ..hw.board import KNOWN
 from ..hw.platform import NAMES as PLATFORM_NAMES
 
 MODES = ("auto", "power-saver", "balanced", "performance")
@@ -32,7 +32,8 @@ DEFAULTS = {
     "schedule": [],
     "alerts": {"hot": True, "fan": True, "drain": True},
     "fan_full": False,   # The fan at full speed, where it can be given back
-    "board_drivers": [],  # Found by the search for the sensors of the board
+    "board_drivers": [],  # Found by the search for sensors
+    "blocked_drivers": [],  # The computer has crashed with them: never again
     # For professionals. Nothing here works until the risk has been accepted.
     "expert": False,
     "fixed": {},      # {kind of core: kHz}; empty = the frequency may vary
@@ -80,7 +81,7 @@ def _apps(value):
 
 
 def _drivers(value):
-    if not isinstance(value, list) or not all(name in (*DRIVERS, DELL) for name in value):
+    if not isinstance(value, list) or not all(name in KNOWN for name in value):
         raise InvalidSetting("unknown driver")
     return list(dict.fromkeys(value))
 
@@ -134,6 +135,7 @@ CHECKS = {
     "charge_once": _flag,
     "fan_full": _flag,
     "board_drivers": _drivers,
+    "blocked_drivers": _drivers,
     "expert": _flag,
     "fixed": _numbers(("", "performance", "efficiency", "low-power"),
                       400_000, 12_000_000),

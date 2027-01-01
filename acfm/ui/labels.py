@@ -105,6 +105,17 @@ def sensor_chip(name):
                                           "w83", "f718")) else name
 
 
+def driver_maker(name):
+    """Whose chips a driver is for."""
+    for start, maker in (("nct", "Nuvoton"), ("it87", "ITE"), ("f71", "Fintek"),
+                         ("w83", "Winbond"), ("sch", "SMSC"), ("dme", "SMSC"),
+                         ("smsc", "SMSC"), ("pc87", "National"), ("dell", "Dell"),
+                         ("hp", "HP"), ("drivetemp", _("Disk"))):
+        if name.startswith(start):
+            return maker
+    return name
+
+
 def sensor_meaning(meaning):
     """(name, explanation) of an input that is known on this board."""
     supply = lambda volts: _("Power supply, right from {low} to {high} V").format(

@@ -1,11 +1,14 @@
-auto-cpufreq-mod (1:1.3~beta2) resolute; urgency=medium
+auto-cpufreq-mod (1:1.3~beta3) resolute; urgency=medium
 
-  * The fan of Dell computers that Linux does not know: a button loads the driver
-    of the kernel for them, and it stays only if the firmware answers.
-  * The firmware of a Dell is asked every six seconds at most, because each
-    question stops the computer for a moment.
+  * A search for all sensors that Ubuntu does not switch on by itself: chips of
+    desktop boards, computers of Dell and HP, disks with a SATA cable.
+  * A driver that freezes the computer or reports an error is left out from then
+    on. Its name is on the disk before it starts, so the restart knows it. What a
+    search has added can be taken away at once.
   * Fan at full speed, on Dell computers that allow it. Switched off, or when the
     program ends, the computer controls its fan itself again.
+  * The firmware of a Dell is asked every six seconds at most, because each
+    question stops the computer for a moment.
 
  -- VanSerhii <VanSerhii@users.noreply.github.com>  Fri, 01 Jan 2027 20:30:00 +0100
 

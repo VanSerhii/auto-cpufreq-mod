@@ -363,12 +363,17 @@ def steps():
     window.pages["power"].choose("fan")
     yield lambda: fan.fan.facts and fan.settings and fan.board_group.get_visible()
     assert fan.fan.facts["board_search"] and not fan.fan.facts["has_fan"]
-    fan.board.button.emit("clicked")
+    assert fan.look.get_visible() and not fan.board.get_visible()
+    fan.look.button.emit("clicked")
+    yield lambda: fan.question.get_mapped()
+    fan.question.emit("response", "find")
+    fan.question.force_close()
+    yield lambda: fan.picture.get_visible() and fan.picture.search["running"]
     yield lambda: os.path.exists(settings) and saved("board_drivers") == ["it87"]
     yield lambda: fan.fan.facts["has_fan"] and fan.fans.get_visible()
-    yield lambda: fan.settings["board_drivers"] == ["it87"]
-    assert not fan.fan.facts["board_search"] and fan.board_group.get_visible()
-    assert fan.board.button.get_sensitive()
+    yield lambda: fan.settings["board_drivers"] == ["it87"] and not fan.searching
+    yield lambda: not fan.fan.facts["board_search"] and fan.board.get_visible()
+    assert not fan.look.get_visible() and "it87" in fan.board.get_subtitle()
     fan.board.button.emit("clicked")
     yield lambda: saved("board_drivers") == []
     yield lambda: not fan.board_group.get_visible()

@@ -3,7 +3,7 @@ import pytest
 
 from acfm.core.engine import Engine
 from acfm.core.settings import InvalidSetting, SettingsStore, validate
-from acfm.hw.board import DELL, DRIVERS, Board, computer, load
+from acfm.hw.board import DELL, DISKS, DRIVERS, HP, Board, computer, load
 from machines import MACHINES, FakeMsr, KernelSysfs, board_chip, build, nuvoton, put
 from test_engine import Clock
 
@@ -206,7 +206,7 @@ def test_the_fan_of_a_dell(tmp_path, machine, maker):
     dell(tmp_path, maker=maker, **machine)
     engine, tried, _clock = start_dell(tmp_path)
     facts = engine.capabilities()
-    assert facts["board_search"] and facts["board_dell"] and tried == []  # Only on request
+    assert facts["board_search"] and tried == []  # Only on request
     assert engine.find_board_sensors() and tried == [DELL]
     assert engine.capabilities()["has_fan"]
     assert engine.snapshot()["sample"]["fan"] == 1480
@@ -261,3 +261,27 @@ def test_the_dell_driver_is_never_forced(monkeypatch):
     assert lines[-1].endswith("modprobe dell_smm_hwmon ignore_dmi=1")
     assert not any("force" in line for line in lines)
     assert validate({"board_drivers": [DELL]}) == {"board_drivers": [DELL]}
+
+
+def test_drivers_for_hp_and_for_disks(tmp_path):
+    build(tmp_path, **DESKTOP)
+    put(tmp_path, "sys/class/dmi/id/sys_vendor", "HP")
+    put(tmp_path, "sys/block/sda/device/vendor", "ATA     ")
+    tried = []
+
+    def driver(name):
+        tried.append(name)
+        if name == HP:
+            put(tmp_path, "sys/class/hwmon/hwmon30/name", "hp_wmi_sensors")
+            put(tmp_path, "sys/class/hwmon/hwmon30/fan1_input", 900)
+        if name == DISKS:
+            put(tmp_path, "sys/class/hwmon/hwmon31/name", "drivetemp")
+            put(tmp_path, "sys/class/hwmon/hwmon31/temp1_input", 34000)
+
+    fs = KernelSysfs(tmp_path)
+    engine = Engine(SettingsStore(tmp_path / "s.json"), fs, Clock(), FakeMsr(fs),
+                    Board(fs, driver))
+    assert engine.find_board_sensors()
+    assert tried == [HP, DISKS]  # No other after the fan is known.
+    assert engine.store.values["board_drivers"] == [HP, DISKS]
+    assert not engine.capabilities()["board_search"]

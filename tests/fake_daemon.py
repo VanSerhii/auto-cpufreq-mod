@@ -10,7 +10,7 @@ from acfm.core import engine, programs  # noqa: E402
 from machines import FakeMsr, board_chip  # noqa: E402
 
 root = Path(sys.argv[sys.argv.index("--test-root") + 1])
-daemon.test_driver = lambda name: name == "it87" and board_chip(root)
+daemon.test_driver = lambda name: board_chip(root) if name == "it87" else None
 engine.Msr = FakeMsr
 if "ACFM_FAST" in os.environ:
     programs.SECONDS = 1

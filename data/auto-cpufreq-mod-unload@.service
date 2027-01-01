@@ -1,0 +1,7 @@
+# Started only by the program: takes a driver away that its search has loaded.
+[Unit]
+Description=Unload the sensor driver %i (auto-cpufreq mod)
+
+[Service]
+Type=oneshot
+ExecStart=-/sbin/modprobe -r %i

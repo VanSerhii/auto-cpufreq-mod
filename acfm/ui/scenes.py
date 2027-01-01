@@ -1526,3 +1526,63 @@ class StackBar(Canvas):
             paint.dot(x + 5, y + 10, 5, rgba(self.TONES[index % len(self.TONES)]))
             paint.text(text, x + 18, y - 1, 12, paint.ink, 600)
             paint.text(name, x + 18, y + 18, 9, paint.dim, 400, 0, self.CELL - 26)
+
+
+class SearchPicture(Canvas):
+    """The drivers that a search tries, one after the other, and what came out."""
+
+    __gtype_name__ = "AcfmSearchPicture"
+    CELL, ROW = 92, 104
+
+    def __init__(self):
+        super().__init__(height=self.ROW, min_width=280)
+        self.search = None
+
+    def height_for(self, width):
+        count = len(self.search["drivers"]) if self.search else 1
+        return self.ROW * math.ceil(count / max(1, int(width // self.CELL)))
+
+    def update(self, search):
+        if search == self.search:
+            return
+        if not self.search or len(search["drivers"]) != len(self.search["drivers"]):
+            self.queue_resize()
+        self.search = search
+        self.describe(", ".join(search["found"]))
+        self.queue_draw()
+
+    def draw(self, paint, width, height):
+        if not self.search:
+            return
+        names, step = self.search["drivers"], self.search["step"]
+        columns = max(1, min(len(names), int(width // self.CELL)))
+        cell = min(width / columns, 130)
+        left = (width - cell * columns) / 2
+        green, red = rgba("#2ec27e"), rgba("#e01b24")
+        now_or_tried = lambda n: n in self.search["tried"] or (
+            self.search["running"] and n == names[min(step, len(names) - 1)])
+        place = lambda i: (left + cell * (i % columns + 0.5), 34 + self.ROW * (i // columns))
+        for index, name in enumerate(names):
+            x, y = place(index)
+            if (index + 1) % columns and index + 1 < len(names):
+                paint.line(x + 24, y, x + cell - 24, y,
+                           fade(paint.accent, 0.7) if names[index] in self.search["tried"]
+                           and (now_or_tried(names[index + 1])) else paint.faint, 2)
+            now = self.search["running"] and index == step
+            found, failed = name in self.search["found"], name in self.search["failed"]
+            color = green if found else red if failed else paint.accent
+            if now or found or failed:
+                paint.glow(x, y, 44, 44, fade(color, 0.45))
+                paint.dot(x, y, 20, fade(color, 0.28 if now else 1))
+                paint.icon("emblem-ok-symbolic" if found else "window-close-symbolic"
+                           if failed else "system-search-symbolic", x, y, 18,
+                           paint.ink if now else rgba("#ffffff"))
+            else:
+                paint.dot(x, y, 20, paint.faint)
+                if name in self.search["tried"]:  # Nothing of this kind here
+                    paint.line(x - 6, y, x + 6, y, paint.dim, 2)
+            strong = now or found or failed
+            paint.text(labels.driver_maker(name), x, y + 27, 9.5,
+                       paint.ink if strong else paint.dim, 600 if strong else 400, 0.5,
+                       cell - 6)
+            paint.text(name, x, y + 43, 7.5, paint.dim, 400, 0.5, cell - 4)

@@ -22,28 +22,43 @@ from .battery import is_laptop
 
 log = logging.getLogger("auto-cpufreq-mod")
 
-# The makers of the chips: Nuvoton, ITE, Fintek, Winbond, SMSC.
+# The chips of desktop boards: Nuvoton, ITE, Fintek, Winbond, SMSC, National.
 DRIVERS = ("nct6775", "it87", "f71882fg", "w83627ehf", "nct6683", "sch5627", "sch5636",
-           "dme1737")
+           "dme1737", "f71805f", "smsc47b397", "smsc47m1", "pc87427")
 LIKELY = {"gigabyte": "it87", "fujitsu": "sch5627"}  # Tried first there.
 DELL = "dell_smm_hwmon"
 DELL_UNIT = "auto-cpufreq-mod-dell.service"  # Has the parameter in it.
+HP = "hp_wmi_sensors"  # Asks the firmware of HP computers for offices.
+DISKS = "drivetemp"    # Disks with a SATA cable
+KNOWN = (*DRIVERS, DELL, HP, DISKS)
+CRASHED = 1 << 7       # In "tainted": the kernel has had an internal error.
 EMPTY = ("to be filled", "system product", "system manufacturer", "default string",
          "not applicable", "o.e.m.", "none")
 SECONDS = 15
 
 
-def load(name):
+def _systemd(action, unit):
     """systemd does it: the service itself may not touch kernel modules."""
-    if name not in (*DRIVERS, DELL, ec_fan.MODULE):
-        raise ValueError(name)
-    unit = DELL_UNIT if name == DELL else f"modprobe@{name}.service"
     try:
-        subprocess.run(["systemctl", "restart", unit],
-                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                       timeout=SECONDS, check=False)
+        subprocess.run(["systemctl", action, unit], stdout=subprocess.DEVNULL,
+                       stderr=subprocess.DEVNULL, timeout=SECONDS, check=False)
     except (OSError, subprocess.TimeoutExpired) as error:
-        log.warning("%s was not loaded: %s", name, error)
+        log.warning("%s: %s", unit, error)
+        return False
+    return True
+
+
+def load(name):
+    """False if it hangs. A driver without its chip just leaves: that is fine."""
+    if name not in (*KNOWN, ec_fan.MODULE):
+        raise ValueError(name)
+    return _systemd("restart", DELL_UNIT if name == DELL else f"modprobe@{name}.service")
+
+
+def unload(name):
+    if name not in KNOWN:
+        raise ValueError(name)
+    return _systemd("restart", f"auto-cpufreq-mod-unload@{name}.service")
 
 
 def real(text):
@@ -61,38 +76,60 @@ def computer(read):
 
 
 class Board:
-    def __init__(self, fs, load=load):
+    def __init__(self, fs, load=load, unload=None):
         self.fs, self._load = fs, load
+        self._unload = unload or (globals()["unload"] if load is globals()["load"]
+                                  else lambda _name: None)
 
-    def _chips(self):
-        return {self.fs.read(f"{chip}/name", "?")
+    def _chips(self, kind="fan"):
+        """{(path, name)} of the chips that measure something of this kind."""
+        wanted = ("temp",) if kind == "disk" else ("fan", "in")
+        return {(chip, self.fs.read(f"{chip}/name", "?"))
                 for chip in self.fs.glob("/sys/class/hwmon/hwmon*")
-                if self.fs.glob(f"{chip}/fan*_input") or self.fs.glob(f"{chip}/in*_input")}
+                if any(self.fs.glob(f"{chip}/{what}[0-9]*_input") for what in wanted)}
 
-    @property
-    def dell(self):
-        maker = (self.fs.read("/sys/class/dmi/id/sys_vendor", "") or "").lower()
-        return maker.startswith(("dell", "alienware"))
+    def _maker(self, file="sys_vendor"):
+        return (self.fs.read(f"/sys/class/dmi/id/{file}", "") or "").lower()
 
-    def can_search(self, portable, has_fan):
-        """Laptops have no such chip, except that the firmware of a Dell can be
-        asked. A virtual machine has no board."""
-        flags = self.fs.read("/proc/cpuinfo", "") or ""
-        return (not portable or self.dell) and not has_fan and " hypervisor" not in flags
+    def plan(self, portable, has_fan, left_out=()):
+        """[(kind, driver)] worth a try here. One of each kind is enough, so that
+        nothing is tried without need."""
+        if " hypervisor" in (self.fs.read("/proc/cpuinfo", "") or ""):
+            return []  # A virtual machine has no board.
+        names = []
+        if not has_fan:
+            if self._maker().startswith(("dell", "alienware")):
+                names.append(DELL)
+            if self._maker().startswith(("hp", "hewlett")):
+                names.append(HP)
+            if not portable:  # Laptops have no such chip.
+                board = self._maker("board_vendor")
+                names += [d for start, d in LIKELY.items() if board.startswith(start)]
+                names += DRIVERS
+        found = [("fan", name) for name in dict.fromkeys(names)]
+        if any(self.fs.read(vendor) == "ATA"
+               for vendor in self.fs.glob("/sys/block/sd*/device/vendor")) and not any(
+                   name == "drivetemp" for _path, name in self._chips("disk")):
+            found.append(("disk", DISKS))
+        return [(kind, name) for kind, name in found if name not in left_out]
 
-    def search(self, portable=False):
-        """The name of the driver that has found something, or ''."""
-        maker = (self.fs.read("/sys/class/dmi/id/board_vendor", "") or "").lower()
-        first = [d for start, d in LIKELY.items() if maker.startswith(start)]
-        before = self._chips()
-        names = (*([DELL] if self.dell else []), *(() if portable else (*first, *DRIVERS)))
-        for name in dict.fromkeys(names):
-            self._load(name)
-            if self._chips() - before:
-                log.info("Sensors of the board found: %s", name)
-                return name
-        log.info("No sensors of the board found")
-        return ""
+    def _crashed(self):
+        return bool((self.fs.read_int("/proc/sys/kernel/tainted") or 0) & CRASHED)
+
+    def attempt(self, kind, name):
+        """True if the driver has found something, None if it does harm."""
+        before, crashed = self._chips(kind), self._crashed()
+        answered = self._load(name) is not False
+        if not answered or self._crashed() and not crashed:
+            log.warning("%s does harm here and is left out", name)
+            return None
+        found = bool(self._chips(kind) - before)
+        log.info("%s: %s", name, "found" if found else "nothing")
+        return found
+
+    def forget(self, names):
+        for name in names:
+            self._unload(name)
 
     def laptop_fan(self):
         return ec_fan.EcFan(self.fs, self._load, is_laptop(self.fs))
@@ -100,5 +137,5 @@ class Board:
     def restore(self, names):
         for name in names:
             # Ubuntu may have learnt the model: then its driver stays as it is.
-            if name != DELL or "dell_smm" not in self._chips():
+            if name != DELL or "dell_smm" not in {n for _p, n in self._chips()}:
                 self._load(name)

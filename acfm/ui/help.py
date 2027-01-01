@@ -354,11 +354,12 @@ def topics():
               _("The programs that work, by their share of the processor."),
               _("What stays without any program: the processor at rest, the screen, the "
                 "radio.")])],
-         [_("No fan on a desktop computer? “Find the sensors of the board” looks for its "
-            "driver."),
-          _("No fan on a Dell, laptop or desktop? “Find the fan of this Dell” loads the "
-            "driver of Linux for Dell also on models that are not on its list. It stays only "
-            "if the firmware of the computer answers."),
+         [_("No fan, or no temperature of a disk? “Find all sensors” tries the drivers of "
+            "Linux that Ubuntu does not load by itself. On a Dell this works also for models "
+            "that are not on the list of Linux."),
+          _("If the computer freezes in a search, restart it. The program writes down each "
+            "driver before it starts, so it knows which one it was and leaves it out from "
+            "then on. “Undo” takes away at once what a search has added."),
           _("“Fan at full speed” is there on the Dell computers that allow it. It stays on "
             "also with the window closed and after a restart. When you switch it off or "
             "remove the program, the computer controls the fan itself again."),

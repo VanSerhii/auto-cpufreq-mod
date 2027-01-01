@@ -25,6 +25,7 @@ from .ppd import PowerModes
 log = logging.getLogger("auto-cpufreq-mod")
 
 TICK_SECONDS = 2
+SEARCH_PACE = 300  # Milliseconds from one driver to the next
 CONFLICT_SECONDS = 30
 SETTINGS_FILE = "/var/lib/auto-cpufreq-mod/settings.json"
 # Services that control the same files. Two of them at once undo each other.
@@ -77,6 +78,7 @@ class Service:
         self._find_conflicts = conflicts or running_conflicts
         self._reported, self._warned = None, None
         self.modes = None  # In place of power-profiles-daemon
+        self._search = None  # The steps of a running search
         self._tester = None  # Who runs the present trial; asked only once.
         self.check_conflicts()
         self.tick()
@@ -163,7 +165,7 @@ class Service:
                                 lambda: self._change(invocation, changes))
             elif method == "UpdateSettings":
                 changes = validate(json.loads(params.unpack()[0]))
-                if changes.get("board_drivers"):
+                if changes.get("board_drivers") or changes.get("blocked_drivers"):
                     raise InvalidSetting("Only the search may choose a driver")
                 risky = EXPERT_KEYS & changes.keys()
                 change = lambda: self._change(invocation, changes)
@@ -212,14 +214,26 @@ class Service:
             invocation.return_value(None)
 
     def _find_sensors(self, invocation):
-        try:
-            found = self.engine.find_board_sensors()
-        except Exception as error:
-            log.exception("Search failed")
-            self._fail(invocation, "Failed", str(error))
-        else:
-            self._reply(invocation, found)
+        """Step by step, so that the window can show how far it is."""
+        if self._search:
+            self._fail(invocation, "Failed", "The search is running already")
+            return
+        self._search = self.engine.search_sensors()
+
+        def step():
+            try:
+                next(self._search)
+                return True
+            except StopIteration:
+                self._reply(invocation, bool(self.engine.search["found"]))
+            except Exception as error:
+                log.exception("Search failed")
+                self._fail(invocation, "Failed", str(error))
+            self._search = None
             self._tell_settings()
+            return False
+
+        GLib.timeout_add(SEARCH_PACE, step)
 
     def _authorize(self, sender, action, invocation, allowed_now):
         if not self.use_polkit:

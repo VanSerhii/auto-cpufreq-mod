@@ -10,7 +10,7 @@ from .battery import BatterySection
 from .chip import ChipScene
 from .journal import HistoryPage
 from .pages import Page, fact_row
-from .scenes import CoolingPicture, FanRow, PowerFlow, StackBar, Timeline, fan_turns
+from .scenes import CoolingPicture, FanRow, PowerFlow, SearchPicture, StackBar, Timeline, fan_turns
 from .usage import ProgramsPage
 
 
@@ -298,15 +298,17 @@ class FanPage(Page):
         self.maker_group, self.maker = self.group(), None
         self.fans = FanRow()
         self.fans.set_visible(False)
-        self.board = Adw.ActionRow()
-        self.board.button = Gtk.Button(valign=Gtk.Align.CENTER)
-        self.board.button.connect("clicked", self._on_board)
-        self.board.spinner = Adw.Spinner(visible=False) if hasattr(Adw, "Spinner") \
-            else Gtk.Spinner(visible=False, spinning=True)
-        self.board.add_suffix(self.board.spinner)
-        self.board.add_suffix(self.board.button)
+        self.look = self._row(_("Find"), self._ask_search)
+        self.look.set_title(_("Find all sensors"))
+        self.board = self._row(_("Undo"), lambda: self.client.update(board_drivers=[]))
+        self.board.set_title(_("Added sensors"))
+        self.left_out = self._row(
+            _("Allow again"), lambda: self.client.update(blocked_drivers=[]))
+        self.picture = SearchPicture()
         self.board_group = self.group()
-        self.board_group.add(self.board)
+        for row in (self.look, self.board, self.left_out):
+            self.board_group.add(row)
+        self.searching, self.searched = 0, False  # While this window is open
         self.full = Adw.SwitchRow(title=_("Fan at full speed"), subtitle=_(
             "Cooler, but loud. Switched off, the computer controls its fan itself again."))
         self.full.connect("notify::active", lambda *_a: self.save(
@@ -314,52 +316,81 @@ class FanPage(Page):
         self.full_group = self.group()
         self.full_group.add(self.full)
         for child in (words, self.fan, self.fans, self.full_group, self.maker_group,
-                      self.board_group):
+                      self.board_group, self.picture):
             self.cooling.append(child)
 
-    def _on_board(self, _button):
-        """Looks for the chip of the board, or forgets it again."""
-        if self.settings and self.settings["board_drivers"]:
-            self.client.update(board_drivers=[])
-            return
+    @staticmethod
+    def _row(label, run):
+        row = Adw.ActionRow()
+        row.button = Gtk.Button(label=label, valign=Gtk.Align.CENTER)
+        row.button.connect("clicked", lambda _button: run())
+        row.add_suffix(row.button)
+        return row
 
-        laptop = (self.fan.facts or {}).get("laptop")
+    def _ask_search(self):
+        dialog = Adw.AlertDialog(heading=_("Look for sensors?"), body=_(
+            "Save your open files first. The drivers come from Linux and only look for "
+            "their own chip, but on a few computers this makes the system freeze.") + "\n\n" + _(
+            "If that happens, restart the computer. The program leaves out the driver that "
+            "it was trying, and everything works as before."))
+        dialog.add_response("cancel", _("Cancel"))
+        dialog.add_response("find", _("Find"))
+        dialog.set_response_appearance("find", Adw.ResponseAppearance.SUGGESTED)
+        dialog.connect("response", lambda _d, answer: answer == "find" and self._search())
+        dialog.present(self.get_root())
+        self.question = dialog
 
-        def done(found):
-            self.board.spinner.set_visible(False)
-            self.board.button.set_sensitive(True)
-            if found is False:
-                self.board.set_subtitle(
-                    _("Nothing found. The firmware of this computer does not answer the "
-                      "driver.") if laptop else
-                    _("Nothing found. Linux has no driver for this board, or its "
-                      "firmware does not let go of the sensors."))
+    def _search(self):
+        def done(_found):
+            GLib.source_remove(self.searching)
+            self.searching = 0
+            self.look.button.set_sensitive(True)
+            self.client.load_capabilities()
+            self.client.refresh()
 
-        self.board.button.set_sensitive(False)
-        self.board.spinner.set_visible(True)
+        self.searched = True
+        self.look.button.set_sensitive(False)
+        # More often than usual, to show each step.
+        self.searching = GLib.timeout_add(200, lambda: self.client.refresh() or True)
         self.client.find_board_sensors(done)
 
-    def _show_board(self):
-        drivers = self.settings["board_drivers"] if self.settings else []
-        self.board_group.set_visible(bool(
-            drivers or (self.fan.facts or {}).get("board_search")))
-        if drivers:
-            self.board.set_title(_("Sensors of the board"))
-            self.board.set_subtitle(_("Driver {name} is loaded at each start.").format(
-                name=", ".join(drivers)))
-            self.board.button.set_label(_("Do not load any more"))
-        elif (self.fan.facts or {}).get("board_dell"):
-            self.board.set_title(_("Find the fan of this Dell"))
-            self.board.set_subtitle(
-                _("Linux has a driver for the fans of Dell, but loads it by itself only on "
-                  "some models. The program tries it here. It only reads the speed."))
-            self.board.button.set_label(_("Find"))
+    def _show_search(self, search):
+        search = search if self.searched else None
+        self.picture.set_visible(bool(search))
+        if not search:
+            self.look.set_subtitle(
+                _("Tries the drivers of Linux that Ubuntu does not load by itself: for "
+                  "fans, voltages and disks."))
+            return
+        self.picture.update(search)
+        total = len(search["drivers"])
+        if search["running"]:
+            step = min(search["step"], total - 1)
+            words = _("{step} of {total}: {name}").format(
+                step=step + 1, total=total, name=search["drivers"][step])
+        elif search["found"]:
+            words = _("Found: {names}").format(names=", ".join(search["found"]))
         else:
-            self.board.set_title(_("Find the sensors of the board"))
-            self.board.set_subtitle(
-                _("Boards of desktop computers measure their fans, but Ubuntu does not "
-                  "load the driver by itself. The program tries the known ones."))
-            self.board.button.set_label(_("Find"))
+            words = _("Nothing found. Linux has no driver for this computer, or its "
+                      "firmware does not let go of the sensors.")
+        self.look.set_subtitle(words)
+
+    def _show_board(self):
+        """The search, what it has found, and what had to be left out."""
+        settings, facts = self.settings or {}, self.fan.facts or {}
+        found = settings.get("board_drivers", [])
+        bad = settings.get("blocked_drivers", [])
+        self.look.set_visible(bool(facts.get("board_search")) or bool(self.searching))
+        self.board.set_visible(bool(found))
+        self.board.set_subtitle(_("Loaded at each start: {names}").format(
+            names=", ".join(found)))
+        self.left_out.set_visible(bool(bad))
+        self.left_out.set_title(_("Left out: {names}").format(names=", ".join(bad)))
+        self.left_out.set_subtitle(
+            _("The computer stopped or reported an error while this driver was starting. "
+              "It is not loaded any more."))
+        self.board_group.set_visible(any(
+            row.get_visible() for row in (self.look, self.board, self.left_out)))
 
     def _show_cooling(self, facts):
         self.fan.facts = facts
@@ -367,17 +398,7 @@ class FanPage(Page):
         self.fan.queue_resize()
         self.cooling.set_visible(bool(
             facts["platform"] or facts["has_fan"] or facts["temp_source"]))
-        self.cooling_note.set_label(
-            _("Many computers have modes of their maker for the fan and the power. The "
-              "program switches them together with yours.") if facts["platform"]
-            else _("The computer controls its fan itself. The scale shows how much room is "
-                   "left before overheating.") if facts["has_fan"]
-            else _("Linux gets no data about a fan here, so its speed is unknown. The "
-                   "computer controls it itself. The scale shows how much room is left "
-                   "before overheating.") + (" " + _(
-                       "On some laptops it appears once the fan has turned. “Report a "
-                       "problem” in the menu tells what is needed to add this one.")
-                       if facts.get("laptop") else ""))
+        self._show_note()
         self.full_group.set_visible(bool(facts.get("fan_full")))
         self.maker_group.set_visible(bool(facts["platform"]))
         if self.maker:
@@ -390,10 +411,30 @@ class FanPage(Page):
                   for name in facts["platform"])))
             self.maker_group.add(self.maker)
 
+    def _show_note(self):
+        facts = self.fan.facts
+        self.cooling_note.set_label(
+            _("Many computers have modes of their maker for the fan and the power. The "
+              "program switches them together with yours.") if facts["platform"]
+            else _("The fan runs at full speed. The scale shows how much room is left before "
+                   "overheating.") if self.settings and self.settings["fan_full"]
+            else _("The computer controls its fan itself. The scale shows how much room is "
+                   "left before overheating.") if facts["has_fan"]
+            else _("Linux gets no data about a fan here, so its speed is unknown. The "
+                   "computer controls it itself. The scale shows how much room is left "
+                   "before overheating.") + (" " + _(
+                       "On some laptops it appears once the fan has turned. “Report a "
+                       "problem” in the menu tells what is needed to add this one.")
+                       if facts.get("laptop") else ""))
+
     def on_settings(self, settings):
+        if self.settings and self.settings["board_drivers"] != settings["board_drivers"]:
+            self.client.load_capabilities()  # There are other sensors now.
         self.settings = settings
         self._show_board()
         self.full.set_active(settings["fan_full"])
+        if self.fan.facts:
+            self._show_note()
         if self.maker:
             values = ("auto", "keep", *self.fan.facts["platform"])
             self.maker.show_value(settings["platform"] if settings["platform"] in values
@@ -407,6 +448,7 @@ class FanPage(Page):
 
     def on_snapshot(self, snapshot):
         self.on_ac = snapshot["sample"]["on_ac"]
+        self._show_search(snapshot["search"])
         # On some laptops the fan is known only once it has turned.
         if self.fan.facts and not self.fan.facts["has_fan"] and (
                 fan_turns(snapshot["sample"]) is not None):
