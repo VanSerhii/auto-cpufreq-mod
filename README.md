@@ -22,6 +22,14 @@ sudo apt install ./auto-cpufreq-mod_*_all.deb
 
 Чтобы новые версии приходили вместе с обновлениями Ubuntu, включите в программе «О программе» → «Обновления» → «Вместе с обновлениями Ubuntu».
 
+## Датчики
+
+![Раздел «Датчики»: карта компьютера и шкалы показаний](docs/sensors-ru.webp)
+
+Страница «Питание» → «Датчики». На карте все части компьютера, у которых есть датчики, и все встроенные диски: NVMe, SSD и жёсткие. Нажмите на часть, чтобы видеть только её показания. Светлая полоса на шкале показывает наименьшее и наибольшее значение с открытия окна.
+
+Многие датчики настольных плат, обороты на части Dell и HP и температуру дисков SATA Ubuntu сама не включает. Кнопка «Найти все датчики» пробует подходящие драйверы Linux по одному. Если компьютер при этом завис, перезагрузите его: программа записывает каждый драйвер до запуска, узнаёт виновника и больше его не загружает. «Отменить» сразу убирает всё, что добавил поиск.
+
 ## Режимы
 
 Переключаются в окне программы на странице «Обзор», а также в виджете.
@@ -117,15 +125,11 @@ sudo auto-cpufreq-mod --import чужой.acfm  # включить после п
 
 ![Программы](docs/programs.webp)
 
-### Вентилятор и датчики
+### Вентилятор
 
 ![Вентилятор](docs/fan.webp)
 
 Если ноутбук не сообщает обороты Linux, программа ищет их в контроллере по таблицам BIOS. Это работает на части моделей HP и Lenovo IdeaPad / Legion и на некоторых ASUS, Toshiba, Gigabyte и Sony. Для 439 названий моделей известен только процент от полной скорости. В контроллер программа ничего не записывает.
-
-**Поиск датчиков.** Многие датчики настольных плат, обороты на части Dell и HP и температуру дисков SATA Ubuntu сама не включает. Кнопка «Найти все датчики» («Питание» → «Датчики») пробует подходящие драйверы Linux по одному.
-
-Если поиск заморозил компьютер, перезагрузите его. Программа записывает каждый драйвер до его запуска, поэтому после перезагрузки знает виновника и больше его не загружает. «Отменить» сразу убирает всё, что добавил поиск.
 
 На Dell, которые это позволяют, есть «Вентилятор на полную скорость». После выключения вентилятором снова управляет сам компьютер.
 
@@ -224,6 +228,14 @@ The widget in the top bar and the “Processor” tile in the quick settings app
 
 To get new versions together with the updates of Ubuntu, switch on About → Updates → Together with the updates of Ubuntu.
 
+## Sensors
+
+![The Sensors section: a map of the computer and a scale for each reading](docs/sensors-en.webp)
+
+Power → Sensors. The map has all parts of the computer with a sensor, and all built-in disks: NVMe, SSD and hard disks. Press a part to see only its readings. The light band on a scale shows the lowest and highest value since the window was opened.
+
+“Find all sensors” tries the kernel drivers that Ubuntu does not load by itself: for the chips of desktop boards, for Dell (`dell_smm_hwmon` with `ignore_dmi`), for HP and for SATA disks. Each name is written to the disk before its driver starts; if the computer freezes, that driver is left out after the restart. “Undo” unloads what was added.
+
 ## Modes
 
 Switched in the window on the Overview page, and in the widget. Automatic chooses by power source, running program or schedule.
@@ -285,7 +297,7 @@ sudo auto-cpufreq-mod --import theirs.acfm   # use it, after your consent
 - Battery: cells, wear, time left. A charge limit if the laptop supports one.
 - Energy use by program.
 - History of a day, a week and a month.
-- Fan and all sensors. On some laptops the fan speed is read from the controller; for 439 model names only as a percentage. Nothing is written to the controller. “Find all sensors” (Power → Sensors) tries the kernel drivers that Ubuntu does not load by itself: for the chips of desktop boards, for Dell (`dell_smm_hwmon` with `ignore_dmi`), for HP and for SATA disks. Each name is written to the disk before its driver starts; if the computer freezes, that driver is left out after the restart. “Undo” unloads what was added.
+- Fan and all sensors. On some laptops the fan speed is read from the controller; for 439 model names only as a percentage. Nothing is written to the controller.
 - Fan at full speed, on Dell computers that allow it. Switched off, the computer controls the fan again.
 - Warnings: overheating, a stopped fan, fast battery drain.
 - GNOME widget: readings, charts and modes in the top bar, and a “Processor” tile with the modes in the quick settings.

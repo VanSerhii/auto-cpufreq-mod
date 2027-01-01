@@ -74,9 +74,9 @@ def with_disks(sensors, disks, heat):
 def prepared(sensors):
     """The same sensors with a name in the user's language; those without one apart."""
     named, nameless, count = [], [], {}
-    plain = [(s["chip"], s["kind"]) for s in sensors if not (s["label"] or s["meaning"])]
+    plain = [(s["chip"], s["kind"], s["disk"]) for s in sensors if not (s["label"] or s["meaning"])]
     for index, sensor in enumerate(sensors):
-        kind = sensor["chip"], sensor["kind"]
+        kind = sensor["chip"], sensor["kind"], sensor["disk"]
         known = labels.sensor_meaning(sensor["meaning"])
         if known or sensor["label"]:
             title, words = known or labels.sensor_label(sensor["label"])

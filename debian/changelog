@@ -1,4 +1,4 @@
-auto-cpufreq-mod (1:1.3~beta6) resolute; urgency=medium
+auto-cpufreq-mod (1:1.3) resolute; urgency=medium
 
   * Sensors have a section of their own: a live picture of the computer with its
     parts, and a scale with the lowest and highest value for each reading.

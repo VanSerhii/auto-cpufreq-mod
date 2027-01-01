@@ -91,3 +91,11 @@ def test_names_and_doubts_on_a_laptop():
     assert part_name("power", drive, parts["power"]) == "Battery"
     assert main_first(parts["disk:nvme0n1"])[0]["value"] == 29  # The whole drive
     assert [s["doubtful"] for s in parts["board"]] == [False, True]
+
+
+def test_two_drives_are_not_numbered():
+    from acfm.ui.sensors import prepared
+    titles = [s["title"] for s in prepared([
+        reading("drivetemp", "temp", 31, disk="sda"),
+        reading("drivetemp", "temp", 36, disk="sdb")])[0]]
+    assert titles == ["Temperature", "Temperature"]

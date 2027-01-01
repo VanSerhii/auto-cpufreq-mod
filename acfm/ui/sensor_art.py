@@ -192,7 +192,8 @@ class ComputerMap(Living):
                 side = 1 if right else -1
                 port = cy + (row - (count - 1) / 2) * 24
                 x1 = cx + side * (size / 2 + 12)
-                bend = x1 + side * (18 + abs(row - (count - 1) / 2) * 14)
+                # The outer ones turn last, so that no two of them cross.
+                bend = x1 + side * (18 + ((count - 1) / 2 - abs(row - (count - 1) / 2)) * 16)
                 slope = min(abs(inner - bend), abs(y - port) * 0.7)
                 line = [(inner, y), (bend + side * slope, y), (bend, port), (x1, port)]
             else:
